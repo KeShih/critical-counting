@@ -57,6 +57,10 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.HardCore.Product.Normalize
   CriticalCounting.HardCore.Residual
   CriticalCounting.HardCore.Forecast.Triangular
+  CriticalCounting.HardCore.Forecast.TriangularStack
+  CriticalCounting.HardCore.Forecast.AngularLoss
+  CriticalCounting.HardCore.Forecast.NeutralDecay
+  CriticalCounting.Integration.GreedyInt
   CriticalCounting.Ising.Tail.Stack
   CriticalCounting.Ising.Tail.Orient
   CriticalCounting.Ising.Tail.Encode
@@ -75,3 +79,6 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.Ising.WalkNorm.Loss
   CriticalCounting.Ising.TapeBridge
   CriticalCounting.Ising.AncestorMask
+  CriticalCounting.Ising.PlaneShapes
+  CriticalCounting.Ising.Proposal.Batch
+  CriticalCounting.Ising.WalkNorm.RetainedBudget
