@@ -306,3 +306,16 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.Ising.Spine.Moves.walk_paid
 #print axioms CriticalCounting.HardCore.Walk.ScoreExp.potential_le
 #print axioms CriticalCounting.HardCore.Walk.ScoreExp.tail_le
+#print axioms CriticalCounting.HardCore.Walk.green_one_cap_G3
+#print axioms CriticalCounting.ForecastLayers.Dyadic.pushforward
+#print axioms CriticalCounting.Ising.Spine.Retain.canonical_stability
+#print axioms CriticalCounting.Ising.Spine.Retain.canonical_analytic
+#print axioms CriticalCounting.Ising.Spine.Positive.root_support
+#print axioms CriticalCounting.Ising.Spine.PathMarks.sum_marks
+#print axioms CriticalCounting.Ising.Spine.Lift.law_zip
+#print axioms CriticalCounting.Ising.Spine.Physical.denominator
+#print axioms CriticalCounting.Ising.Spine.Physical.atom_err
+#print axioms CriticalCounting.Integration.Tapes.Compact.DP.Input.evaluate_error
+#print axioms CriticalCounting.Ising.PortEvents.IntegerTape.pooled_error
+#print axioms CriticalCounting.Ising.PortEvents.IntegerTape.first_error
+#print axioms CriticalCounting.Ising.PortEvents.RationalPort.factorQ_cast

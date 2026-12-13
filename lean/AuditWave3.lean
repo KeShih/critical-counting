@@ -78,3 +78,5 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.HardCore.Walk.Ports
   CriticalCounting.HardCore.Forecast.ForecastBridge
   CriticalCounting.HardCore.Walk.ScoreExp
+  CriticalCounting.HardCore.Walk.GreenCut
+  CriticalCounting.HardCore.Forecast.DyadicReindex

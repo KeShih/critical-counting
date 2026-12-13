@@ -1831,4 +1831,130 @@ OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.
  Classical.choice,
  Quot.sound]
 OK CriticalCounting.HardCore.Walk.green.congr_simp [propext, Classical.choice, Quot.sound]
-SUMMARY constants=1774 theorems=1351 nonstandard=0
+OK CriticalCounting.HardCore.Walk.greenCap_first_common [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.HardCore.Walk.greenCap_eq_sum._proof_1_2 [propext, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.weighted_cover [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.first_common_from_reverse [propext,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.cutTickets [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.HardCore.Walk.mem_capPaths._proof_1_4 [propext, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.join_capPath._proof_1_2 [propext,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.first_common_cut._simp_1_3 [propext]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.first_common_cut._proof_1_5 [propext,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.sum_pairMass [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.HardCore.Walk.green_one_cap_G3 [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.ticketMass [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.split_capPath._proof_1_1 [propext,
+ Quot.sound]
+OK CriticalCounting.HardCore.Walk.mem_capPaths._proof_1_2 [propext, Quot.sound]
+OK CriticalCounting.HardCore.Walk.mem_capPaths._proof_1_3 [propext, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.split_capPath [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.cutTickets.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.HardCore.Walk.greenCap_mul_le_of_bubble [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.sum_ticketMass [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.HardCore.Walk.pathMass [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.join_capPath [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.HardCore.Walk.capPaths.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.HardCore.Walk.reverse_mem_capPaths [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.decodeCut []
+OK CriticalCounting.HardCore.Walk.greenCap_symm [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.HardCore.Walk.green_one_cap_G3._proof_1_1 [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.first_common_cut._simp_1_4 []
+OK CriticalCounting.HardCore.Walk.capPaths [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.join_capPath._proof_1_1 [propext,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.first_common_cut [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.ticketMass.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.HardCore.Walk.greenCap.congr_simp [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.HardCore.Walk.mem_capPaths [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.CutTicket []
+OK CriticalCounting.HardCore.Walk.greenCap [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.HardCore.Walk.greenCap_eq_sum [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.HardCore.Walk.sum_greenCap_mul_le_of_bubble [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.HardCore.Walk.green.congr_simp [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.HardCore.Walk.green_symm [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.GreenCut.0.CriticalCounting.HardCore.Walk.decodeCut_mk [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.HardCore.Walk.pathMass.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.HardCore.Walk.greenCap_eq_green [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.regroup [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.coarse_pos [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.centre._proof_1 [propext, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.centre._proof_2 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.sum_tagWeight [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.dyadic_branch_energy [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.regroup_apply [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.DyadicReindex.0.CriticalCounting.ForecastLayers.Dyadic.depCurry []
+OK CriticalCounting.ForecastLayers.Dyadic.block_midpoint_iff [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.mass_split [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.blockLaw.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.pushforward._simp_1_1 [propext, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.interior [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.tag [Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.positions [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.groups.eq_1 [Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.cells [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.block_midpoint_iff._proof_1_2 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.block_midpoint_iff._proof_1_3 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Tag [Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Block [Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.tag.eq_1 [Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.coarse_not_midpoint._proof_1_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.coarse_not_midpoint._proof_1_2 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.NomAlph [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.DyadicReindex.0.CriticalCounting.ForecastLayers.Dyadic.splitSlots [propext,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.nominal_branch_energy [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.blockLaw_nonneg [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.block_midpoint_iff._proof_1_4 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.width [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.block_midpoint_iff._proof_1_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.centre_pos [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.groups [Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.tagWeight_nonneg [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.centre [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.coarse_not_midpoint [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.group_congr [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.DyadicReindex.0.CriticalCounting.ForecastLayers.Dyadic.splitSlots._proof_1 [propext,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.block_pos._proof_1_1 [propext, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.block_pos [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.pushforward [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.block_midpoint_iff._proof_1_5 [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.DyadicReindex.0.CriticalCounting.ForecastLayers.Dyadic.depCurry._proof_1 []
+OK _private.CriticalCounting.HardCore.Forecast.DyadicReindex.0.CriticalCounting.ForecastLayers.Dyadic.depCurry._proof_2 []
+OK CriticalCounting.ForecastLayers.Dyadic.tagWeight.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.sum_blockLaw [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.coarse_pos._proof_1_1 [propext, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.tag_congr [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.DyadicReindex.0.CriticalCounting.ForecastLayers.Dyadic.splitSlots._proof_3 [propext,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.tagWeight [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.pack_eq [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.DyadicReindex.0.CriticalCounting.ForecastLayers.Dyadic.splitSlots._proof_2 [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.blockLaw [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.midSeed [propext, Classical.choice, Quot.sound]
+SUMMARY constants=1870 theorems=1425 nonstandard=0

@@ -122,3 +122,11 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.Integration.Tapes.Materialized
   CriticalCounting.Ising.Proposal.Batch
   CriticalCounting.Ising.WalkNorm.RetainedBudget
+  CriticalCounting.Ising.SpineAnalytic
+  CriticalCounting.Ising.SpineJoint
+  CriticalCounting.Ising.SpinePathMarks
+  CriticalCounting.Ising.SpinePhysical
+  CriticalCounting.Ising.PortEvents.IntegerTape
+  CriticalCounting.Ising.PortEvents.IntegerFirst
+  CriticalCounting.Ising.PortEvents.RationalPort
+  CriticalCounting.Integration.Tapes.IntegerRoot

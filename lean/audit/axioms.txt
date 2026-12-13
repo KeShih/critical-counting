@@ -337,3 +337,18 @@
 'CriticalCounting.Ising.Spine.Moves.walk_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.HardCore.Walk.ScoreExp.potential_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.HardCore.Walk.ScoreExp.tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.green_one_cap_G3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.pushforward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Retain.canonical_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Retain.canonical_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Positive.root_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PathMarks.sum_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Lift.law_zip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.atom_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.Compact.DP.Input.evaluate_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.PortEvents.IntegerTape.pooled_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.PortEvents.IntegerTape.first_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.PortEvents.RationalPort.factorQ_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
