@@ -170,3 +170,7 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.Ising.SpineRootID
   CriticalCounting.Ising.SpinePositiveBatch
   CriticalCounting.Ising.SpineMix
+  CriticalCounting.Ising.SpinePacketTable
+  CriticalCounting.Ising.SpineMaterialize
+  CriticalCounting.Ising.SpineTransferOutput
+  CriticalCounting.Ising.SpinePlan

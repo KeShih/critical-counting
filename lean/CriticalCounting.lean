@@ -223,3 +223,12 @@ import CriticalCounting.HardCore.Forecast.PhysicalCrossing
 import CriticalCounting.Ising.SpineMix
 import CriticalCounting.HardCore.Forecast.StageCount
 import CriticalCounting.HardCore.Forecast.PulseColumns
+import CriticalCounting.Ising.SpinePacketTable
+import CriticalCounting.Ising.SpineMaterialize
+import CriticalCounting.Ising.SpineTransferOutput
+import CriticalCounting.HardCore.Forecast.ScopedMultiplier
+import CriticalCounting.HardCore.Forecast.StageCost
+import CriticalCounting.HardCore.Forecast.SlotCapacity
+import CriticalCounting.HardCore.Forecast.EmissionCount
+import CriticalCounting.Ising.SpinePlan
+import CriticalCounting.HardCore.Forecast.StageSource

@@ -4863,4 +4863,109 @@ OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.ordere
 OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.cost_succ [propext,
  Classical.choice,
  Quot.sound]
-SUMMARY constants=4152 theorems=3220 nonstandard=0
+OK CriticalCounting.ForecastSwap.LiftedPulse.envelope_split [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.alive.congr_simp [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.stable_mult [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.joint_hits [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.gate_diff [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.scoped_energy [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.gate_top [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.energy_env_succ [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.gate.congr_simp [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.gate_frozen [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.gate.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.gate [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.subset_moment._simp_1_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.subset_moment [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.outgoing._proof_1 [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.StageCost.0.CriticalCounting.ForecastSwap.LiftedPulse.raw_pullback [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.refMask [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.outgoing_small [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.ToTarget [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.tagNext []
+OK CriticalCounting.ForecastSwap.LiftedPulse.outgoing [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.StageCost.0.CriticalCounting.ForecastSwap.LiftedPulse.fixedBill_off [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.outgoing_toTarget [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.PieceTag [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.StageCost.0.CriticalCounting.ForecastSwap.LiftedPulse.fixedBill_nonneg [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.ToTarget.keep [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.paid_stage_cost._proof_1_1 [propext, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.outgoing_small._proof_1_1 [propext, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.outgoing_eq [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.raw_tag_bill [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.toTarget_Ico [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.outgoing.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.currentPiece [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.ToTarget.mask._simp_1_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.fixedBill.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.paid_stage_cost [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.ToTarget.keep._proof_1_2 [propext, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.fixedBill [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.rowTag [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.ToTarget.keep._proof_1_1 [propext, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.ToTarget.mask [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.visitsC._proof_5 [propext]
+OK CriticalCounting.ForecastSwap.LiftedPulse.clockC._proof_1 [propext]
+OK CriticalCounting.ForecastSwap.LiftedPulse.visitsC [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.clockC [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.greenCapCost [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.greenC [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.green_of_score._proof_1_1 [propext, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.visitsC._proof_6 [propext]
+OK CriticalCounting.ForecastSwap.LiftedPulse.visitsC._proof_1 [propext]
+OK CriticalCounting.ForecastSwap.LiftedPulse.visitsC._proof_4 [propext]
+OK CriticalCounting.ForecastSwap.LiftedPulse.clock_of_score [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.bubbleC [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.green_of_score [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.green_site [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.visitsC._proof_2 [propext]
+OK CriticalCounting.ForecastSwap.LiftedPulse.visitsC._proof_3 [propext]
+OK CriticalCounting.ForecastSwap.LiftedPulse.live_green_total [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.EmissionCount.0.CriticalCounting.ForecastSwap.LiftedPulse.pivot_avoid._proof_1_2 [propext,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.EmissionCount.0.CriticalCounting.ForecastSwap.LiftedPulse.pivot_avoid._proof_1_3 [propext,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.EmissionCount.0.CriticalCounting.ForecastSwap.LiftedPulse.emission_pivot [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.EmissionCount.0.CriticalCounting.ForecastSwap.LiftedPulse.pivot_avoid [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.live_overlap [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.EmissionCount.0.CriticalCounting.ForecastSwap.LiftedPulse.pivot_avoid._proof_1_1 [propext,
+ Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.sum_charge_le_overlap [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.StageSource.0.CriticalCounting.ForecastSwap.LiftedPulse.raw_scale [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.fixedBill_via_mean._proof_1_1 [propext, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.StageSource.0.CriticalCounting.ForecastSwap.LiftedPulse.slotSq_triangle [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.raw_mask_source [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.localMask [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.testedMask.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.mask_sources_at_piece [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.fixedBill_via_mean._simp_1_3 [propext]
+OK CriticalCounting.ForecastSwap.LiftedPulse.slotSq [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.StageSource.0.CriticalCounting.ForecastSwap.LiftedPulse.normVia [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.TestBound.mask [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.clippedMean [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.testedMask [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.TestBound [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.maskSource [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.testedMask.congr_simp [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.fixedBill_via_mean [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.TestBound.le [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.fixed_trial_via_comparisons [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.maskSource.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.clippedMean.eq_1 [propext, Classical.choice, Quot.sound]
+SUMMARY constants=4238 theorems=3286 nonstandard=0
