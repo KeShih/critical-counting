@@ -83,3 +83,6 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.HardCore.Walk.PairSplit
   CriticalCounting.HardCore.Walk.PreSlot
   CriticalCounting.HardCore.Forecast.AlignedDecoder
+  CriticalCounting.HardCore.Forecast.ScreenedCells
+  CriticalCounting.HardCore.Forecast.Chronology
+  CriticalCounting.HardCore.Forecast.VirtualField
