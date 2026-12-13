@@ -97,3 +97,30 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms portExpansion_ratio_ge
 #print axioms portExpansion_ratioLB
 #print axioms portExpansion_algorithm_eps_of_coeffTail
+
+-- Wave 2: Ising (2) and (3); hard-core product/clipping estimates, seed records, bridge.
+#print axioms CriticalCounting.Ising.portExpansion_coeffTail
+#print axioms CriticalCounting.Ising.portExpansion_algorithm_eps_of_oracle
+#print axioms CriticalCounting.Ising.Proposal.coeffTail_expand
+#print axioms CriticalCounting.Ising.Proposal.sum_trees_le
+#print axioms CriticalCounting.Ising.WeightedMultigraph.coeff_succ_Bser_eq_sum_treesD
+#print axioms CriticalCounting.Ising.WeightedMultigraph.rword_inj
+#print axioms CriticalCounting.Ising.WeightedMultigraph.rword_decode
+#print axioms CriticalCounting.Ising.WalkNorm.walkNorm
+#print axioms CriticalCounting.Ising.WalkNorm.rR_le
+#print axioms CriticalCounting.Ising.WalkNorm.portExpansion_walkNorm
+#print axioms CriticalCounting.Product.product_estimate
+#print axioms CriticalCounting.Product.clip_estimate
+#print axioms CriticalCounting.Product.StepInputs.nonlin_step
+#print axioms CriticalCounting.Product.nonlin_of_inputs
+#print axioms CriticalCounting.Product.nonlin_of_inputs_order
+#print axioms CriticalCounting.Product.stepInputs_nonempty
+#print axioms CriticalCounting.Seeds.seed_path_law
+#print axioms CriticalCounting.PortNumbering.seed_nomPath_law
+#print axioms CriticalCounting.PortNumbering.forecastEstimate_of_card_le
+#print axioms CriticalCounting.PortNumbering.seedPush
+#print axioms CriticalCounting.PortNumbering.seedGibbs
+#print axioms CriticalCounting.PortNumbering.seed_push_field
+#print axioms CriticalCounting.PortNumbering.seedTarget_push
+#print axioms CriticalCounting.PortNumbering.seedTarget_forecast_norm
+#print axioms CriticalCounting.PortNumbering.regressionOfSeedTargets

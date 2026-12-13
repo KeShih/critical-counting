@@ -9,13 +9,16 @@ Lean 4 formalization (**partial, in progress**) of
 with `|t_e| ≤ 1/d`; deterministic `exp(O_Δ(1 + log((n+2)/ε))^{C_Δ})` approximation for hard-core
 at `λ_c`) is **not** verified in Lean. What is machine-checked are the self-contained finite,
 algebraic and deterministic steps of the proof listed below. The analytic estimates on which
-Theorem 1 rests — the Ising coefficient tail (2), walk norm (3) and loss propagation (4), the
-simple-walk geometry of Appendix C and the hard-core forecast estimate of Appendices D–E — and
-all running-time claims (no cost model is formalized) are open.
+Theorem 1 rests are partly proved: the Ising coefficient tail (2) and walk norm (3) are proved;
+loss propagation (4) and the numerical coefficient device (§1.4, Appendix A arity `≥ 3` and
+Tape 2), the simple-walk geometry of Appendix C and the hard-core forecast estimate of
+Appendices D–E are open, and so are all running-time claims (no cost model is formalized).
 
 Every listed theorem builds with **no `sorry`, `admit`, `axiom` or `native_decide`** and depends
 only on Lean's standard axioms `propext`, `Classical.choice`, `Quot.sound`
-([`lean/audit/axioms.txt`](lean/audit/axioms.txt), produced by [`lean/Audit.lean`](lean/Audit.lean)).
+([`lean/audit/axioms.txt`](lean/audit/axioms.txt), produced by [`lean/Audit.lean`](lean/Audit.lean);
+exhaustive audits of every declaration of the later modules: [`lean/AuditWave1.lean`](lean/AuditWave1.lean),
+[`lean/AuditWave2.lean`](lean/AuditWave2.lean) → `lean/audit/axioms_wave1.txt`, `axioms_wave2.txt`).
 These are machine-checked Lean proofs; no human has yet reviewed that each Lean *statement*
 matches the paper's intent (the module docstrings quote the paper and list deviations).
 
@@ -52,18 +55,29 @@ run met by the algorithm satisfies `RootRun`, then `|log Ẑ − log Z(G)| ≤ 2
   propagation (`abs_log_hcEstimate_sub_le`).
 * Hypotheses (the paper's analytic inputs): entrywise Gram matching within `εG` of the
   constructed record measures (`gram_cur`, `gram_pull`; Appendix A and §2 "Finite measures"),
-  the empirical nonlinear identity within `κ` (`nonlin`; §2 — now derived by
-  `Nonlinear.nonlin_of_contour` from per-slot product estimates of projected readouts on the contour
-  and clipping bounds, which the paper obtains from Gram matching of pair products and the forecast
-  estimate for analytic readouts), and the forecast comparator with `ℓ¹` bound `BF` and root accuracy
+  the empirical nonlinear identity within `κ` (`nonlin`; §2 — now **derived** by
+  `Product.nonlin_of_inputs` from the primitive per-step inputs `Product.StepInputs`: forecast
+  accuracy of the current angle and of analytic readouts at a coarse and a fine order, Gram matching
+  of the test list and its pair products, the pushforward, coefficient bounds; the product, clipping
+  and slot estimates and the contour identity are proved, and `κ ≤ C_d δ^{1/4}` under the paper's
+  parameter relations, `nonlin_of_inputs_order`), and the forecast comparator with `ℓ¹` bound `BF` and root accuracy
   `δF` (Appendices C–E).  Running time: not yet formalized (no cost model).
+* Seed records (`HardCore/Seeds/`): the nominal Markov path, dyadic midpoint quantile seeds and the
+  seed law (`seed_path_law`, `seed_nomPath_law`), records with next-time seeds, the pushforward for
+  next-time span functions (`seedPush`, `seed_push_field`) and the Gibbs identity (`seedGibbs`); the
+  forecast estimate is stated as `ForecastTheorem` (**not proved**; it holds trivially when
+  `h ≥ 2|S|`, `forecastEstimate_of_card_le`). `Seeds/Reset.lean` (contributed via the Dot helper
+  branch, rechecked here) bridges records to `StepInputs` by resetting unused future calendars in the
+  auxiliary target law (`seedTarget_push`, `seedTarget_forecast_norm`, `regressionOfSeedTargets`).
+  Not yet wired: `PortInj` into `PortNumbering`, the numbering of the current graph `G − D`, Gram
+  matching for the seed records.
 * Non-vacuity: the hypotheses are jointly satisfiable for every graph (`rootRun_exists`,
   `hardcore_hypotheses_consistent`: exact-information runs with `εG = κ = δF = 0` give error
   `→ 0` as `τ → 0`; this instance uses exponentially many tests and says nothing about time).
 
-**Ising with `|t_e| ≤ 1/d` (§1) — conditional correctness proved** (`Ising/Series.lean`,
-`Ising/Algorithm.lean`, `Ising/RatioBounds.lean`, theorem
-`Ising.portExpansion_algorithm_eps_of_coeffTail`): on the port expansion `G̃`, delete the ports in any
+**Ising with `|t_e| ≤ 1/d` (§1) — correctness proved conditional only on the coefficient oracle**
+(`Ising/Series.lean`, `Ising/Algorithm.lean`, `Ising/RatioBounds.lean`, `Ising/Tail/Main.lean`, theorem
+`Ising.portExpansion_algorithm_eps_of_oracle`): on the port expansion `G̃`, delete the ports in any
 order and multiply the factors `1 + Σ_{k=1}^{K} orc(U, x, k)` (`Ising.algorithm`), where `orc` supplies
 approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrder …` and oracle accuracy
 `η = oracleTol …` (explicit, `K = O_Δ(log(n/ε))`), `|log Ẑ − log Z_I(G)| ≤ ε`.
@@ -74,10 +88,13 @@ approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrd
   bounds `Z_U/Z_{U−x} ≤ 8` and `≥ c_Δ > 0` on the port expansion (`portExpansion_ratio_le`,
   `portExpansion_ratio_ge`; the lower bound by spin flips of port blocks instead of the paper's pinned
   pieces, with an unoptimised constant); log-error propagation; explicit parameter choices.
-* Hypotheses: the coefficient tail (2) `|[z^k]B_U(x)| ≤ 3d(1−1/d)^{k−1}` for all residuals
-  (`CoeffTail`; §1.2–1.3; identity (1), the tree expansion, the sign pattern, the envelope domination
-  and the proposal-walk facts it rests on are proved in `Ising/Cycles/` and `Ising/Proposal/`) and the accuracy of the numerical coefficient device at the queried pairs
-  (`OracleAccurate`; §1.3–1.4 and Appendix A).  Running time: not yet formalized.
+* Proved as well: the coefficient tail (2) `|[z^k]B_U(x)| ≤ 3d(1−1/d)^{k−1}` for every residual of the
+  port expansion (`Ising.portExpansion_coeffTail`, `Ising/Tail/`: re-derived tree expansion for
+  parent-dependent orientations, splice encoding of trees as proposal words, active-list decoder with
+  exactly `k − 1` forced closures each of probability `≤ 1 − 1/d`, injectivity), and the walk norm (3)
+  `M(r_R) ≤ C_Δ(1 − M(R))^{−2}` with `C_3 = 150` (`Ising.WalkNorm.walkNorm`, `Ising/WalkNorm/`).
+* Hypothesis: the accuracy of the numerical coefficient device at the queried pairs
+  (`OracleAccurate`; §1.4 and Appendix A).  Running time: not yet formalized.
 
 ## Claim inventory
 
@@ -96,10 +113,10 @@ approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrd
 | §1.2 Deletion identity behind (1): `Z_H(z) = Z_{H−x}(z) + z Σ_{C∋x} w(C) Z_{H−V(C)}(z)` | ✅ | `ZPoly_eq_add_sum`, `Z_induce_eq_add_sum` (real `z`) |
 | §1.2 Identity (1) in `ℝ⟦z⟧`: `B_H(x) = z Σ_{C∋x} w(C) ∏_{v∈C∖x} (1 + B_{H_v}(v))^{−1}`, telescoping to `Z_{H−V(C)}/Z_{H−x}`, independent of orientation | ✅ | `Ising.WeightedMultigraph.Bser_eq_sum_prod`, `ratio_eq_prod`, `stackProd_indep` (`Ising/Cycles/Telescoping.lean`) |
 | §1.2 Expansion into ordered trees of cycles; every tree of size `k` has sign `(−1)^{k−1}` with the positive envelope; signed parameters are dominated tree by tree by the envelope | ✅ | `coeff_succ_Bser_eq_sum_trees`, `coeff_succ_Bser_eq_neg_one_pow_mul`, `abs_coeff_succ_Bser_le_trees`, `abs_coeff_Bser_le` (`Ising/Cycles/Trees.lean`, `Envelope.lean`) |
-| §1.2 Coefficient tail (2): `|[z^k]B_H(x)| ≤ 3d(1−1/d)^{k−1}` (the splice/decoder argument; by the envelope domination it suffices for the positive weights `w`) | ⬜ 🔢 | brute force on port-expanded K₄, K₃,₃, prism (Δ=3, k ≤ 8): max ratio 0.08 — [`checks/eq2_bruteforce.py`](checks/eq2_bruteforce.py) |
-| §1.3 Walk-norm bound (3) | ⬜ | |
+| §1.2 Coefficient tail (2): `|[z^k]B_H(x)| ≤ 3d(1−1/d)^{k−1}` (the splice/decoder argument; by the envelope domination it suffices for the positive weights `w`) | ✅ | `Ising.portExpansion_coeffTail`, `Proposal.coeffTail_expand`, `Proposal.sum_trees_le`, `coeff_succ_Bser_eq_sum_treesD`, `rword_inj`, `rword_decode`, `Tail.sum_kProb_le` (`Ising/Tail/`); also 🔢 [`checks/eq2_bruteforce.py`](checks/eq2_bruteforce.py) |
+| §1.3 Walk-norm bound (3) `M(r_R) ≤ C_Δ(1 − M(R))^{−2}`; `M` bounds the sup norm | ✅ | `Ising.WalkNorm.walkNorm`, `rR_le`, `portExpansion_walkNorm` (`Ising/WalkNorm/`; `r_R` is half the sum over oriented rooted cycle words — the 2-to-1 map to simple cycles is not formalized; `Δ ≥ 3`) |
 | §1.4 Ratio bounds in physical vertex removal (`≤ 8`, `≥ c_Δ`) | ✅ | `portExpansion_ratio_le`, `portExpansion_ratio_ge` |
-| §1.2 Truncation at `K = O(log(n/ε))` at `z = 1`, telescoped product, relative error | ✅ (given (2)) | `ZPoly_one_eq_mul_tsum`, `abs_tsum_sub_sum_le`, `algorithm_correct` |
+| §1.2 Truncation at `K = O(log(n/ε))` at `z = 1`, telescoped product, relative error | ✅ | `ZPoly_one_eq_mul_tsum`, `abs_tsum_sub_sum_le`, `algorithm_correct`, `portExpansion_algorithm_eps_of_oracle` |
 | §1.4 Loss propagation (4), numerical device | ⬜ | |
 
 ### §2 Hard-core
@@ -112,10 +129,12 @@ approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrd
 | `Y = F(y)` by factoring joint vacancy in slot order (missing slots = angle 0) | ✅ | `hcAngle_eq_angF` |
 | Directed setting: at most `d` live slots when the predecessor is vacant | ✅ | `card_alive_nbrs_le` |
 | Contraction: `F` is 1-Lipschitz for root-mean-square distance (numerator `D + λ(1 − dΣp_i) ≥ 0`) | ✅ | `gap_ineq`, `angF_sq_sub_le` (all real tuples; AM–GM proof instead of convexity) |
-| Forecast estimate `‖f − proj f‖₂ ≤ e^{−L}`, `h = L^{O(1)}` (Appendices D–E) | ⬜ | main open input |
+| Seeds: nominal path, dyadic midpoint quantile seeds, law pushforward; records, pushforward of next-time span functions with weight `1/d`, Gibbs identity on records | ✅ | `Seeds.seed_path_law`, `PortNumbering.seed_nomPath_law`, `seedPush`, `seed_push_field`, `seedGibbs`, `seedTarget_push` (`HardCore/Seeds/`) |
+| Forecast estimate `‖f − proj f‖₂ ≤ e^{−L}`, `h = L^{O(1)}` (Appendices D–E) | ⬜ stated | `ForecastTheorem` (Prop, not proved); trivial case `forecastEstimate_of_card_le` |
 | Finite measures: greedy record choice ("`4D + 2` per step") | ✅ | `Integration.norm_sq_sum_le_of_inner_le` |
 | Gram matching controls `L²` norms within `‖c‖₁√ε` | ✅ | `abs_sqrt_quad_sub_le` |
-| Empirical nonlinear identity (Cauchy contours): `F` holomorphic on `|Im z_i| < 1/(4d)` with bound `8 + π`; product Cauchy formula on rectangles; iteration over the `d` slots; `nonlin` of `RegressionRun` from per-slot product estimates and clipping bounds | 🟡 | `HardCore/Nonlinear/`: `differentiableOn_angFc`, `angF_eq_iterRect`, `l1_sub_prod_inv_le`, `nonlin_of_contour` (product estimates and clipping bounds are its hypotheses; consistency: `nonlin_hypotheses_consistent`) |
+| Empirical nonlinear identity (Cauchy contours): `F` holomorphic on `|Im z_i| < 1/(4d)` with bound `8 + π`; product Cauchy formula on rectangles; iteration over the `d` slots | ✅ | `HardCore/Nonlinear/`: `differentiableOn_angFc`, `angF_eq_iterRect`, `l1_sub_prod_inv_le`, `nonlin_of_contour` |
+| Product estimate, clipping estimate, slot estimate; `nonlin` of `RegressionRun` from forecast accuracy + Gram matching of pair products; `κ = O(δ^{1/4})` | ✅ (given the forecast and Gram inputs) | `Product.product_estimate`, `clip_estimate`, `StepInputs.nonlin_step`, `nonlin_of_inputs`, `nonlin_of_inputs_order` (`HardCore/Product/`; non-vacuity `stepInputs_nonempty`) |
 | Backward ridge regression: projection in the augmented space | ✅ | `pythag_of_min`, `ridge_error` |
 | Backward chain `a_t ≤ a_{t+1} + O(δ^{1/4})` ⇒ `a_0 ≤ H·O(δ^{1/4})` | 🟡 | `wnorm_angF_clip_le`, `backward_chain` (forecast, identity and Gram-matching inputs are hypotheses) |
 | Deletion telescoping `Z = ∏ (1 + λ ∏ sech² Y_i)` | ✅ | `hcZ_eq_prod_cosh_sq`, `cosh_sq_hcAngle_eq`, `hcZ_ratio_eq_delFactor` |
@@ -138,14 +157,34 @@ approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrd
 | D: (U1)–(U22), transport (T1)–(T3), (A1)–(A4e), (H1)–(H2) | ⬜ | |
 | E: triangular algebra, order induction (I)–(II), midpoint coordinates, replacements | ⬜ | |
 
+## Points of the paper made precise by the formalization
+
+None of these is an error in the paper; each is a reading the Lean statements had to fix
+(AI-reviewed, not yet human-checked).
+
+* (2): "the orientation choice does not change the formal coefficient" — the orientation needed by the
+  encoding depends on the parent's departure dart, so the tree expansion is re-derived for
+  parent-dependent orientations (it only uses that the telescoped stack product depends on the slot
+  set). The `(1 − 1/d)` cost per closure needs "forced" to be a function of the word prefix, which the
+  paper's active-list decoder provides.
+* (3): the definition of `M` must say whether the tail of the starting dart counts as visited (Lean:
+  visited `= {head e}`; either convention works); cycles through the initial incoming dart need the
+  first-return argument; "summing over the two directions" is handled by reversal.
+* Seeds: the port numbering must be injective (automatic for simple graphs; Lean's `PortNumbering`
+  does not yet require it, `PortInj` is a separate hypothesis); the nominal chain and hence the seed
+  law of the forecast estimate live on the current graph `G − D`; the pushforward with weight `1/d`
+  holds for functions of the next record's current seeds only (as the paper says, no nested
+  calendars), so the product step uses a reset auxiliary target (`Seeds/Reset.lean`).
+* Product step: `ν_t = Σ_b ν_{t,b}` has mass `≤ μ_t(Ω) + O(εG)`, not `≤ 1`; constants only.
+
 ## Layout
 
 ```
-lean/CriticalCounting/HardCore/    Params, Contraction, Recursion, Regression, Assembly, Algorithm, History, Main, Witness, Nonlinear/
+lean/CriticalCounting/HardCore/    Params, Contraction, Recursion, Regression, Assembly, Algorithm, History, Main, Witness, Nonlinear/, Product/, Seeds/
 lean/CriticalCounting/Integration/ Greedy, GreedyRat, Ratio, Anova, Tapes/
-lean/CriticalCounting/Ising/       Defs, EqualityPort, EvenSubgraph, CycleRecursion, Series, Algorithm, RatioBounds, Cycles/, Proposal/
+lean/CriticalCounting/Ising/       Defs, EqualityPort, EvenSubgraph, CycleRecursion, Series, Algorithm, RatioBounds, Cycles/, Proposal/, Tail/, WalkNorm/
 lean/CriticalCounting/Fourier/     BooleanTail, Switch* (Boolean 2-CNF switching lemma), Selector* (finite product spaces)
-lean/Audit.lean, lean/audit/       axiom audit (main theorems); lean/AuditWave1.lean: every theorem of the wave-1 and selector modules
+lean/Audit.lean, lean/audit/       axiom audit (main theorems); lean/AuditWave1.lean, AuditWave2.lean: every declaration of the later modules
 checks/                            numerical sanity checks (evidence, not proofs)
 paper/                             the paper
 ```

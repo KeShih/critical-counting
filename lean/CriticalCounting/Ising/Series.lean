@@ -30,7 +30,8 @@ that a coefficient bound of the shape (2) lets one evaluate it at `z = 1` and tr
   has constant coefficient `1`, so it is invertible).
 * `CoeffTail H A r`: the coefficient bound `|[z^k] B_{H[U]}(x)| ≤ A r^{k−1}` for every residual
   `U`, every `x ∈ U` and every `k ≥ 1`.  The paper's (2) is `CoeffTail H (3d) (1 − 1/d)`; it is
-  **not** proved here and is used only as a hypothesis.
+  used as a hypothesis in this file and proved for the equality-port expansion in
+  `Ising/Tail/Main.lean` (`Ising.portExpansion_coeffTail`).
 
 ## Main results
 
@@ -45,8 +46,9 @@ that a coefficient bound of the shape (2) lets one evaluate it at `z = 1` and tr
 Deviations from the paper's wording: the paper's `Z_H(z)` is the polynomial `ZPolyP` (the sum over
 even edge sets weighted by `z ^ (number of components)`, as in `CriticalCounting.Ising.ZPoly`); the
 quotient defining `B_H(x)` is taken in the ring of formal power series, so the coefficients
-`[z^k] B_H(x)` are formal.  The paper's bound (2) is a hypothesis (`CoeffTail`), stated for all
-induced residuals `H[U]` and with general constants `A`, `r`.
+`[z^k] B_H(x)` are formal.  The paper's bound (2) is a hypothesis here (`CoeffTail`), stated for
+all induced residuals `H[U]` and with general constants `A`, `r`; it is discharged for the port
+expansion by `Ising.portExpansion_coeffTail` (`Ising/Tail/Main.lean`).
 -/
 
 noncomputable section
@@ -168,9 +170,9 @@ theorem coeff_Bser_zero (U : Finset V) (x : V) : PowerSeries.coeff 0 (H.Bser U x
     PowerSeries.constantCoeff_inv, constantCoeff_ZPolyP, constantCoeff_ZPolyP, map_one]
   norm_num
 
-/-- **The coefficient bound (2), as a hypothesis.** `|[z^k] B_{H[U]}(x)| ≤ A r^{k − 1}` for every
+/-- **The coefficient bound (2), as a predicate.** `|[z^k] B_{H[U]}(x)| ≤ A r^{k − 1}` for every
 residual `U`, every `x ∈ U` and every `k ≥ 1`.  The paper's (2) is the case `A = 3d`,
-`r = 1 − 1/d`. -/
+`r = 1 − 1/d`, proved for the port expansion as `Ising.portExpansion_coeffTail`. -/
 def CoeffTail (A r : ℝ) : Prop :=
   ∀ U : Finset V, ∀ x ∈ U, ∀ k : ℕ, 1 ≤ k →
     |PowerSeries.coeff k (H.Bser U x)| ≤ A * r ^ (k - 1)

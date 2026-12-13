@@ -104,3 +104,32 @@
 'CriticalCounting.Ising.portExpansion_algorithm_eps_of_coeffTail' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CriticalCounting.Ising.portExpansion_coeffTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.portExpansion_algorithm_eps_of_oracle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Proposal.coeffTail_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.sum_trees_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.coeff_succ_Bser_eq_sum_treesD' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.rword_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.rword_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WalkNorm.walkNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WalkNorm.rR_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WalkNorm.portExpansion_walkNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Product.product_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Product.clip_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Product.StepInputs.nonlin_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Product.nonlin_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Product.nonlin_of_inputs_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Product.stepInputs_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Seeds.seed_path_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.seed_nomPath_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.forecastEstimate_of_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.seedPush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.seedGibbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.seed_push_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.seedTarget_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.seedTarget_forecast_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.regressionOfSeedTargets' depends on axioms: [propext, Classical.choice, Quot.sound]
