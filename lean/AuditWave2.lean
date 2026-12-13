@@ -53,6 +53,7 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.HardCore.Seeds.Records
   CriticalCounting.HardCore.Seeds.Reset
   CriticalCounting.HardCore.Seeds.Root
+  CriticalCounting.HardCore.Seeds.Projection
   CriticalCounting.HardCore.Product.Normalize
   CriticalCounting.HardCore.Residual
   CriticalCounting.Ising.Tail.Stack

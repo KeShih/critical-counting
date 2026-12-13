@@ -155,6 +155,7 @@ approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrd
 | Deletion telescoping `Z = ∏ (1 + λ ∏ sech² Y_i)` | ✅ | `hcZ_eq_prod_cosh_sq`, `cosh_sq_hcAngle_eq`, `hcZ_ratio_eq_delFactor` |
 | Self-reduction on the residual graph `G − D` (estimator called on `G[S]`) | ✅ | `Residual.algorithm_correct`, `Residual.angle`, `Residual.forecast` (`HardCore/Residual.lean`, Dot handoff) |
 | Root prediction from seed records; merged empirical pieces | ✅ | `PortNumbering.seedRootEvalError` (`Seeds/Root.lean`), `Product.guardedMerge_correct` (`Product/Normalize.lean`), Dot handoffs |
+| Forecast transfer: an approximant under the product seed law gives a record regression predictor with the same tolerance and `ℓ¹` cost (current angle; analytic child readouts on positive-mass records) | ✅ | `PortNumbering.seedProjection_l2`, `seedForecast_angle`, `seedForecast_readout` (`Seeds/Projection.lean`, Dot handoff) |
 | Log factors have coordinate derivatives ≤ 2; relative error of the assembled product | ✅ | `log_factor_lipschitz`, `abs_log_prod_factors_sub_le` |
 | Running time `exp((1 + log((n+2)/ε))^{O_Δ(1)})` | ⬜ | no cost model |
 

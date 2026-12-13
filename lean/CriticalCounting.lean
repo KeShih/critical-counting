@@ -15,6 +15,7 @@ import CriticalCounting.HardCore.Seeds.Consistency
 import CriticalCounting.HardCore.Seeds.Forecast
 import CriticalCounting.HardCore.Seeds.Reset
 import CriticalCounting.HardCore.Seeds.Root
+import CriticalCounting.HardCore.Seeds.Projection
 import CriticalCounting.HardCore.Product.Normalize
 import CriticalCounting.HardCore.Residual
 import CriticalCounting.Integration.Greedy

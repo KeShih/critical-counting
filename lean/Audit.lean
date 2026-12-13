@@ -134,6 +134,9 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.PortNumbering.seed_eq_default_zero
 #print axioms CriticalCounting.PortNumbering.seedRootError
 #print axioms CriticalCounting.PortNumbering.seedRootEvalError
+#print axioms CriticalCounting.PortNumbering.seedProjection_l2
+#print axioms CriticalCounting.PortNumbering.seedForecast_angle
+#print axioms CriticalCounting.PortNumbering.seedForecast_readout
 #print axioms CriticalCounting.Product.guardedMerge_correct
 #print axioms CriticalCounting.Product.pattern_budget
 #print axioms CriticalCounting.Residual.hcZ_map
