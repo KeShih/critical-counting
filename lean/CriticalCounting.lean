@@ -32,6 +32,7 @@ import CriticalCounting.HardCore.Forecast.PrefixDensityBellman
 import CriticalCounting.HardCore.Forecast.PrefixDensityTelescope
 import CriticalCounting.HardCore.Forecast.LayerEnergy
 import CriticalCounting.HardCore.Forecast.SignedSwap
+import CriticalCounting.HardCore.Forecast.ReadoutBudget
 import CriticalCounting.Integration.Greedy
 import CriticalCounting.Integration.GreedyRat
 import CriticalCounting.Integration.GreedyInt

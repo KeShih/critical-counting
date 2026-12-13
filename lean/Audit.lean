@@ -205,3 +205,7 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.PrefixDensity.stopped_telescope
 #print axioms CriticalCounting.ForecastSwap.single_Q
 #print axioms CriticalCounting.ForecastSwap.replacement_bound
+#print axioms CriticalCounting.ForecastSwap.plus_spike
+#print axioms CriticalCounting.ForecastSwap.cutoff_pays
+#print axioms CriticalCounting.ForecastSwap.tail_weighted
+#print axioms CriticalCounting.ForecastSwap.tail_of_majorant

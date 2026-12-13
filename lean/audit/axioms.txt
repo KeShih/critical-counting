@@ -212,3 +212,7 @@
 'CriticalCounting.PrefixDensity.stopped_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.ForecastSwap.single_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.ForecastSwap.replacement_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.plus_spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.cutoff_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.tail_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.tail_of_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
