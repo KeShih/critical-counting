@@ -1,0 +1,53 @@
+import CriticalCounting
+
+/-! Axiom audit: run `lake env lean Audit.lean`. Every theorem below must depend only on
+`propext`, `Classical.choice`, `Quot.sound`. Output is recorded in `audit/axioms.txt`. -/
+
+open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising
+
+-- Hard-core (§2, App. D)
+#print axioms angF_yStar
+#print axioms angF_mem_Ico
+#print axioms gap_ineq
+#print axioms angF_sq_sub_le
+#print axioms isIndep_iff
+#print axioms hcZ_rec
+#print axioms cosh_sq_hcAngle
+#print axioms tanh_sq_hcAngle
+#print axioms hcZ_sdiff_eq
+#print axioms hcAngle_eq_angF
+#print axioms card_alive_nbrs_le
+#print axioms hcZ_eq_prod_cosh_sq
+#print axioms cosh_sq_hcAngle_eq
+#print axioms pythag_of_min
+#print axioms ridge_error
+#print axioms wnorm_angF_clip_le
+#print axioms backward_chain
+#print axioms log_factor_lipschitz
+#print axioms abs_log_prod_factors_sub_le
+#print axioms hcZ_ratio_eq_delFactor
+#print axioms abs_sqrt_quad_sub_le
+-- Appendix A / B integration and ANOVA
+#print axioms IsGreedy.norm_mean_sub_le
+#print axioms IsGreedy.norm_mean_sub_le'
+#print axioms greedySeq_norm_mean_sub_le
+#print axioms qSeq_norm_mean_sub_le
+#print axioms norm_sq_sum_le_of_inner_le
+#print axioms abs_div_sub_div_le
+#print axioms norm_div_sub_div_le
+#print axioms abs_anova_le
+#print axioms sum_anova
+#print axioms abs_anovaTrunc_le
+#print axioms anova_orthogonal
+-- Ising (§1.1–1.2)
+#print axioms WeightedMultigraph.Z_ofSimpleGraph
+#print axioms WeightedMultigraph.Z_expand
+#print axioms WeightedMultigraph.degree_expand_le
+#print axioms Z_portExpansion
+#print axioms degree_portExpansion_le
+#print axioms exists_subcubic_expansion
+#print axioms WeightedMultigraph.Z_eq_sum_isEven
+#print axioms WeightedMultigraph.degIn_eq_zero_or_two
+#print axioms WeightedMultigraph.ZPoly_eq_add_sum
+#print axioms WeightedMultigraph.Z_induce_eq_add_sum
+#print axioms WeightedMultigraph.polymersThrough_degIn

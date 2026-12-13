@@ -1,0 +1,7 @@
+K4 0 max ratio |coef|/bound = 0.0625 at k,coef,bound (1, 0.375, 6.0)
+K4 1 max ratio |coef|/bound = 0.0625 at k,coef,bound (1, 0.375, 6.0)
+K33 0 max ratio |coef|/bound = 0.0781 at k,coef,bound (1, 0.46875, 6.0)
+K33 1 max ratio |coef|/bound = 0.0781 at k,coef,bound (1, 0.46875, 6.0)
+prism 0 max ratio |coef|/bound = 0.0755 at k,coef,bound (1, 0.453125, 6.0)
+prism 1 max ratio |coef|/bound = 0.0755 at k,coef,bound (1, 0.453125, 6.0)
+
