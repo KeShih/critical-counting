@@ -211,3 +211,6 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.ForecastSwap.tail_of_majorant
 #print axioms CriticalCounting.PrefixDensity.Reversal.backward_pair
 #print axioms CriticalCounting.PrefixDensity.Reversal.prefix_reversal
+#print axioms CriticalCounting.ForecastLayers.screen_product
+#print axioms CriticalCounting.ForecastLayers.screened_domination
+#print axioms CriticalCounting.ForecastLayers.screened_recovery

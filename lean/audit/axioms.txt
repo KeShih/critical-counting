@@ -218,3 +218,6 @@
 'CriticalCounting.ForecastSwap.tail_of_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.PrefixDensity.Reversal.backward_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.PrefixDensity.Reversal.prefix_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.screen_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.screened_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.screened_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
