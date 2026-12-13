@@ -173,3 +173,8 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.Ising.WalkNorm.RetainedBudget.target_bias
 #print axioms CriticalCounting.Integration.TapeInt.run_eq
 #print axioms CriticalCounting.Integration.TapeInt.score_bits
+#print axioms CriticalCounting.AngularLoss.Warm.warm_moment
+#print axioms CriticalCounting.AngularLoss.Warm.power_concave
+#print axioms CriticalCounting.Triangular.row_recur
+#print axioms CriticalCounting.Triangular.StableFamily.majorize
+#print axioms CriticalCounting.Triangular.scoped_envelope

@@ -60,6 +60,8 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.HardCore.Forecast.TriangularStack
   CriticalCounting.HardCore.Forecast.AngularLoss
   CriticalCounting.HardCore.Forecast.NeutralDecay
+  CriticalCounting.HardCore.Forecast.WarmMoment
+  CriticalCounting.HardCore.Forecast.TriangularReadout
   CriticalCounting.Integration.GreedyInt
   CriticalCounting.Ising.Tail.Stack
   CriticalCounting.Ising.Tail.Orient
