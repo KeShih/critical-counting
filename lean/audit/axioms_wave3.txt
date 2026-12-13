@@ -1755,4 +1755,80 @@ OK CriticalCounting.ForecastLayers.span_of_levels [propext, Classical.choice, Qu
 OK CriticalCounting.ForecastLayers.common_error [propext, Classical.choice, Quot.sound]
 OK CriticalCounting.ForecastLayers.span_of_dyadic [propext, Classical.choice, Quot.sound]
 OK CriticalCounting.ForecastLayers.cEnergy [propext, Classical.choice, Quot.sound]
-SUMMARY constants=1737 theorems=1322 nonstandard=0
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.exp_step [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.HardCore.Walk.green.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.HardCore.Walk.ScoreExp.potential_le [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.cut.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.cut [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.ext_row_le._proof_1_2 [propext,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.tip.match_1 []
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.wt [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.HardCore.Walk.ScoreExp.potential.eq_1 [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.tip.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.HardCore.Walk.ScoreExp.row [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.HardCore.Walk.ScoreExp.row.congr_simp [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.HardCore.Walk.ScoreExp.tail_le [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.score_cons [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.tip.match_1.eq_2 []
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.ext_row_le [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.cuts_le [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.tip.match_1.splitter []
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.wt.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.tip.match_1.eq_1 []
+OK CriticalCounting.HardCore.Walk.greenJ.congr_simp [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.wt_nonneg [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.HardCore.Walk.ScoreExp.score.eq_1 [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.row_sub_le._proof_1_5 [propext,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.tip [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.ext_row_le._proof_1_1 [propext,
+ Quot.sound]
+OK CriticalCounting.HardCore.Walk.ScoreExp.score [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.score_take [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.HardCore.Walk.ScoreExp.row.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.HardCore.Walk.ScoreExp.potential [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.row_sub_le [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.greenJ_weighted [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.tip.eq_2 [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.score_mark [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.row_nonneg [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Walk.ScoreExp.0.CriticalCounting.HardCore.Walk.ScoreExp.cut_le [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.HardCore.Walk.green.congr_simp [propext, Classical.choice, Quot.sound]
+SUMMARY constants=1774 theorems=1351 nonstandard=0

@@ -82,6 +82,7 @@ import CriticalCounting.Ising.SpineCap
 import CriticalCounting.Ising.SpineLayer
 import CriticalCounting.Ising.SpineStation
 import CriticalCounting.Ising.SpineSignedRow
+import CriticalCounting.Ising.SpineMoves
 import CriticalCounting.Ising.Proposal.Batch
 import CriticalCounting.Ising.WalkNorm.RetainedBudget
 import CriticalCounting.Fourier.BooleanTail
@@ -140,3 +141,4 @@ import CriticalCounting.HardCore.Walk.Completion
 import CriticalCounting.HardCore.Walk.Entropy
 import CriticalCounting.HardCore.Walk.Ports
 import CriticalCounting.HardCore.Forecast.ForecastBridge
+import CriticalCounting.HardCore.Walk.ScoreExp

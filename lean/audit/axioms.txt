@@ -332,3 +332,8 @@
 'CriticalCounting.Integration.Tapes.Compact.DP.Input.materialize_error' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CriticalCounting.Ising.Spine.Moves.kernel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Moves.walk_proposal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Moves.walk_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.ScoreExp.potential_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.ScoreExp.tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]

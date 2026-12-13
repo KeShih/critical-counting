@@ -301,3 +301,8 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.Integration.Tapes.Compact.DP.Input.picker_error
 #print axioms CriticalCounting.Integration.Tapes.Compact.DP.sweepKeys_le
 #print axioms CriticalCounting.Integration.Tapes.Compact.DP.Input.materialize_error
+#print axioms CriticalCounting.Ising.Spine.Moves.kernel_sum
+#print axioms CriticalCounting.Ising.Spine.Moves.walk_proposal
+#print axioms CriticalCounting.Ising.Spine.Moves.walk_paid
+#print axioms CriticalCounting.HardCore.Walk.ScoreExp.potential_le
+#print axioms CriticalCounting.HardCore.Walk.ScoreExp.tail_le

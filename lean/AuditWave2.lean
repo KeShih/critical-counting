@@ -112,6 +112,7 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.Ising.SpineLayer
   CriticalCounting.Ising.SpineStation
   CriticalCounting.Ising.SpineSignedRow
+  CriticalCounting.Ising.SpineMoves
   CriticalCounting.Integration.Tapes.CompactSupport
   CriticalCounting.Integration.Tapes.GramBounds
   CriticalCounting.Integration.Tapes.IntegerGreedy

@@ -4093,6 +4093,81 @@ OK _private.CriticalCounting.Ising.SpineSignedRow.0.CriticalCounting.Ising.Spine
 OK _private.CriticalCounting.Ising.SpineSignedRow.0.CriticalCounting.Ising.Spine.SignedRow.childLaw.match_1.eq_1 [propext,
  Quot.sound]
 OK CriticalCounting.Ising.Spine.Retain.law.congr_simp [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.walk_paid._proof_1_5 [propext, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.draw.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.terminal_bound [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.walk_proposal [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.idle._proof_1 [propext]
+OK CriticalCounting.Ising.Spine.Moves.advance.match_1 []
+OK CriticalCounting.Ising.Spine.Moves.walk_zero [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.draw.eq_2 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.walk._sunfold [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.kernel [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.terminal.eq_2 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.advance.eq_1 []
+OK CriticalCounting.Ising.Spine.Moves.Move []
+OK _private.CriticalCounting.Ising.SpineMoves.0.CriticalCounting.Ising.Spine.Moves.draw.match_1.eq_1 []
+OK CriticalCounting.Ising.Spine.Moves.advance []
+OK CriticalCounting.Ising.Spine.Moves.kernel_sum [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.Ising.SpineMoves.0.CriticalCounting.Ising.Spine.Moves.walk.match_1.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.walk_total [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.Ising.SpineMoves.0.CriticalCounting.Ising.Spine.Moves.narrow._simp_1_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.Ising.SpineMoves.0.CriticalCounting.Ising.Spine.Moves.terminal.match_1.eq_1 []
+OK CriticalCounting.Ising.Spine.Moves.walk.eq_def [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.kernel_dead [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.walk.eq_2 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.idle.eq_1 [propext]
+OK CriticalCounting.Ising.Spine.Moves.draw [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.walk_dead [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.Mark []
+OK _private.CriticalCounting.Ising.SpineMoves.0.CriticalCounting.Ising.Spine.Moves.advance.match_1.eq_1 []
+OK CriticalCounting.Ising.Spine.Moves.idle [propext]
+OK _private.CriticalCounting.Ising.SpineMoves.0.CriticalCounting.Ising.Spine.Moves.advance.match_1.splitter []
+OK _private.CriticalCounting.Ising.SpineMoves.0.CriticalCounting.Ising.Spine.Moves.advance.match_1.eq_2 []
+OK CriticalCounting.Ising.Spine.Moves.draw.match_1 []
+OK CriticalCounting.Ising.Spine.Moves.terminal [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.terminal.match_1 []
+OK CriticalCounting.Ising.Spine.Moves.walk._unsafe_rec [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.kernel_live [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.terminal_encode [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.kernel_apply [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.Ising.SpineMoves.0.CriticalCounting.Ising.Spine.Moves.terminal.match_1.splitter []
+OK _private.CriticalCounting.Ising.SpineMoves.0.CriticalCounting.Ising.Spine.Moves.walk.match_1.eq_2 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.walk.match_1 [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.Ising.SpineMoves.0.CriticalCounting.Ising.Spine.Moves.terminal.match_1.eq_2 []
+OK CriticalCounting.Ising.Spine.Moves.kernel_nonneg [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.Ising.SpineMoves.0.CriticalCounting.Ising.Spine.Moves.walk.match_1.splitter [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.mark_card [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.advance.eq_2 []
+OK _private.CriticalCounting.Ising.SpineMoves.0.CriticalCounting.Ising.Spine.Moves.draw.match_1.eq_2 []
+OK CriticalCounting.Ising.Spine.Moves.terminal.eq_1 [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.Ising.SpineMoves.0.CriticalCounting.Ising.Spine.Moves.draw.match_1.splitter []
+OK _private.CriticalCounting.Ising.SpineMoves.0.CriticalCounting.Ising.Spine.Moves.narrow._proof_1_3 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.draw._proof_1 [propext]
+OK _private.CriticalCounting.Ising.SpineMoves.0.CriticalCounting.Ising.Spine.Moves.narrow [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.walk_live [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.kernel.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.walk_paid._proof_1_4 [propext, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.advance_idle [propext]
+OK _private.CriticalCounting.Ising.SpineMoves.0.CriticalCounting.Ising.Spine.Moves.narrow._simp_1_2 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.walk.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.walk._f [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.walk [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.Ising.Spine.Moves.walk_paid [propext, Classical.choice, Quot.sound]
 OK CriticalCounting.Integration.Tapes.Compact.keep.eq_1 [propext, Classical.choice, Quot.sound]
 OK _private.CriticalCounting.Integration.Tapes.CompactSupport.0.PSigma.casesOn._arg_pusher []
 OK CriticalCounting.Integration.Tapes.Compact.greedyRule [propext, Classical.choice, Quot.sound]
@@ -4584,4 +4659,4 @@ OK CriticalCounting.Ising.WalkNorm.RetainedBudget.bits_suffice [propext, Classic
 OK CriticalCounting.Ising.WalkNorm.RetainedBudget.tilted_of_square [propext, Classical.choice, Quot.sound]
 OK CriticalCounting.Ising.WalkNorm.Chain.val_le_fresh_budget [propext, Classical.choice, Quot.sound]
 OK CriticalCounting.Ising.WalkNorm.RetainedBudget.target_bias [propext, Classical.choice, Quot.sound]
-SUMMARY constants=4410 theorems=3083 nonstandard=0
+SUMMARY constants=4471 theorems=3125 nonstandard=0
