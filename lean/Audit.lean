@@ -209,3 +209,5 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.ForecastSwap.cutoff_pays
 #print axioms CriticalCounting.ForecastSwap.tail_weighted
 #print axioms CriticalCounting.ForecastSwap.tail_of_majorant
+#print axioms CriticalCounting.PrefixDensity.Reversal.backward_pair
+#print axioms CriticalCounting.PrefixDensity.Reversal.prefix_reversal

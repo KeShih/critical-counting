@@ -68,6 +68,7 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.HardCore.Forecast.RawRowTrial
   CriticalCounting.HardCore.Forecast.PrefixDensityBellman
   CriticalCounting.HardCore.Forecast.PrefixDensityTelescope
+  CriticalCounting.HardCore.Forecast.PrefixReversal
   CriticalCounting.HardCore.Forecast.LayerEnergy
   CriticalCounting.HardCore.Forecast.SignedSwap
   CriticalCounting.HardCore.Forecast.ReadoutBudget

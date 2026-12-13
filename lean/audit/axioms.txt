@@ -216,3 +216,5 @@
 'CriticalCounting.ForecastSwap.cutoff_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.ForecastSwap.tail_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.ForecastSwap.tail_of_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PrefixDensity.Reversal.backward_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PrefixDensity.Reversal.prefix_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]

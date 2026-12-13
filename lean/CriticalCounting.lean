@@ -30,6 +30,7 @@ import CriticalCounting.HardCore.Forecast.TriangularReadout
 import CriticalCounting.HardCore.Forecast.RawRowTrial
 import CriticalCounting.HardCore.Forecast.PrefixDensityBellman
 import CriticalCounting.HardCore.Forecast.PrefixDensityTelescope
+import CriticalCounting.HardCore.Forecast.PrefixReversal
 import CriticalCounting.HardCore.Forecast.LayerEnergy
 import CriticalCounting.HardCore.Forecast.SignedSwap
 import CriticalCounting.HardCore.Forecast.ReadoutBudget
