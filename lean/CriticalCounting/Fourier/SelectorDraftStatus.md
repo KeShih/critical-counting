@@ -13,3 +13,9 @@ Original agent drafts and hashes were archived before integration. This commit
 replaces the earlier draft-only status. The product-degree and multiplier
 follow-on is separate from this checkpoint; the paper's main theorem is not
 verified by this result.
+
+The follow-on `SelectorProduct.lean` was also source-checked at pinned
+Lean 4.33.1. Its `l2_degree_mul` and `validity_multiplier_transfer` depend
+only on the three standard axioms. Product degree is in L² and agrees
+with pointwise formulas only on the support, so zero-mass tuples are allowed.
+The transfer controls squared L² error and the degree of the truncated product.
