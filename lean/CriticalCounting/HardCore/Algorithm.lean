@@ -32,8 +32,8 @@ solution, and `exists_ridge_minimizer` shows runs exist).
   `‖cF t‖₁ ≤ BF`;
 * `nonlin`: the empirical nonlinear identity `‖p_t − F(C(q))‖_{2,ν_t} ≤ κ` (derived in the paper
   from the forecast estimate and Gram matching by Cauchy contours);
-* `push`: the exact pushforward of the live law through the slots (proved for the history tree
-  in `History.lean`).
+* `push`: the exact pushforward of the live law through the slots, required only for next-time
+  span functions (proved for the history tree, for all functions, in `Main.lean`).
 
 ## Main results
 
@@ -239,8 +239,10 @@ structure RegressionRun (d : ℕ) (Ω ι : Type*) [Fintype Ω] [Fintype ι] wher
   gram_cur : ∀ t < H, ∀ a b, |gram (μ t) (φ t) a b - gram (ν t) (φ t) a b| ≤ εG
   gram_pull : ∀ t < H, ∀ a b,
     |pullGram (ν t) pull (φ (t + 1)) a b - pullGram (μ t) pull (φ (t + 1)) a b| ≤ εG
-  /-- exact pushforward of the live law (hypothesis here; proved for the history tree) -/
-  push : ∀ t < H, ∀ g : Ω → ℝ, pullSq (μ t) pull g = wnorm (μ (t + 1)) g ^ 2
+  /-- exact pushforward of the live law, for next-time span functions (hypothesis here; proved
+  for the history tree, for all functions, in `HardCore/Main.lean`) -/
+  push : ∀ t < H, ∀ c : ι → ℝ,
+    pullSq (μ t) pull (fit (φ (t + 1)) c) = wnorm (μ (t + 1)) (fit (φ (t + 1)) c) ^ 2
   /-- empirical nonlinear identity (hypothesis) -/
   κ : ℝ
   nonlin : ∀ t < H, wnorm (ν t) (fun ω => response d pull (fit (φ (t + 1)) (cF (t + 1))) ω

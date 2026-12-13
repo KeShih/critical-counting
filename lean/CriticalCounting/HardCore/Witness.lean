@@ -160,7 +160,7 @@ theorem rootRun_exists (hd : 2 ≤ d) {st : HState V d} (hst : P.Good st) {H : �
       εG := 0
       gram_cur := fun t _ a b => by simp
       gram_pull := fun t _ a b => by simp
-      push := fun t ht g => P.truePush (by omega) st H ht g
+      push := fun t ht c => P.truePush (by omega) st H ht _
       κ := 0
       nonlin := fun t ht => by
         -- the integrand vanishes on the support of the law
