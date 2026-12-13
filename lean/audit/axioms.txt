@@ -459,3 +459,76 @@
 'CriticalCounting.Ising.Spine.Micro.physical_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.Ising.Spine.Micro.physical_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.Ising.Spine.Micro.physical_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.appendixC_claims' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.appendixC_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.appendixC_G3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.appendixC_G2_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.bare_score_claims' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.bare_score_paper_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.CycleCode.additiveScore_of_heat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.HardCore.Walk.ScoreMoment.neighborhood_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.HardCore.Walk.ScoreMoment.cycleCharge_eq_two_cs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.HardCore.Walk.ScoreStopped.G2TailClaim_of_green' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.HardCore.Walk.ScoreExpectation.runExp_score_eq_runSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.HardCore.Walk.ScoreExpectation.additiveScoreClaim_of_heat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.HardCore.Walk.ScoreExpectation.BSumClaim_of_green' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.HardCore.Walk.SpineScore.spineScoreClaim_of_heat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.HardCore.Walk.PreSlot.lowerLag_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.PreSlot.nominal_lag_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.PreSlot.runProb_le_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.PreSlot.stopped_lag_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.PreSlot.G4_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.PreSlot.profile_of_G2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.PreSlot.G4_of_G2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.PreSlot.G4_of_green' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.windows_of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.stopped_windows_of_G4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.PositiveStack.mixed_of_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.Branch.Contour.common_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Spine.Bundle.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Siblings.sibling_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Siblings.tree_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.factorQ_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.shift_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.Rational.chainQ_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.Rational.gatesQ_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Micro.Rational.chainQ_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Post.cascade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Post.postorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Bundle.graph_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Bundle.moment_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Inner.response_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.good_of_catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.totalRealized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.Compact.DP.read_build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.Compact.DP.totalList_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.Compact.DP.fetch_packed_mem' depends on axioms: [propext, Quot.sound]
+'CriticalCounting.Integration.Tapes.Compact.DP.Input.frameBatch_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.Compact.DP.Input.buildBatch_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.Compact.DP.Input.prefix_picks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

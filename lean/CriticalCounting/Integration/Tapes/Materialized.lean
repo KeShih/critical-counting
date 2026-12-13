@@ -11,6 +11,10 @@ Dummies are arbitrary and supplied by the caller, not fixed by choice.
 Integration notes (review). Integration notes (review). Scope. build, frame, view and Input.materialize are compiled Lean code. They take a supplied MarkovForest T, an integer Input I, a key list dom, a dummy letter d and a row Labelling lab, and produce an explicit nested List (Archive). Nodes are processed N−1 down to 0, and each frame is computed by Provider.picker on the table read back from the earlier frames (`histories`). The repository provides no computable Labelling (the only one is the Classical `labels` in IntegerGreedy), no computable concrete T and no #eval, so no run on an actual Ising or hard-core input is shown. shadow is proof-only (it uses the Classical x0). decode_shadow, block_shadow and gram_shadow show that the caller's dummy d may replace x0. Input.materialize_error bounds the mathematical, real-valued rootAvg of `view d` of this concrete archive by N/√M, for every bijective labelling, ties included. rootAvg is not computed here. As defined, it sums over all M^{#roots} root index vectors; integer root evaluation is a separate module. archiveCells counts innermost (coordinate, letter) pairs, i.e. list length, so materialize_cells = N·dom.length·M·N. This is not a bit, memory or time bound. It is minimal only for a duplicate-free dom of length |σ|+1. It stores all N coordinates of each representative (dummy d outside the subtree), not the paper's pointer encoding. No operation count, running time or compiler sharing is formalised; the comparison counts in Archive-Receipt.txt are informal. findKey and findKey_map generalise CachedMessages.fetch and cache_mem. archive_error parallels Provider.picker_error, but no lemma relates the archive to mkReps. Gram correctness rests on Provider/ScaledInput. Coverage is binary pair factors on a single Markov forest only: no branching split, Tape 2/3, components, spine decoder or Hybrid construction. Installed verbatim from the handoff resumed-forecast-20261213/ising-materialized/Archive.lean (sha256 089d510f…); the earlier scratch Materialized.lean was not used.
 
 Contributed through the Dot helper handoff resumed-forecast-20261213/ising-materialized (Archive.lean, sha256 089d510f..., installed as Materialized.lean); rechecked here.
+
+Integration notes (review, batch patch). Scope. build, frame, view, frameBatch, buildBatch and Input.materialize are compiled Lean code. They take a supplied MarkovForest T, an integer Input I, a key list dom, a dummy letter d and a row Labelling lab, and produce an explicit nested List (Archive). Nodes are processed N−1 down to 0. Input.materialize is I.buildBatch … N (batch patch, handoff resumed-forecast-20261213/ising-materialized-batch). For each parent key y, frameBatch forms Input.row once and the greedy list zPrefix … M once, then reads entry i for each i : Fin M. prefix_picks and prefix_read prove that this list's i-th entry is exactly Provider's intPick … i, for every input and including ties. frameBatch_eq and buildBatch_eq prove the batch frame and archive equal (as lists) to frame and build with Provider.picker. So materialize is the same archive as before, and all statements here and in IntegerRoot are unchanged. histories, archive_sweep and archive_error are stated for build and apply to materialize through buildBatch_eq. Rule, Input.picker, frame and build are kept. Direct uses of picker still rebuild the row and rerun the greedy prefix for each index. 'One row and one prefix per key', '@[noinline]' and 'reads only stored picks' describe the shape of the definitions. They are not proved properties of the generated code. The helper's generated-C site inspection (CheckBatchOwner.c, a combined check file rather than the split modules) and its batched schedule are informal and are not reproduced in the repository. The repository provides no computable Labelling for general σ (IntegerTape.ordered covers Fin alphabets), no computable concrete T and no #eval. shadow is proof-only (it uses the Classical x0). decode_shadow, block_shadow and gram_shadow show that the caller's dummy d may replace x0. Input.materialize_error bounds the real-valued rootAvg of view d of this archive by N/√M, for every bijective labelling and every covering dom, ties included. Integer root evaluation is in IntegerRoot. archiveCells counts innermost (coordinate, letter) pairs, so materialize_cells = N·dom.length·M·N. This is a list length, not a bit, memory or time bound. All N coordinates of each representative are stored (dummy d outside the subtree), not the paper's pointer encoding. Representatives are passed to Input.row as view d old, which scans the archive at each lookup. Each Input.entry still reruns the journal DP over nodes 0..t. No operation count, running time or compiler sharing is formalised, and the project has no cost model. archive_error parallels Provider.picker_error, but no lemma relates the archive to mkReps. Coverage is binary pair factors on a single Markov forest only: no branching split, Tape 2/3, components, spine decoder or Hybrid construction. Note: earlier paragraphs of this docstring describe the pre-batch version, in which frames were computed by `Provider.picker`; `Input.materialize` now calls `Input.buildBatch`, proved equal to the old archive (`buildBatch_eq`).
+
+Contributed through the Dot helper handoff resumed-forecast-20261213/ising-materialized-batch (Materialized.lean, sha256 b996d7d1...; size lane batch patch); rechecked here.
 -/
 
 set_option linter.unusedSectionVars false
@@ -218,21 +222,77 @@ namespace Input
 variable {T : MarkovForest N σ} {fs : Fin K → PairFactor N σ}
     {A B : ℕ} (I : Input T fs A B)
 
+/-- The integer prefix in chronological order, with no positivity or
+distribution assumptions. Each update appends the next actual pick. -/
+theorem prefix_picks {n : ℕ} (s : ℕ) (w : Fin (n+1) → ℤ) (G : Fin (n+1) → Fin (n+1) → ℤ)
+    (j : ℕ) :
+    TapeInt.zPrefix s w G j = (List.range j).map (intPick s w G) := by
+  induction j with
+  | zero => rfl
+  | succ j ih =>
+    calc
+      TapeInt.zPrefix s w G (j+1) = TapeInt.zPrefix s w G j ++ [intPick s w G j] := rfl
+      _ = _ := by rw [ih, List.range_succ, List.map_append, List.map_singleton]
+
+theorem prefix_read {n : ℕ} (s : ℕ) (w : Fin (n+1) → ℤ) (G : Fin (n+1) → Fin (n+1) → ℤ)
+    (i : Fin M) :
+    ((TapeInt.zPrefix s w G M)[i.val]?).getD 0 = intPick s w G i.val := by
+  simp only [prefix_picks, List.getElem?_map, List.getElem?_range i.isLt,
+    Option.map_some, Option.getD_some]
+
+/-- Build one integer Gram table and one full prefix for this parent key.
+The inner two maps read only stored picks and the previous archive. -/
+@[noinline] def frameBatch (d : σ) (dom : List (Option σ)) (hall : ∀ y, y ∈ dom)
+    (lab : Labelling T M) (t : Fin N) (R : Reps N σ M) : Frame N σ M :=
+  dom.map fun y =>
+    let Q := I.row dom hall t R y (lab t)
+    let choices := TapeInt.zPrefix (A * M^(T.children t).card) Q.w Q.G M
+    (y, (List.finRange M).map fun i =>
+      let z := lab t ((choices[i.val]?).getD 0)
+      let a := T.blockAsg t R (fun _ => d) (inflate T t z)
+      (i, (List.finRange N).map fun w => (w,a w)))
+
+theorem frameBatch_eq (d : σ) (dom : List (Option σ)) (hall : ∀ y, y ∈ dom)
+    (lab : Labelling T M) (t : Fin N) (R : Reps N σ M) :
+    I.frameBatch d dom hall lab t R = frame T d dom (I.picker dom hall lab) t R := by
+  simp only [frameBatch, frame, picker, prefix_read]
+
+def buildBatch (d : σ) (dom : List (Option σ)) (hall : ∀ y, y ∈ dom)
+    (lab : Labelling T M) : ℕ → Archive N σ M
+  | 0 => []
+  | k+1 =>
+    let old := buildBatch d dom hall lab k
+    if h : k < N then
+      let t : Fin N := ⟨N-1-k, by omega⟩
+      (t, I.frameBatch d dom hall lab t (view d old)) :: old
+    else old
+
+theorem buildBatch_eq (d : σ) (dom : List (Option σ)) (hall : ∀ y, y ∈ dom)
+    (lab : Labelling T M) (k : ℕ) :
+    I.buildBatch d dom hall lab k = build T d dom (I.picker dom hall lab) k := by
+  induction k with
+  | zero => rfl
+  | succ k ih => simp only [buildBatch, build, frameBatch_eq, ih]
+
 /-- The actual provider, with its archives stored as nested lists. -/
 def materialize (d : σ) (dom : List (Option σ)) (hall : ∀ y, y ∈ dom)
     (lab : Labelling T M) : Archive N σ M :=
-  build T d dom (I.picker dom hall lab) N
+  I.buildBatch d dom hall lab N
 
 theorem materialize_cells (d : σ) (dom : List (Option σ)) (hall : ∀ y, y ∈ dom)
     (lab : Labelling T M) :
     archiveCells (I.materialize d dom hall lab) = N * (dom.length * (M * N)) :=
-  cells_build T d dom _ N le_rfl
+  by
+    rw [materialize, buildBatch_eq]
+    exact cells_build T d dom _ N le_rfl
 
 theorem materialize_error (ha : 0 < A) (hb : 0 < B) (d : σ)
     (dom : List (Option σ)) (hall : ∀ y, y ∈ dom) (lab : Labelling T M) :
     |rootAvg T (view d (I.materialize d dom hall lab)) (prodFactors (fun k => (fs k).toFactor)) -
       T.integralFactors (fun k => (fs k).toFactor)| ≤ (N : ℝ) / Real.sqrt (M : ℝ) :=
-  archive_error T fs d dom hall _ (I.picker_valid ha hb dom hall lab)
+  by
+    rw [materialize, buildBatch_eq]
+    exact archive_error T fs d dom hall _ (I.picker_valid ha hb dom hall lab)
 
 end Input
 end CriticalCounting.Integration.Tapes.Compact.DP

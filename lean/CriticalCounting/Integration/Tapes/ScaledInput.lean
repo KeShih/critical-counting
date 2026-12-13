@@ -1,5 +1,5 @@
 import CriticalCounting.Integration.Tapes.GramBounds
-import CriticalCounting.Integration.Tapes.CachedMessages
+import CriticalCounting.Integration.Tapes.FirstOrder
 
 /-!
 # Integer realization of the binary Gram message
@@ -13,6 +13,10 @@ positions, not an enumeration over their full index vectors.
 Integration notes (review). Scope (review). Input.entry is executable Lean code on the supplied data: integer tables kern = κ·A and pair = φ·B (dummy kernel rows included), a complete key list dom, the representative array R, and one query (t, y, z, z') over full blocks. Input.entry_cast proves that it equals T.binOracle fs t R y z z' · tableScale N M K A B, i.e. exactly the oracle used by binaryOutput (= gramTrue), with the same scale as GramBounds.Table.hg; via gramTable = binOracle ∘ expand this gives the compact-table entries. This removes, for a single Gram entry, the GramBounds caveat that no integer message passing is formalised. The statement is informative only for A > 0 and B > 0: with A = 0 or B = 0 the identity is 0 = 0. message_bound bounds only the tabulated rows and boundary leaf values by tableScale. It bounds neither the partial sums and products inside updateRow, leafZ and the root product nor the bit size of R. No Table/IntegerGreedy book is constructed from an Input here, the representatives R are inputs rather than computed, and integer_error is still tied to the Classical labelling. No integer program end to end is therefore proved to output the bounded estimate. No query schedule, operation count or running-time statement is made. Words such as 'cached' and 'never M^N expansion' describe the shape of the definitions, not proved costs; each call reruns the DP over nodes 0..t. Only binary pair factors are covered (no arity induction, Tape 2/3, multicomponent observations or branching split). The repository file differs from the receipt's replayed file (sha f3bb3877) only by the unused-simp-argument fix at line 164.
 
 Contributed through the Dot helper handoff resumed-forecast-20261213/ising-scaled-input (sha256 f3bb3877...; one unused simp argument removed on integration); rechecked here.
+
+Integration notes (review). First-order journal patch (resumed-forecast-20261213/ising-first-order-journal). Input.entry now reads its root product from FirstOrder.totalList, an explicit row list, instead of CachedMessages.total. The two are equal by FirstOrder.totalList_eq, unconditionally. The statement of entry_cast is unchanged; its proof rewrites through totalList_eq. message_bound is unchanged and still concerns the specification `rows`. Its bound applies to the journal cells only through FirstOrder.read_build, which is not restated here. The replacement is a change of definition shape and says nothing about cost. Each entry call still rebuilds a journal for nodes 0..t and re-evaluates leafZ at every boundary read. Earlier remarks that the compiled rows are closures recomputed on each lookup described the CachedMessages form. That form is no longer called by entry, but no cost or compiled-code property of the new form is proved.
+
+First-order patch from the Dot helper handoff resumed-forecast-20261213/ising-first-order-journal (patch Journal.diff; sha256 30d09ea9...); rechecked here.
 -/
 
 set_option linter.unusedSectionVars false
@@ -203,13 +207,14 @@ def data (t : Fin N) (R : Reps N σ M) (y : Option σ) (z z' : Blk N σ M) :
 def entry (dom : List (Option σ)) (t : Fin N) (R : Reps N σ M) (y : Option σ)
     (z z' : Blk N σ M) : ℤ :=
   let D := I.data t R y z z'
-  total (T.front 0) T.children dom M (t.val+1) D.K D.G D.Z
+  totalList T.children dom M (t.val+1) D.K D.G D.Z (T.front 0)
 
 theorem entry_cast (dom : List (Option σ)) (hall : ∀ y, y ∈ dom)
     (t : Fin N) (R : Reps N σ M) (y : Option σ) (z z' : Blk N σ M) :
     (I.entry dom t R y z z' : ℝ) = T.binOracle fs t R y z z' * tableScale N M K A B := by
   have h := (I.data t R y z z').total_cast dom hall t.isLt
   rw [scale_gram] at h
+  simp only [entry, totalList_eq]
   exact h
 
 theorem message_bound (ha : 0 < A) (hb : 0 < B)

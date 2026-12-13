@@ -108,3 +108,18 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.HardCore.Geometry.G2Det
   CriticalCounting.HardCore.Geometry.G5Viol
   CriticalCounting.HardCore.Geometry.G5
+  CriticalCounting.HardCore.Walk.CycleCode
+  CriticalCounting.HardCore.Walk.ScoreMoment
+  CriticalCounting.HardCore.Walk.ScoreStopped
+  CriticalCounting.HardCore.Walk.ScoreExpectation
+  CriticalCounting.HardCore.Walk.SpineScore
+  CriticalCounting.HardCore.Walk.BareScoreClaims
+  CriticalCounting.HardCore.Walk.TabooLag
+  CriticalCounting.HardCore.Walk.G4Lag
+  CriticalCounting.HardCore.Walk.StoppedRaw
+  CriticalCounting.HardCore.Walk.StoppedG4
+  CriticalCounting.HardCore.Walk.G2Profile
+  CriticalCounting.HardCore.Walk.AppendixC
+  CriticalCounting.HardCore.Geometry.StoppedG5
+  CriticalCounting.HardCore.Forecast.PositiveStack
+  CriticalCounting.HardCore.Forecast.ContourFamily
