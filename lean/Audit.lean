@@ -214,3 +214,19 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.ForecastLayers.screen_product
 #print axioms CriticalCounting.ForecastLayers.screened_domination
 #print axioms CriticalCounting.ForecastLayers.screened_recovery
+
+-- Wave 3.
+#print axioms CriticalCounting.Ising.Stability.stab_limit
+#print axioms CriticalCounting.Ising.Stability.tree_mass_le_Tstar
+#print axioms CriticalCounting.Ising.Device.portExpansion_algorithm_eps_of_device
+#print axioms CriticalCounting.Ising.Device.portExpansion_algorithm_eps_of_device_polymer
+#print axioms CriticalCounting.Ising.Device.tapeBridge_hypothesis_trivial
+#print axioms CriticalCounting.Wiring.hardcore_correct_of_forecast
+#print axioms CriticalCounting.Wiring.hardcore_correct_exact_pieces
+#print axioms CriticalCounting.Gram.recSeq_spec
+#print axioms CriticalCounting.PortNumbering.gramMeasures_spec
+#print axioms CriticalCounting.Integration.TapesGeneral.arityOut_error
+#print axioms CriticalCounting.Integration.TapesGeneral.CompTapes.orc_total_error
+#print axioms CriticalCounting.Integration.TapesGeneral.TwoObj.ratio_error_pair
+#print axioms CriticalCounting.AngularLoss.Chord.maskedMean_flat
+#print axioms CriticalCounting.AngularLoss.Chord.Raw.common_transport

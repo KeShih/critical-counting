@@ -9,16 +9,20 @@ Lean 4 formalization (**partial, in progress**) of
 with `|t_e| ≤ 1/d`; deterministic `exp(O_Δ(1 + log((n+2)/ε))^{C_Δ})` approximation for hard-core
 at `λ_c`) is **not** verified in Lean. What is machine-checked are the self-contained finite,
 algebraic and deterministic steps of the proof listed below. The analytic estimates on which
-Theorem 1 rests are partly proved: the Ising coefficient tail (2) and walk norm (3) are proved;
-loss propagation (4) is proved; the numerical coefficient device (§1.4, Appendix A arity `≥ 3` and
-Tape 2), the simple-walk geometry of Appendix C and the hard-core forecast estimate of
-Appendices D–E are open, and so are all running-time claims (no cost model is formalized).
+Theorem 1 rests are partly proved: the Ising coefficient tail (2), walk norm (3), loss propagation
+(4) and the stability limit are proved; Appendix A integration at every fixed arity is proved for a
+single Markov forest; much of Appendix D.3 ((U1)–(U6) and parts of (U8), (U19)) and the algebra of
+Appendix E are proved. Open: the forecast estimate of Appendices C–E as a whole (`ForecastTheorem`),
+locally normalized component tapes with binary observations across components (Tape 2), the
+graph-to-tape construction of the Ising device, and **all running-time claims: no cost model is
+formalized**. Without one, every "the construction is accurate" hypothesis below is satisfiable by
+exact, exponential-time values, so the conditional theorems state correctness, not efficiency.
 
 Every listed theorem builds with **no `sorry`, `admit`, `axiom` or `native_decide`** and depends
 only on Lean's standard axioms `propext`, `Classical.choice`, `Quot.sound`
 ([`lean/audit/axioms.txt`](lean/audit/axioms.txt), produced by [`lean/Audit.lean`](lean/Audit.lean);
 exhaustive audits of every declaration of the later modules: [`lean/AuditWave1.lean`](lean/AuditWave1.lean),
-[`lean/AuditWave2.lean`](lean/AuditWave2.lean) → `lean/audit/axioms_wave1.txt`, `axioms_wave2.txt`).
+[`lean/AuditWave2.lean`](lean/AuditWave2.lean), [`lean/AuditWave3.lean`](lean/AuditWave3.lean) → `lean/audit/axioms_wave1.txt`, `axioms_wave2.txt`, `axioms_wave3.txt`).
 These are machine-checked Lean proofs; no human has yet reviewed that each Lean *statement*
 matches the paper's intent (the module docstrings quote the paper and list deviations).
 
@@ -39,7 +43,16 @@ Goal: formalize both algorithms of Theorem 1. Each algorithm is written as a Lea
 its correctness is proved *conditionally*: every analytic estimate of the paper that is not yet
 proved in Lean is an explicit, named hypothesis, and everything else is machine-checked.
 
-**Hard-core at `λ_c` (§2) — conditional correctness proved** (`HardCore/Algorithm.lean`,
+**Hard-core at `λ_c` (§2) — end-to-end correctness conditional only on `ForecastTheorem`**
+(`HardCore/Wiring/Main.lean`, theorem `Wiring.hardcore_correct_of_forecast`): for every simple graph
+of maximum degree `≤ d+1`, every vertex order and every `ε > 0`, the algorithm `hcAlgorithm` (deletion
+product on the residual graphs, ridge regressions over seed records with ANOVA projections onto
+`span D_t(h)`, empirical record measures from a piece supplier) satisfies `|log Ẑ − log Z(G)| ≤ ε`,
+given `ForecastTheorem` and Gram-matching pieces (`GramPieces`; satisfied by the exact supplier,
+`hardcore_correct_exact_pieces`, and constructed with the derandomized greedy of §2 "Finite measures"
+in `HardCore/Gram/`, `gramMeasures_spec`, whose support size is not yet bounded). No running time.
+
+Earlier layer — **conditional correctness** (`HardCore/Algorithm.lean`,
 `HardCore/History.lean`, `HardCore/Main.lean`, theorem `hardcore_algorithm_correct`):
 the algorithm deletes the vertices in a given order and multiplies the factors
 `1 + λ_c ∏_i sech² ŷ_i` (`hcEstimate`), where each angle `ŷ_i` of a port of the deleted vertex is the root
@@ -101,6 +114,16 @@ approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrd
   `M(r_R) ≤ C_Δ(1 − M(R))^{−2}` with `C_3 = 150` (`Ising.WalkNorm.walkNorm`, `Ising/WalkNorm/`).
 * Hypothesis: the accuracy of the numerical coefficient device at the queried pairs
   (`OracleAccurate`; §1.4 and Appendix A).  Running time: not yet formalized.
+* The device, conditionally (`Ising/Device/`, `Device.portExpansion_algorithm_eps_of_device_polymer`):
+  exact shape decomposition of the coefficient, retained laws dominated by the unrestricted ones,
+  deficit propagation with a constant per tree link, the device error budget; its inputs are the
+  stability limit and (4) (both proved) and `Tape2Accurate`, the Appendix A Tape-2 accuracy of the
+  normalized retained expectations — satisfiable by exact values, so this is the §1.4 bias accounting,
+  not the numerical device itself. `Device.tapeBridge_hypothesis_trivial` shows that the
+  `TapeBridge` plan interface carries no information unless plan weights are pinned down.
+* The Ising-specific spine route (Dot helper notes, refereed with no mathematical error found) is a
+  candidate replacement for Tape 2; its Lean pieces are `Ising/SpineGram.lean`, `SpineKernel.lean`,
+  `SpineScalar.lean`, `Proposal/Batch.lean`, `AncestorMask.lean`.
 * §1.4 pieces (Dot handoff, rechecked): loss propagation (4) with constant `16 C_Δ`
   (`Ising.WalkNorm.Loss.loss_propagation`), invariance of the ball `M(T) ≤ 1/8` under the stability
   map for `ξ C_Δ ≤ 1/32` (`stepMass_ball`) and its ordered Lipschitz bound (`stepMass_lipschitz`);
@@ -139,7 +162,9 @@ approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrd
 | §1.4 (Ising-specific alternative to Tape 2, paper route `IsingSpine` from the Dot helper) one suffix cut: exact two-channel Gram split `U + V·φ(right a ∪ right b)`, one greedy list controls both unnormalized objectives `Q` and `N` with error `2β(1/√M + √(6ζ))`, no division by the exterior mass, domination `|N| ≤ Q` | ✅ (abstract single cut; decoder, `φ` realization, summation over cuts open) | `Ising.Spine.Cut.gram_split`, `replace_both`, `abs_N_le_Q` (`Ising/SpineGram.lean`, Dot handoff) |
 | §1.4 spine route: exterior avoidance mass as an exact product of substochastic layer kernels along the ancestor spine (side data eliminated exactly, no division by entry probability) | ✅ exact identity | `Ising.Spine.Exterior.phi_matrix`, `phi_real`, `Layer.kernel_mass` (`Ising/SpineKernel.lean`, Dot handoff) |
 | §1.4 spine route: backward scalar column (clip, divide by the local normalizer `≥ γ`, round down to `p` bits) is within `k(2τ/γ + 2^{−p})` of the exact avoidance mass, giving `Cut.Accurate` for `SpineGram`'s own `φ` — the hypothesis of `replace_both` | ✅ given a row oracle (`Sound`; not constructed) | `Ising.Spine.Exterior.sweep_bound`, `sweep_target`, `sweep_accurate` (`Ising/SpineScalar.lean`, Dot handoff) |
-| §1.4 Stability limit, child-mass majorization, numerical device (plans from the graph) | ⬜ | composition with Appendix A binary tapes: `portExpansion_algorithm_eps_of_tapes` (`Ising/TapeBridge.lean`) |
+| §1.4 Stability limit: the monotone iteration from 0 stays in the ball and converges to the minimal fixed point `T*` with `M(T*) ≤ 1/8`; unrestricted tree masses (ordered child lists at internal sites, masks dropped, discount ξ) are bounded by `T*`; one-child loss insertion costs `2ξ·marked`, i.e. `32ξC_Δ ≤ 1` per tree link | ✅ | `Ising.Stability.stab_limit`, `tree_mass_le_Tstar`, `sum_nodeW_sub_le`, `tree_loss_total` (`Ising/Stability/`) |
+| §1.4 Device bias accounting: exact shape decomposition, domination, deficit propagation, device error | ✅ conditional on `Tape2Accurate` (satisfiable by exact values) | `Ising.Device.coeff_succ_eq_sum_candidates`, `shape_term_eq`, `device_error`, `portExpansion_algorithm_eps_of_device_polymer` (`Ising/Device/`) |
+| §1.4 Numerical device (plans/tapes from the graph, Tape 2 for the retained laws actually sampled) | ⬜ | composition with Appendix A binary tapes: `portExpansion_algorithm_eps_of_tapes` (`Ising/TapeBridge.lean`) |
 
 ### §2 Hard-core
 
@@ -161,6 +186,8 @@ approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrd
 | Backward chain `a_t ≤ a_{t+1} + O(δ^{1/4})` ⇒ `a_0 ≤ H·O(δ^{1/4})` | 🟡 | `wnorm_angF_clip_le`, `backward_chain` (forecast, identity and Gram-matching inputs are hypotheses) |
 | Deletion telescoping `Z = ∏ (1 + λ ∏ sech² Y_i)` | ✅ | `hcZ_eq_prod_cosh_sq`, `cosh_sq_hcAngle_eq`, `hcZ_ratio_eq_delFactor` |
 | Self-reduction on the residual graph `G − D` (estimator called on `G[S]`) | ✅ | `Residual.algorithm_correct`, `Residual.angle`, `Residual.forecast` (`HardCore/Residual.lean`, Dot handoff) |
+| End-to-end hard-core theorem: estimator on residual graphs, `StepInputs` from the forecast estimate at two orders, ANOVA projection onto `span D_t(h)` with `ℓ¹` coefficient norm `≤ (n+2)^{C(h+1)}`, analytic readouts on one fixed neighbourhood, injective ports, budget | ✅ conditional on `ForecastTheorem` (+ `GramPieces`, satisfiable) | `Wiring.hardcore_correct_of_forecast`, `estimatorA_accurate`, `cl1_projC_le`, `portsOf_inj` (`HardCore/Wiring/`) |
+| §2 Finite measures: derandomized greedy choice of records by conditional expectations (path slot by slot, then seeds), squared-norm growth `≤ 4D + 2` per step, per-piece measures `1/M`, merged measures; seed literals as bounded-arity factors on the path | ✅ (support size not bounded; no cost model) | `Gram.mcePrefix_spec`, `recSeq_spec`, `PortNumbering.gramMeasures_spec`, `Seeds.seed_cond_law`, `pexp_testFn_eq_pathSum` (`HardCore/Gram/`) |
 | Root prediction from seed records; merged empirical pieces | ✅ | `PortNumbering.seedRootEvalError` (`Seeds/Root.lean`), `Product.guardedMerge_correct` (`Product/Normalize.lean`), Dot handoffs |
 | Forecast transfer: an approximant under the product seed law gives a record regression predictor with the same tolerance and `ℓ¹` cost (current angle; analytic child readouts on positive-mass records) | ✅ | `PortNumbering.seedProjection_l2`, `seedForecast_angle`, `seedForecast_readout` (`Seeds/Projection.lean`, Dot handoff) |
 | Log factors have coordinate derivatives ≤ 2; relative error of the assembled product | ✅ | `log_factor_lipschitz`, `abs_log_prod_factors_sub_le` |
@@ -172,7 +199,8 @@ approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrd
 |---|---|---|
 | A (Tape 1): greedy averaging with approximate Gram, `O(M^{−1/2} + √ζ)` | ✅ | `Integration.IsGreedy.norm_mean_sub_le` (`C/√M + √(6ζ)`), executable rational version `qSeq_norm_mean_sub_le`; integer implementation with identical choices `Integration.TapeInt.run_eq` and a bit bound on compared scores `score_bits` (`Integration/GreedyInt.lean`, Dot handoff) |
 | A: Markov trees, unary upward messages, replacement by greedy representatives (Tape 1 + Cauchy–Schwarz), errors adding over nodes; deterministic **binary** Markov integral via unary Gram messages with error `N/√M` | ✅ | `Integration/Tapes/`: `integral_unary`, `replacement_error`, `output_error`, `binOracle_eq_gramTrue`, `binaryOutput_error` |
-| A: induction on arity `≥ 3`; locally normalized component tapes (Tape 2); running time | ⬜ | |
+| A: fixed-arity Markov integral by induction on the arity (Gram entries are integrals of arity `r−1`, errors add over nodes); Tape 2 unary bottom-up oracle (divide by local `Q`, clip, child errors add); two-objective sweep with Tape 3 on a single Markov forest | ✅ (precision only) | `Integration.TapesGeneral.arityOut_error`, `gramTrue_eq_integralFactors`, `CompTapes.orc_total_error`, `MarkovComp.markov_total_error`, `TwoObj.ratio_error_pair` (`Integration/TapesGeneral/`) |
+| A: binary observations across components (superleaves, exterior laws, per-entry composition); running time | ⬜ | |
 | A (Tape 3): `|N/Q − N′/Q′| ≤ 2δ/Q` | ✅ | `Integration.abs_div_sub_div_le`, `norm_div_sub_div_le` |
 | B/E: degree-k ANOVA projection has sup norm `≤ ‖f‖∞ Σ_{j≤k} C(m,j) 2^j`; components orthogonal | ✅ | `Integration.abs_anova_le`, `abs_anovaTrunc_le`, `sum_anova`, `anova_orthogonal` |
 | B: Walsh inversion and Parseval; exact sign-averaging of restricted coefficients; binomial thinning of degree (`E s^{deg} → (1+p(s−1))^{deg}`); decision trees of depth `D` have Fourier degree `≤ D`; transfer "restriction trees with depth-moment budget ⇒ `tail ≤ C e^{−ck}`" | ✅ | `Fourier.walsh_inversion`, `walsh_parseval`, `retained_degree_pgf`, `spectralMoment_restrict`, `DecisionTree.coeff_zero_of_depth_lt`, `tail_le_of_treeDepthMoment` |
@@ -223,11 +251,11 @@ None of these is an error in the paper; each is a reading the Lean statements ha
 ## Layout
 
 ```
-lean/CriticalCounting/HardCore/    Params, Contraction, Recursion, Regression, Assembly, Algorithm, History, Main, Witness, Nonlinear/, Product/, Seeds/
-lean/CriticalCounting/Integration/ Greedy, GreedyRat, Ratio, Anova, Tapes/
-lean/CriticalCounting/Ising/       Defs, EqualityPort, EvenSubgraph, CycleRecursion, Series, Algorithm, RatioBounds, Cycles/, Proposal/, Tail/, WalkNorm/
+lean/CriticalCounting/HardCore/    Params, Contraction, Recursion, Regression, Assembly, Algorithm, History, Main, Witness, Residual, Nonlinear/, Product/, Seeds/, Forecast/, Gram/, Wiring/
+lean/CriticalCounting/Integration/ Greedy, GreedyRat, GreedyInt, Ratio, Anova, Tapes/, TapesGeneral/
+lean/CriticalCounting/Ising/       Defs, EqualityPort, EvenSubgraph, CycleRecursion, Series, Algorithm, RatioBounds, TapeBridge, AncestorMask, PlaneShapes, Spine*, Cycles/, Proposal/, Tail/, WalkNorm/, Stability/, Device/
 lean/CriticalCounting/Fourier/     BooleanTail, Switch* (Boolean 2-CNF switching lemma), Selector* (finite product spaces)
-lean/Audit.lean, lean/audit/       axiom audit (main theorems); lean/AuditWave1.lean, AuditWave2.lean: every declaration of the later modules
+lean/Audit.lean, lean/audit/       axiom audit (main theorems); lean/AuditWave1.lean, AuditWave2.lean, AuditWave3.lean: every declaration of the later modules
 checks/                            numerical sanity checks (evidence, not proofs)
 paper/                             the paper
 ```

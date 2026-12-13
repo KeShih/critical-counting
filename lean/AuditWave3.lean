@@ -1,0 +1,67 @@
+import CriticalCounting
+import Lean
+
+/-! Axiom audit of every declaration in the wave-3 modules: Ising stability limit and coefficient
+device (`Ising/Stability/`, `Ising/Device/`), hard-core end-to-end wiring and Gram construction
+(`HardCore/Wiring/`, `HardCore/Gram/`), general-arity tapes (`Integration/TapesGeneral/`).
+
+The command enumerates *all* constants defined in the listed modules (theorems and
+definitions, including auxiliary ones), collects the axioms each depends on, and prints
+one line per constant together with a summary. Any axiom other than `propext`,
+`Classical.choice`, `Quot.sound` is reported as `NONSTANDARD`. -/
+
+open Lean Elab Command
+
+elab "#audit_modules " mods:ident* : command => do
+  let env ← getEnv
+  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+  let mut total := 0
+  let mut thms := 0
+  let mut bad := 0
+  for m in mods do
+    let modName := m.getId
+    let some idx := env.getModuleIdx? modName
+      | throwError "module {modName} not imported"
+    let names := env.header.moduleData[idx.toNat]!.constNames
+    for n in names do
+      let some ci := env.find? n | continue
+      total := total + 1
+      if ci matches .thmInfo _ then thms := thms + 1
+      let axs ← collectAxioms n
+      let nonstd := axs.filter (fun a => !std.contains a)
+      if nonstd.isEmpty then
+        logInfo m!"OK {n} {axs.toList}"
+      else
+        bad := bad + 1
+        logInfo m!"NONSTANDARD {n} {axs.toList}"
+  logInfo m!"SUMMARY constants={total} theorems={thms} nonstandard={bad}"
+
+#audit_modules
+  CriticalCounting.Ising.Stability.Lists
+  CriticalCounting.Ising.Stability.Limit
+  CriticalCounting.Ising.Stability.Orient
+  CriticalCounting.Ising.Stability.Trees
+  CriticalCounting.Ising.Stability.Chain
+  CriticalCounting.HardCore.Gram.CondExp
+  CriticalCounting.HardCore.Gram.Empirical
+  CriticalCounting.HardCore.Gram.Piece
+  CriticalCounting.HardCore.Gram.SeedFactor
+  CriticalCounting.HardCore.Gram.SeedInstance
+  CriticalCounting.HardCore.Wiring.SpecProjection
+  CriticalCounting.HardCore.Wiring.Readouts
+  CriticalCounting.HardCore.Wiring.Steps
+  CriticalCounting.HardCore.Wiring.Budget
+  CriticalCounting.HardCore.Wiring.Estimator
+  CriticalCounting.HardCore.Wiring.Main
+  CriticalCounting.Ising.Device.Candidates
+  CriticalCounting.Ising.Device.Retained
+  CriticalCounting.Ising.Device.Assembly
+  CriticalCounting.Ising.Device.Propagation
+  CriticalCounting.Integration.TapesGeneral.Components
+  CriticalCounting.Integration.TapesGeneral.HybridForest
+  CriticalCounting.Integration.TapesGeneral.GramReduce
+  CriticalCounting.Integration.TapesGeneral.Induction
+  CriticalCounting.Integration.TapesGeneral.ComponentsMarkov
+  CriticalCounting.Integration.TapesGeneral.JointLaw
+  CriticalCounting.Integration.TapesGeneral.TwoObjective
+  CriticalCounting.Integration.TapesGeneral.TwoObjectiveArity

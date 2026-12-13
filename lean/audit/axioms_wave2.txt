@@ -1268,6 +1268,43 @@ OK CriticalCounting.AngularLoss.Chord.deleted_control [propext, Classical.choice
 OK CriticalCounting.AngularLoss.Chord.arc_cont [propext, Classical.choice, Quot.sound]
 OK CriticalCounting.AngularLoss.Chord.Box._proof_1 [propext]
 OK CriticalCounting.AngularLoss.Chord.av_const [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.MaskedNeutral.0.CriticalCounting.AngularLoss.Chord.slice_smul [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.Raw.lifted_transport [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.Raw.fixed_failure [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.flat_of_realSlice [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.Raw.live [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.maskedMean.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.maskedMean [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.maskedMean_quad [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.maskedMean_germ [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.Raw.weights [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.Raw.displacement [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.Raw.changes [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.Args []
+OK CriticalCounting.AngularLoss.Chord.neutralRadius_pos [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.Raw.weights.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.Raw.live.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.realSlice [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.Raw.common_before_source [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.Raw.maskedMean_weights [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.Raw.row_split [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.endpoint.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.Raw.common_transport [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.endpoint [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.neutralRadius._proof_1 [propext]
+OK CriticalCounting.AngularLoss.Chord.neutralRadius [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.Raw.displacement.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.Raw.changes.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.maskedMean_row [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.MaskedNeutral.0.CriticalCounting.AngularLoss.Chord.endpoint_near [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.AngularLoss.Chord.maskedMean_flat [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.MaskedNeutral.0.CriticalCounting.AngularLoss.Chord.slice_span [propext,
+ Classical.choice,
+ Quot.sound]
 OK CriticalCounting.AngularLoss.Residual.real_row [propext, Classical.choice, Quot.sound]
 OK _private.CriticalCounting.HardCore.Forecast.DiagonalLoss.0.CriticalCounting.AngularLoss.Residual.shift [propext,
  Classical.choice,
@@ -3272,4 +3309,4 @@ OK CriticalCounting.Ising.WalkNorm.RetainedBudget.bits_suffice [propext, Classic
 OK CriticalCounting.Ising.WalkNorm.RetainedBudget.tilted_of_square [propext, Classical.choice, Quot.sound]
 OK CriticalCounting.Ising.WalkNorm.Chain.val_le_fresh_budget [propext, Classical.choice, Quot.sound]
 OK CriticalCounting.Ising.WalkNorm.RetainedBudget.target_bias [propext, Classical.choice, Quot.sound]
-SUMMARY constants=3147 theorems=2262 nonstandard=0
+SUMMARY constants=3178 theorems=2284 nonstandard=0

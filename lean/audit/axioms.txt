@@ -221,3 +221,25 @@
 'CriticalCounting.ForecastLayers.screen_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.ForecastLayers.screened_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.ForecastLayers.screened_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Stability.stab_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Stability.tree_mass_le_Tstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Device.portExpansion_algorithm_eps_of_device' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Device.portExpansion_algorithm_eps_of_device_polymer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Device.tapeBridge_hypothesis_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Wiring.hardcore_correct_of_forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Wiring.hardcore_correct_exact_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Gram.recSeq_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.gramMeasures_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.TapesGeneral.arityOut_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.TapesGeneral.CompTapes.orc_total_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.TapesGeneral.TwoObj.ratio_error_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.AngularLoss.Chord.maskedMean_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.AngularLoss.Chord.Raw.common_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
