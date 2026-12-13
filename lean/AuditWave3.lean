@@ -172,3 +172,19 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.HardCore.Forecast.NominalAdmission
   CriticalCounting.HardCore.Forecast.CrudeScale
   CriticalCounting.HardCore.Geometry.GuardCut
+  CriticalCounting.HardCore.D2.Ledger
+  CriticalCounting.HardCore.D2.Transport
+  CriticalCounting.HardCore.D2.FixedTrial
+  CriticalCounting.HardCore.D2.Positive
+  CriticalCounting.HardCore.D2.EndBound
+  CriticalCounting.HardCore.D3.LogColumn
+  CriticalCounting.HardCore.D3.Summation
+  CriticalCounting.HardCore.D3.SourceKernel
+  CriticalCounting.HardCore.D3.RowSums
+  CriticalCounting.HardCore.D3.Absorption
+  CriticalCounting.HardCore.D3.MotionTape
+  CriticalCounting.HardCore.D3.FixedType
+  CriticalCounting.HardCore.Induction.Numerics
+  CriticalCounting.HardCore.Induction.Programs
+  CriticalCounting.HardCore.Induction.Stacks
+  CriticalCounting.HardCore.Induction.Setup

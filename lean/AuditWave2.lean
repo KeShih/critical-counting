@@ -205,3 +205,8 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.Ising.SpineFinite
   CriticalCounting.Ising.SpineCountBits
   CriticalCounting.Ising.SpineRouteBill
+  CriticalCounting.Ising.Cost.TimeM
+  CriticalCounting.Ising.Cost.Params
+  CriticalCounting.Ising.Cost.RunQ
+  CriticalCounting.Ising.Cost.Guards
+  CriticalCounting.Ising.Cost.Outer
