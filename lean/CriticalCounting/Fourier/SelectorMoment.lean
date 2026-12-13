@@ -111,7 +111,7 @@ private theorem pull_coeff (f : (∀ i, Ω i) → ℝ) (x y : ∀ i, Ω i) (a : 
   conv_rhs => rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun z _ => ?_
   simp only [pt, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
-    Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    Finset.mem_univ, if_true]
   ring
 
 variable {μ : ∀ i, Ω i → ℝ}
