@@ -4733,4 +4733,37 @@ OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.physic
 OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.integrated_of_columns [propext,
  Classical.choice,
  Quot.sound]
-SUMMARY constants=4076 theorems=3163 nonstandard=0
+OK CriticalCounting.ForecastSwap.LiftedPulse.priorScore [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.intensity [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.testedScore [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.priorScore.match_1 [propext, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.RawClock.0.CriticalCounting.ForecastSwap.LiftedPulse.mgf_step [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.RawClock.0.CriticalCounting.ForecastSwap.LiftedPulse.exp_small_incr [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.raw_clock_tail [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.raw_exp_clock [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.RawClock.0.CriticalCounting.ForecastSwap.LiftedPulse.raw_const_factor [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.priorScore_step [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.hitMass.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.intensity.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.priorScore_nonneg [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.priorScore.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.hit_eq_collect [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.raw_missed [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.raw_hit [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.PhysicalCrossing.0.CriticalCounting.ForecastSwap.LiftedPulse.raw_project [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.stopped_chart_crossings [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.CrossingPlan._proof_1 [propext]
+OK CriticalCounting.ForecastSwap.LiftedPulse.raw_detector [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.chartBudget_of_detector [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.ChartBudget [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.CrossingTest [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.CrossingPlan [propext, Classical.choice, Quot.sound]
+SUMMARY constants=4101 theorems=3181 nonstandard=0

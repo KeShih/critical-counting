@@ -505,3 +505,15 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.ForecastSwap.LiftedPulse.raw_collect_uniform
 #print axioms CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.integrated_of_columns
 #print axioms CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.roots_of_columns
+#print axioms CriticalCounting.Ising.Spine.Install.packed
+#print axioms CriticalCounting.Ising.Spine.Install.point
+#print axioms CriticalCounting.Ising.Spine.Route.siblings
+#print axioms CriticalCounting.Ising.Spine.RootID.transport
+#print axioms CriticalCounting.Ising.Spine.RootID.archive_component
+#print axioms CriticalCounting.Ising.Spine.Positive.Packed.padded_minimizes
+#print axioms CriticalCounting.Ising.Spine.Positive.Packed.exact_table
+#print axioms CriticalCounting.ForecastSwap.LiftedPulse.raw_clock_tail
+#print axioms CriticalCounting.ForecastSwap.LiftedPulse.raw_hit
+#print axioms CriticalCounting.ForecastSwap.LiftedPulse.raw_missed
+#print axioms CriticalCounting.ForecastSwap.LiftedPulse.chartBudget_of_detector
+#print axioms CriticalCounting.ForecastSwap.LiftedPulse.stopped_chart_crossings

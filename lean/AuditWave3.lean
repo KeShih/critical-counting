@@ -135,3 +135,7 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.HardCore.Geometry.CrossingMass
   CriticalCounting.HardCore.Forecast.SlotPath
   CriticalCounting.HardCore.Forecast.AllStart
+  CriticalCounting.HardCore.Forecast.ScoreDefs
+  CriticalCounting.HardCore.Forecast.RawClock
+  CriticalCounting.HardCore.Forecast.SlotGeometry
+  CriticalCounting.HardCore.Forecast.PhysicalCrossing

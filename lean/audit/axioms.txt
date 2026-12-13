@@ -630,3 +630,21 @@
 'CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.roots_of_columns' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CriticalCounting.Ising.Spine.Install.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Install.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Route.siblings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.RootID.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.RootID.archive_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Positive.Packed.padded_minimizes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Spine.Positive.Packed.exact_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.raw_clock_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.raw_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.raw_missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.chartBudget_of_detector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.stopped_chart_crossings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
