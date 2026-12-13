@@ -254,3 +254,11 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.Ising.Spine.Retain.tree_bound
 #print axioms CriticalCounting.Ising.Spine.Retain.signed_bias
 #print axioms CriticalCounting.Ising.Spine.Retain.query_error
+#print axioms CriticalCounting.Ising.PortEvents.FiniteTape.atom_val
+#print axioms CriticalCounting.Ising.PortEvents.FiniteTape.plan_target
+#print axioms CriticalCounting.Ising.PortEvents.FiniteTape.estimate_plan
+#print axioms CriticalCounting.Ising.Spine.Retain.pre_proposal
+#print axioms CriticalCounting.Ising.Spine.Retain.pre_omitted
+#print axioms CriticalCounting.Ising.Spine.Retain.capped_query
+#print axioms CriticalCounting.Integration.Tapes.Compact.mkReps_sweep
+#print axioms CriticalCounting.Integration.Tapes.Compact.compact_error

@@ -42,6 +42,7 @@ import CriticalCounting.Integration.GreedyInt
 import CriticalCounting.Integration.Ratio
 import CriticalCounting.Integration.Anova
 import CriticalCounting.Integration.Tapes.Arity
+import CriticalCounting.Integration.Tapes.CompactSupport
 import CriticalCounting.Ising.Defs
 import CriticalCounting.Ising.EqualityPort
 import CriticalCounting.Ising.EvenSubgraph
@@ -63,7 +64,9 @@ import CriticalCounting.Ising.SpineScalar
 import CriticalCounting.Ising.SpineWindow
 import CriticalCounting.Ising.PortEvents
 import CriticalCounting.Ising.PortEvents.Raw
+import CriticalCounting.Ising.PortEvents.FiniteTape
 import CriticalCounting.Ising.SpineRetain
+import CriticalCounting.Ising.SpineBatch
 import CriticalCounting.Ising.Proposal.Batch
 import CriticalCounting.Ising.WalkNorm.RetainedBudget
 import CriticalCounting.Fourier.BooleanTail
