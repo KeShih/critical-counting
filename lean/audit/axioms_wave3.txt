@@ -5135,4 +5135,259 @@ OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.See
  Quot.sound]
 OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.terminal._proof_1_4 [propext,
  Quot.sound]
-SUMMARY constants=4325 theorems=3354 nonstandard=0
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.holds_law._proof_1_6 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.rawView [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.imageMass_eq [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.holds_law._simp_1_7 [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.Draw [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.tilt_bounds [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.Slots []
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.live []
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.holds_law._proof_1_5 [propext, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.tilted [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.follows [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.imageMass [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.imageMass.congr_simp [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.holds_law [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.unfoldAt [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.domination [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.observed [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.Window [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.imageMass_test [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.follows.congr_simp [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.tilt [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.unfoldAt_eq [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.tilt.congr_simp [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.unfoldAt._proof_1 [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.imageMass_nonneg [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.transport [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.holds_law._proof_1_9 [propext, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.slotMass [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.rawView_mass [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.holds_law._proof_1_2 [propext, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.holds_law._proof_1_3 [propext, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.holds_law._proof_1_1 [propext, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.anchor [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.observed_mass [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.tilt_test [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.RawWord.holds_law._proof_1_8 [propext, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.logInput [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.embed.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.mul_sincH [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.increment._proof_1 [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.increment_real [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.denom [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.diff_sinh._simp_1_1 [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.denom_ne [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.logInput._proof_1 [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.extend.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.extend [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.denom_real._simp_1_3 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.realInput [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.extend._proof_1 [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.diff_sinh._simp_1_3 [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.diff_sinh [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.sincC [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.angle [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.member [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.increment [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.diff_sincC [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.sec.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.angle_real [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.denom_diff [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.formula [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.extend_germ [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.sincC_real [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.rightIx []
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.denom.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.diff_sinh._simp_1_5 [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.leftIx []
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.embed [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.logInput_germ [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.Ind []
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.logInput_real [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.extend_real [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.denom_real._simp_1_4 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.denom_real._simp_1_2 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.denom_real._simp_1_6 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.denom_real [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.diff_sinh._simp_1_6 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.diff_sinh._simp_1_7 [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.diff_sinh._simp_1_4 [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.diff_sinh._simp_1_2 [propext]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.sincC.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.increment.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.denom_real._simp_1_5 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.sincH_ne [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.sincH.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.sinh_mid [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.angle_germ [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.Regular.sincH [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.PassGuard.0.CriticalCounting.ForecastSwap.LiftedPulse.missedPass.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.narrow [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.narrow_positive [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.discard_ample [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.PassGuard.0.CriticalCounting.ForecastSwap.LiftedPulse.missedPass [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.ample [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.narrow.eq_1 [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.PassGuard.0.CriticalCounting.ForecastSwap.LiftedPulse.pass_fibre [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.PassGuard.0.CriticalCounting.ForecastSwap.LiftedPulse.pass_mass [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.secant [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.RealDefect.0.CriticalCounting.AngularLoss.RealPair.residual [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.diff.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.Warm.calibrated.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.core_eq [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.move_box [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.centDen [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.integrated_energy [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.slope_cont [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.move_energy [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.core_sq [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.Profile [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.mismatch._proof_1 [propext]
+OK CriticalCounting.AngularLoss.RealPair.diff [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.defect_nonneg [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.secant.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.centDen._proof_1 [propext]
+OK CriticalCounting.AngularLoss.RealPair.secant_deviation [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.centDen._proof_2 [propext]
+OK CriticalCounting.AngularLoss.RealPair.move.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.secant_unit [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.core.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.secant_gap [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.defect_lower._simp_1_1 [propext]
+OK CriticalCounting.AngularLoss.RealPair.secant_nonneg [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.defect_lower [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.mismatch [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.ms_nonneg [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.core [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.defect [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.centered_paid [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.physical_nonneg [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.ms [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.move [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.move_apply [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.AngularLoss.RealPair.offset_paid [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.level [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.level.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.Local.recOn [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.admissible_step [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.Local.nonneg [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.Local.drift [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.level.match_1 []
+OK _private.CriticalCounting.HardCore.Forecast.Motion.0.CriticalCounting.RawRowTrial.Motion.level.match_1.eq_1 []
+OK _private.CriticalCounting.HardCore.Forecast.Motion.0.CriticalCounting.RawRowTrial.Motion.level.match_1.eq_2 []
+OK CriticalCounting.RawRowTrial.Motion.level.eq_def [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.level._unsafe_rec [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.Motion.0.CriticalCounting.RawRowTrial.Motion.level.match_1.splitter []
+OK CriticalCounting.RawRowTrial.Motion.potential [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.level_bound [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.Local [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.Local.mk [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.Motion.0.CriticalCounting.RawRowTrial.Motion.drift_young [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.potential_step [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.potential_start [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.Local.loss [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.Local.mk._flat_ctor [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.squared_motion [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.potential._proof_1 [propext]
+OK CriticalCounting.RawRowTrial.Motion.level.eq_2 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.level._f [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.Local.casesOn [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.level._sunfold [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.potential._proof_2 [propext]
+OK CriticalCounting.RawRowTrial.Motion.potential._proof_3 [propext]
+OK CriticalCounting.RawRowTrial.Motion.Local.damp [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.potential_end [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.RawRowTrial.Motion.Local.rec [propext, Classical.choice, Quot.sound]
+SUMMARY constants=4490 theorems=3469 nonstandard=0

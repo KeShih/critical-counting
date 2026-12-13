@@ -245,3 +245,11 @@ import CriticalCounting.Ising.SpineMassCache
 import CriticalCounting.Ising.SpinePacketGram
 import CriticalCounting.HardCore.Forecast.FixedTilt
 import CriticalCounting.HardCore.Seeds.EndpointGuard
+import CriticalCounting.Ising.SpineProgram
+import CriticalCounting.Ising.SpineStrictColumn
+import CriticalCounting.Ising.SpineInstalled
+import CriticalCounting.HardCore.Forecast.RawWordTilt
+import CriticalCounting.HardCore.Forecast.RegularSecant
+import CriticalCounting.HardCore.Forecast.PassGuard
+import CriticalCounting.HardCore.Forecast.RealDefect
+import CriticalCounting.HardCore.Forecast.Motion

@@ -182,3 +182,6 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.Ising.SpineDyadic
   CriticalCounting.Ising.SpineMassCache
   CriticalCounting.Ising.SpinePacketGram
+  CriticalCounting.Ising.SpineProgram
+  CriticalCounting.Ising.SpineStrictColumn
+  CriticalCounting.Ising.SpineInstalled
