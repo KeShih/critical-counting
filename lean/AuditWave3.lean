@@ -156,3 +156,6 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.HardCore.Forecast.PassGuard
   CriticalCounting.HardCore.Forecast.RealDefect
   CriticalCounting.HardCore.Forecast.Motion
+  CriticalCounting.HardCore.Forecast.Recorder
+  CriticalCounting.HardCore.Forecast.RealDrift
+  CriticalCounting.HardCore.Forecast.NominalPayment

@@ -745,3 +745,31 @@
 'CriticalCounting.AngularLoss.RealPair.centered_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.RawRowTrial.Motion.level_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.RawRowTrial.Motion.squared_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.Direct.machine_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.Direct.accepts_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.read_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.visited_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.solve_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.GraphColumn.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.GraphColumn.oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.coefficient_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.Direct.paths_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.Direct.storedPaths_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.base_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.query_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.Presents.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.Comparison.stopped_next' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.Comparison.gate_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.AngularLoss.RealPair.actual_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.AngularLoss.RealPair.actual_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.nominalHigh_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.discard_ticket_paid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
