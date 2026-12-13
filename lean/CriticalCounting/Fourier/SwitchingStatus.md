@@ -1,3 +1,14 @@
+# Completed Boolean switching lemma
+
+`CriticalCounting.Fourier.Switch.twoCNF_exponential_Walsh_tail` proves the
+unconditional Boolean 2-CNF theorem with C = 4 and c = log(129/128).
+`SwitchTree` constructs and verifies the canonical grouped tree;
+`SwitchWitness`, `SwitchPrefix`, and `SwitchTags` certify and encode complete
+batches; `SwitchTheorem` assembles exact-size weighted counting and the Fourier
+tail. The general finite-product selector extension is not proved here.
+
+The following is the earlier decomposition checkpoint, retained for context.
+
 # Boolean switching proof: second Lean checkpoint
 
 The new modules do not assert `BooleanTail` unconditionally.
@@ -17,7 +28,7 @@ The new modules do not assert `BooleanTail` unconditionally.
 - `SwitchBudget`: explicit Fourier tail `4 exp(-k log(129/128))` from a
   uniform tail bound `2*(1/4)^j` on the computing restriction trees.
 
-## Still open in Lean
+## Remaining at the earlier checkpoint (now closed for Boolean 2-CNF)
 
 Construct and normalize the grouped 2-CNF decision tree from an actual
 formula, show computation correctness and construct its certified
