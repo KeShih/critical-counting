@@ -204,3 +204,8 @@
 'CriticalCounting.AngularLoss.Chord.signed_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.AngularLoss.Chord.calibrated_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.AngularLoss.Chord.warm_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Exterior.sweep_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Exterior.sweep_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Exterior.sweep_accurate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.AngularLoss.Residual.real_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.AngularLoss.Residual.diagonal_row' depends on axioms: [propext, Classical.choice, Quot.sound]

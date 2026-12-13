@@ -197,3 +197,8 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.AngularLoss.Chord.signed_transport
 #print axioms CriticalCounting.AngularLoss.Chord.calibrated_chord
 #print axioms CriticalCounting.AngularLoss.Chord.warm_chord
+#print axioms CriticalCounting.Ising.Spine.Exterior.sweep_bound
+#print axioms CriticalCounting.Ising.Spine.Exterior.sweep_target
+#print axioms CriticalCounting.Ising.Spine.Exterior.sweep_accurate
+#print axioms CriticalCounting.AngularLoss.Residual.real_identity
+#print axioms CriticalCounting.AngularLoss.Residual.diagonal_row

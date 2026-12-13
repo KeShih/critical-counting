@@ -63,6 +63,7 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.HardCore.Forecast.WarmMoment
   CriticalCounting.HardCore.Forecast.CalibratedLoss
   CriticalCounting.HardCore.Forecast.CalibratedChord
+  CriticalCounting.HardCore.Forecast.DiagonalLoss
   CriticalCounting.HardCore.Forecast.TriangularReadout
   CriticalCounting.HardCore.Forecast.RawRowTrial
   CriticalCounting.HardCore.Forecast.PrefixDensityBellman
@@ -89,5 +90,6 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.Ising.PlaneShapes
   CriticalCounting.Ising.SpineGram
   CriticalCounting.Ising.SpineKernel
+  CriticalCounting.Ising.SpineScalar
   CriticalCounting.Ising.Proposal.Batch
   CriticalCounting.Ising.WalkNorm.RetainedBudget

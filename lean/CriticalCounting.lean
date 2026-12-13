@@ -25,6 +25,7 @@ import CriticalCounting.HardCore.Forecast.NeutralDecay
 import CriticalCounting.HardCore.Forecast.WarmMoment
 import CriticalCounting.HardCore.Forecast.CalibratedLoss
 import CriticalCounting.HardCore.Forecast.CalibratedChord
+import CriticalCounting.HardCore.Forecast.DiagonalLoss
 import CriticalCounting.HardCore.Forecast.TriangularReadout
 import CriticalCounting.HardCore.Forecast.RawRowTrial
 import CriticalCounting.HardCore.Forecast.PrefixDensityBellman
@@ -52,6 +53,7 @@ import CriticalCounting.Ising.AncestorMask
 import CriticalCounting.Ising.PlaneShapes
 import CriticalCounting.Ising.SpineGram
 import CriticalCounting.Ising.SpineKernel
+import CriticalCounting.Ising.SpineScalar
 import CriticalCounting.Ising.Proposal.Batch
 import CriticalCounting.Ising.WalkNorm.RetainedBudget
 import CriticalCounting.Fourier.BooleanTail
