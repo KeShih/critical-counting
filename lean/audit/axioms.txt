@@ -74,3 +74,33 @@
 'CriticalCounting.hardcore_algorithm_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.PortNumbering.rootRun_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.hardcore_hypotheses_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.eval_one_eq_mul_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.eval_ZPolyP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.coeff_ZPolyP_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.ZPolyP_mul_one_add_Bser' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.ZPoly_one_eq_mul_tsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.abs_tsum_sub_sum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.ZPoly_one_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.algorithm_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.algorithm_error_le_eps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.tail_le_of_le_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.portExpansion_algorithm_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.portExpansion_algorithm_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.ZPoly_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.ZPoly_one_ge_of_flips' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.portExpansion_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.portExpansion_ratio_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.portExpansion_ratioLB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.portExpansion_algorithm_eps_of_coeffTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

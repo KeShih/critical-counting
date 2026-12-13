@@ -78,3 +78,22 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 -- Non-vacuity: the hypotheses of the hard-core algorithm theorem are jointly satisfiable
 #print axioms PortNumbering.rootRun_exists
 #print axioms hardcore_hypotheses_consistent
+-- Ising ALGORITHM (§1): conditional end-to-end correctness
+#print axioms eval_one_eq_mul_tsum
+#print axioms WeightedMultigraph.eval_ZPolyP
+#print axioms WeightedMultigraph.coeff_ZPolyP_zero
+#print axioms WeightedMultigraph.ZPolyP_mul_one_add_Bser
+#print axioms WeightedMultigraph.ZPoly_one_eq_mul_tsum
+#print axioms WeightedMultigraph.abs_tsum_sub_sum_le
+#print axioms WeightedMultigraph.ZPoly_one_pos
+#print axioms WeightedMultigraph.algorithm_correct
+#print axioms WeightedMultigraph.algorithm_error_le_eps
+#print axioms tail_le_of_le_K
+#print axioms portExpansion_algorithm_correct
+#print axioms portExpansion_algorithm_eps
+#print axioms WeightedMultigraph.ZPoly_one_le
+#print axioms WeightedMultigraph.ZPoly_one_ge_of_flips
+#print axioms portExpansion_ratio_le
+#print axioms portExpansion_ratio_ge
+#print axioms portExpansion_ratioLB
+#print axioms portExpansion_algorithm_eps_of_coeffTail

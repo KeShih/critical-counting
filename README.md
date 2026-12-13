@@ -59,8 +59,22 @@ run met by the algorithm satisfies `RootRun`, then `|log Ẑ − log Z(G)| ≤ 2
   `hardcore_hypotheses_consistent`: exact-information runs with `εG = κ = δF = 0` give error
   `→ 0` as `τ → 0`; this instance uses exponentially many tests and says nothing about time).
 
-**Ising (§1) — in progress** (conditional correctness of the truncated cycle-series algorithm;
-the coefficient tail (2) and the numerical coefficient device are the hypotheses).
+**Ising with `|t_e| ≤ 1/d` (§1) — conditional correctness proved** (`Ising/Series.lean`,
+`Ising/Algorithm.lean`, `Ising/RatioBounds.lean`, theorem
+`Ising.portExpansion_algorithm_eps_of_coeffTail`): on the port expansion `G̃`, delete the ports in any
+order and multiply the factors `1 + Σ_{k=1}^{K} orc(U, x, k)` (`Ising.algorithm`), where `orc` supplies
+approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrder …` and oracle accuracy
+`η = oracleTol …` (explicit, `K = O_Δ(log(n/ε))`), `|log Ẑ − log Z_I(G)| ≤ ε`.
+
+* Proved: the polymer polynomial `Z_U(z)` and the power series `B_U(x) = Z_U/Z_{U−x} − 1`;
+  `Z_U(1) = Z_{U−x}(1)(1 + Σ_k [z^k]B_U(x))` from the tail bound alone (Cauchy product with a polynomial;
+  no complex analysis); truncation error `A r^K/(1 − r)`; positivity of every residual `Z`; the ratio
+  bounds `Z_U/Z_{U−x} ≤ 8` and `≥ c_Δ > 0` on the port expansion (`portExpansion_ratio_le`,
+  `portExpansion_ratio_ge`; the lower bound by spin flips of port blocks instead of the paper's pinned
+  pieces, with an unoptimised constant); log-error propagation; explicit parameter choices.
+* Hypotheses: the coefficient tail (2) `|[z^k]B_U(x)| ≤ 3d(1−1/d)^{k−1}` for all residuals
+  (`CoeffTail`; §1.2–1.3) and the accuracy of the numerical coefficient device at the queried pairs
+  (`OracleAccurate`; §1.3–1.4 and Appendix A).  Running time: not yet formalized.
 
 ## Claim inventory
 
@@ -80,7 +94,9 @@ the coefficient tail (2) and the numerical coefficient device are the hypotheses
 | §1.2 Product form of (1) and its ordered-tree expansion | ⬜ | |
 | §1.2 Coefficient tail (2): `|[z^k]B_H(x)| ≤ 3d(1−1/d)^{k−1}` | ⬜ 🔢 | brute force on port-expanded K₄, K₃,₃, prism (Δ=3, k ≤ 8): max ratio 0.08 — [`checks/eq2_bruteforce.py`](checks/eq2_bruteforce.py) |
 | §1.3 Walk-norm bound (3) | ⬜ | |
-| §1.4 Loss propagation (4), numerical device, ratio clipping in physical vertex removal | ⬜ | |
+| §1.4 Ratio bounds in physical vertex removal (`≤ 8`, `≥ c_Δ`) | ✅ | `portExpansion_ratio_le`, `portExpansion_ratio_ge` |
+| §1.2 Truncation at `K = O(log(n/ε))` at `z = 1`, telescoped product, relative error | ✅ (given (2)) | `ZPoly_one_eq_mul_tsum`, `abs_tsum_sub_sum_le`, `algorithm_correct` |
+| §1.4 Loss propagation (4), numerical device | ⬜ | |
 
 ### §2 Hard-core
 
@@ -122,7 +138,7 @@ the coefficient tail (2) and the numerical coefficient device are the hypotheses
 ```
 lean/CriticalCounting/HardCore/    Params, Contraction, Recursion, Regression, Assembly, Algorithm, History, Main, Witness
 lean/CriticalCounting/Integration/ Greedy, GreedyRat, Ratio, Anova
-lean/CriticalCounting/Ising/       Defs, EqualityPort, EvenSubgraph, CycleRecursion
+lean/CriticalCounting/Ising/       Defs, EqualityPort, EvenSubgraph, CycleRecursion, Series, Algorithm, RatioBounds
 lean/CriticalCounting/Fourier/     BooleanTail, Switch* (Boolean 2-CNF switching lemma and Walsh tail)
 lean/Audit.lean, lean/audit/       axiom audit
 checks/                            numerical sanity checks (evidence, not proofs)

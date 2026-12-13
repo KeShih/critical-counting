@@ -15,6 +15,9 @@ import CriticalCounting.Ising.Defs
 import CriticalCounting.Ising.EqualityPort
 import CriticalCounting.Ising.EvenSubgraph
 import CriticalCounting.Ising.CycleRecursion
+import CriticalCounting.Ising.Series
+import CriticalCounting.Ising.Algorithm
+import CriticalCounting.Ising.RatioBounds
 import CriticalCounting.Fourier.BooleanTail
 import CriticalCounting.Fourier.SwitchBudget
 import CriticalCounting.Fourier.SwitchCharge
