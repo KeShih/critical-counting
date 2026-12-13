@@ -26,6 +26,8 @@ No hypothesis about a distribution, a sampling kernel or the accuracy of an
 oracle is used. Each factor reads at most two tape positions; the diagonal factors
 (i, i) read one, and factors may compare two sites of the same tape.
 
+Update: the arithmetic part of local record emission (closed-form stamps reproducing `treeRows`) is in `SpineStation.lean`; the chain-state realization is still open.
+
 Not proved here (remaining obligations for §1.4): constructing the positive unmasked
 proposal; that each site can compute its record locally from its state and a fixed
 shape prefix table; and a decoder from accepted configurations onto `Candidate` trees

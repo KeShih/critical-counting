@@ -47,6 +47,8 @@ import CriticalCounting.Integration.Tapes.GramBounds
 import CriticalCounting.Integration.Tapes.IntegerGreedy
 import CriticalCounting.Integration.Tapes.CachedMessages
 import CriticalCounting.Integration.Tapes.ScaledInput
+import CriticalCounting.Integration.Tapes.Provider
+import CriticalCounting.Integration.Tapes.Materialized
 import CriticalCounting.Ising.Defs
 import CriticalCounting.Ising.EqualityPort
 import CriticalCounting.Ising.EvenSubgraph
@@ -77,6 +79,9 @@ import CriticalCounting.Ising.SpineRetain
 import CriticalCounting.Ising.SpineBatch
 import CriticalCounting.Ising.SpinePool
 import CriticalCounting.Ising.SpineCap
+import CriticalCounting.Ising.SpineLayer
+import CriticalCounting.Ising.SpineStation
+import CriticalCounting.Ising.SpineSignedRow
 import CriticalCounting.Ising.Proposal.Batch
 import CriticalCounting.Ising.WalkNorm.RetainedBudget
 import CriticalCounting.Fourier.BooleanTail

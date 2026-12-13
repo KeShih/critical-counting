@@ -288,3 +288,16 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.Ising.Spine.Retain.cap_dominated
 #print axioms CriticalCounting.Ising.Spine.Retain.cap_local_norm
 #print axioms CriticalCounting.Integration.Tapes.Compact.DP.Input.entry_cast
+#print axioms CriticalCounting.Ising.PlaneShape.card_layer_catalan
+#print axioms CriticalCounting.Ising.Spine.Retain.cap_layer_bias
+#print axioms CriticalCounting.Ising.Spine.Retain.canonical_raw
+#print axioms CriticalCounting.Ising.Spine.Retain.canonical_propagated
+#print axioms CriticalCounting.Ising.Spine.Retain.canonical_query
+#print axioms CriticalCounting.Ising.Spine.Station.reconstruct
+#print axioms CriticalCounting.Ising.Spine.Station.screen_obs
+#print axioms CriticalCounting.Ising.Spine.SignedRow.restore
+#print axioms CriticalCounting.Ising.Spine.SignedRow.signed_raw
+#print axioms CriticalCounting.Ising.Spine.SignedRow.pooled_mean
+#print axioms CriticalCounting.Integration.Tapes.Compact.DP.Input.picker_error
+#print axioms CriticalCounting.Integration.Tapes.Compact.DP.sweepKeys_le
+#print axioms CriticalCounting.Integration.Tapes.Compact.DP.Input.materialize_error
