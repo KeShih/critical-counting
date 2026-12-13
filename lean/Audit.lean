@@ -546,3 +546,17 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.ForecastSwap.LiftedPulse.mask_sources_at_piece
 #print axioms CriticalCounting.ForecastSwap.LiftedPulse.fixedBill_via_mean
 #print axioms CriticalCounting.ForecastSwap.LiftedPulse.fixed_trial_via_comparisons
+#print axioms CriticalCounting.ForecastSwap.LiftedPulse.liveTicket.score
+#print axioms CriticalCounting.ForecastSwap.LiftedPulse.nominal_intensity
+#print axioms CriticalCounting.ForecastSwap.LiftedPulse.retained_ticket
+#print axioms CriticalCounting.ForecastSwap.LiftedPulse.discard_ticket
+#print axioms CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.factor_mult
+#print axioms CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.columns_of_log
+#print axioms CriticalCounting.Ising.Spine.Plan.charges
+#print axioms CriticalCounting.Ising.Spine.Plan.scalar_budget
+#print axioms CriticalCounting.Ising.PortEvents.IntegerTape.pooled_bounds
+#print axioms CriticalCounting.Ising.PortEvents.IntegerTape.pooled_bits
+#print axioms CriticalCounting.Ising.Spine.PathPay.shared_clear
+#print axioms CriticalCounting.Ising.Spine.PathPay.shared_bound
+#print axioms CriticalCounting.Ising.Spine.PacketQ.Direct.positions
+#print axioms CriticalCounting.Ising.Spine.PacketQ.Direct.count_bound

@@ -687,3 +687,21 @@
 'CriticalCounting.ForecastSwap.LiftedPulse.fixed_trial_via_comparisons' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.liveTicket.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.nominal_intensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.retained_ticket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.discard_ticket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.factor_mult' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.columns_of_log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.scalar_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.PortEvents.IntegerTape.pooled_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.PortEvents.IntegerTape.pooled_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PathPay.shared_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PathPay.shared_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.Direct.positions' depends on axioms: [propext]
+'CriticalCounting.Ising.Spine.PacketQ.Direct.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
