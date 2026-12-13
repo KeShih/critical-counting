@@ -164,3 +164,6 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.HardCore.Forecast.DensityGuard
   CriticalCounting.HardCore.Forecast.GateScale
   CriticalCounting.HardCore.Forecast.SlotCenter
+  CriticalCounting.HardCore.Forecast.TicketSupport
+  CriticalCounting.HardCore.Forecast.CellSites
+  CriticalCounting.HardCore.Forecast.RowPulse

@@ -795,3 +795,22 @@
 'CriticalCounting.ForecastLayers.Dyadic.RawWord.centered_test' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.tiltDen_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.requested_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.liveTicket.baseline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.retained_scored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.Trail.cellSites_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.Trail.clip_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.primal_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.row_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.layerEval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.RawWord.earlier_pulses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.RawWord.departure_pulses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

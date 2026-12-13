@@ -626,3 +626,14 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.ForecastSwap.LiftedPulse.gateIntensity
 #print axioms CriticalCounting.ForecastLayers.Dyadic.RawWord.boundary_cost
 #print axioms CriticalCounting.ForecastLayers.Dyadic.RawWord.centered_test
+#print axioms CriticalCounting.Ising.Spine.Plan.tiltDen_small
+#print axioms CriticalCounting.Ising.Spine.Plan.requested_le
+#print axioms CriticalCounting.ForecastSwap.LiftedPulse.liveTicket.baseline
+#print axioms CriticalCounting.ForecastSwap.LiftedPulse.retained_scored
+#print axioms CriticalCounting.ForecastSwap.LiftedPulse.Trail.cellSites_eq
+#print axioms CriticalCounting.ForecastSwap.LiftedPulse.Trail.clip_padded
+#print axioms CriticalCounting.Ising.Spine.Plan.primal_valid
+#print axioms CriticalCounting.Ising.Spine.Plan.row_hits
+#print axioms CriticalCounting.Ising.Spine.Plan.layerEval_bound
+#print axioms CriticalCounting.ForecastLayers.Dyadic.RawWord.earlier_pulses
+#print axioms CriticalCounting.ForecastLayers.Dyadic.RawWord.departure_pulses

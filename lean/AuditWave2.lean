@@ -195,3 +195,5 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.Ising.SpinePresentation
   CriticalCounting.Ising.SpineRunBits
   CriticalCounting.Ising.SpineEmitter
+  CriticalCounting.Ising.SpineSettings
+  CriticalCounting.Ising.SpineEvaluation
