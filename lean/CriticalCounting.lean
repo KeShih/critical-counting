@@ -45,6 +45,7 @@ import CriticalCounting.Ising.WalkNorm.Loss
 import CriticalCounting.Ising.TapeBridge
 import CriticalCounting.Ising.AncestorMask
 import CriticalCounting.Ising.PlaneShapes
+import CriticalCounting.Ising.SpineGram
 import CriticalCounting.Ising.Proposal.Batch
 import CriticalCounting.Ising.WalkNorm.RetainedBudget
 import CriticalCounting.Fourier.BooleanTail

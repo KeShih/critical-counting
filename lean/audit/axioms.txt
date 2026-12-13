@@ -185,3 +185,8 @@
 'CriticalCounting.Triangular.row_recur' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.Triangular.StableFamily.majorize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.Triangular.scoped_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Cut.eval_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Cut.eval_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Cut.gram_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Cut.replace_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Cut.abs_N_le_Q' depends on axioms: [propext, Classical.choice, Quot.sound]

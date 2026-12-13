@@ -178,3 +178,8 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.Triangular.row_recur
 #print axioms CriticalCounting.Triangular.StableFamily.majorize
 #print axioms CriticalCounting.Triangular.scoped_envelope
+#print axioms CriticalCounting.Ising.Spine.Cut.eval_Q
+#print axioms CriticalCounting.Ising.Spine.Cut.eval_N
+#print axioms CriticalCounting.Ising.Spine.Cut.gram_split
+#print axioms CriticalCounting.Ising.Spine.Cut.replace_both
+#print axioms CriticalCounting.Ising.Spine.Cut.abs_N_le_Q
