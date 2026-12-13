@@ -11,3 +11,4 @@ import CriticalCounting.Ising.Defs
 import CriticalCounting.Ising.EqualityPort
 import CriticalCounting.Ising.EvenSubgraph
 import CriticalCounting.Ising.CycleRecursion
+import CriticalCounting.Fourier.BooleanTail

@@ -78,7 +78,9 @@ lake env lean Audit.lean    # axiom audit (compare with audit/axioms.txt)
 | A: fixed-arity Markov integral; locally normalized component tapes (Tape 2) | ⬜ | |
 | A (Tape 3): `|N/Q − N′/Q′| ≤ 2δ/Q` | ✅ | `Integration.abs_div_sub_div_le`, `norm_div_sub_div_le` |
 | B/E: degree-k ANOVA projection has sup norm `≤ ‖f‖∞ Σ_{j≤k} C(m,j) 2^j`; components orthogonal | ✅ | `Integration.abs_anova_le`, `abs_anovaTrunc_le`, `sum_anova`, `anova_orthogonal` |
-| B/E: width-2 CNF has squared Fourier tail `C e^{−ck}` (and the general-coordinates version) | ⬜ | in progress on branch `dot/appendix-b-fourier` |
+| B: Walsh inversion and Parseval; exact sign-averaging of restricted coefficients; binomial thinning of degree (`E s^{deg} → (1+p(s−1))^{deg}`); decision trees of depth `D` have Fourier degree `≤ D`; transfer "restriction trees with depth-moment budget ⇒ `tail ≤ C e^{−ck}`" | ✅ | `Fourier.walsh_inversion`, `walsh_parseval`, `retained_degree_pgf`, `spectralMoment_restrict`, `DecisionTree.coeff_zero_of_depth_lt`, `tail_le_of_treeDepthMoment` |
+| B/E: width-2 CNF has squared Fourier tail `C e^{−ck}` | ⬜ stated | `Fourier.BooleanTail : Prop`; missing: injectivity and mass bound of the canonical switching encoder (see [`lean/CriticalCounting/Fourier/NOTES.md`](lean/CriticalCounting/Fourier/NOTES.md)) |
+| B/E: general independent coordinates (selector-bit extension) | ⬜ | |
 | C: endpoint heat, row bubble (G1); scores (G2)–(G4); short-window partition (G5) | ⬜ | |
 | D: (U1)–(U22), transport (T1)–(T3), (A1)–(A4e), (H1)–(H2) | ⬜ | |
 | E: triangular algebra, order induction (I)–(II), midpoint coordinates, replacements | ⬜ | |
@@ -89,6 +91,7 @@ lake env lean Audit.lean    # axiom audit (compare with audit/axioms.txt)
 lean/CriticalCounting/HardCore/    Params, Contraction, Recursion, Regression, Assembly
 lean/CriticalCounting/Integration/ Greedy, GreedyRat, Ratio, Anova
 lean/CriticalCounting/Ising/       Defs, EqualityPort, EvenSubgraph, CycleRecursion
+lean/CriticalCounting/Fourier/     BooleanTail (+ NOTES.md: remaining Appendix B interface)
 lean/Audit.lean, lean/audit/       axiom audit
 checks/                            numerical sanity checks (evidence, not proofs)
 paper/                             the paper

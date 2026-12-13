@@ -3,7 +3,7 @@ import CriticalCounting
 /-! Axiom audit: run `lake env lean Audit.lean`. Every theorem below must depend only on
 `propext`, `Classical.choice`, `Quot.sound`. Output is recorded in `audit/axioms.txt`. -/
 
-open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising
+open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising CriticalCounting.Fourier
 
 -- Hard-core (§2, App. D)
 #print axioms angF_yStar
@@ -51,3 +51,11 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising
 #print axioms WeightedMultigraph.ZPoly_eq_add_sum
 #print axioms WeightedMultigraph.Z_induce_eq_add_sum
 #print axioms WeightedMultigraph.polymersThrough_degIn
+-- Appendix B, Boolean-cube Fourier part (the 2-CNF tail `BooleanTail` itself is only stated)
+#print axioms walsh_inversion
+#print axioms walsh_parseval
+#print axioms retained_degree_pgf
+#print axioms spectralMoment_restrict
+#print axioms DecisionTree.coeff_zero_of_depth_lt
+#print axioms tail_le_of_restriction_budget
+#print axioms tail_le_of_treeDepthMoment
