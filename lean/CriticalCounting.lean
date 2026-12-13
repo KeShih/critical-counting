@@ -45,6 +45,8 @@ import CriticalCounting.Integration.Tapes.Arity
 import CriticalCounting.Integration.Tapes.CompactSupport
 import CriticalCounting.Integration.Tapes.GramBounds
 import CriticalCounting.Integration.Tapes.IntegerGreedy
+import CriticalCounting.Integration.Tapes.CachedMessages
+import CriticalCounting.Integration.Tapes.ScaledInput
 import CriticalCounting.Ising.Defs
 import CriticalCounting.Ising.EqualityPort
 import CriticalCounting.Ising.EvenSubgraph
@@ -68,8 +70,13 @@ import CriticalCounting.Ising.PortEvents
 import CriticalCounting.Ising.PortEvents.Raw
 import CriticalCounting.Ising.PortEvents.FiniteTape
 import CriticalCounting.Ising.PortEvents.Denominators
+import CriticalCounting.Ising.PortEvents.FromWord
+import CriticalCounting.Ising.PortEvents.ToWord
+import CriticalCounting.Ising.PortEvents.PolymerSums
 import CriticalCounting.Ising.SpineRetain
 import CriticalCounting.Ising.SpineBatch
+import CriticalCounting.Ising.SpinePool
+import CriticalCounting.Ising.SpineCap
 import CriticalCounting.Ising.Proposal.Batch
 import CriticalCounting.Ising.WalkNorm.RetainedBudget
 import CriticalCounting.Fourier.BooleanTail

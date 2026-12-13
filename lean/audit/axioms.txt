@@ -288,3 +288,30 @@
 'CriticalCounting.Ising.PortEvents.Denominators.signedChecks_clears' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CriticalCounting.Ising.PortEvents.Polymer.edge_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.PortEvents.Polymer.prod_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.PortEvents.Polymer.mem_polymer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.PortEvents.Polymer.chosen_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.PortEvents.Polymer.chosen_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.PortEvents.Polymer.ordered_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Pool.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Pool.hybrid_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.Compact.DP.Data.rows_cast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.Compact.DP.Data.total_cast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.Compact.DP.Data.rows_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.PortEvents.Polymer.sum_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.PortEvents.Polymer.plan_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.PortEvents.Polymer.estimate_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Retain.cap_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Retain.capped_of_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Retain.cap_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Retain.cap_local_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.Compact.DP.Input.entry_cast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -102,10 +102,17 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.Ising.PortEvents.Raw
   CriticalCounting.Ising.PortEvents.FiniteTape
   CriticalCounting.Ising.PortEvents.Denominators
+  CriticalCounting.Ising.PortEvents.FromWord
+  CriticalCounting.Ising.PortEvents.ToWord
+  CriticalCounting.Ising.PortEvents.PolymerSums
   CriticalCounting.Ising.SpineRetain
   CriticalCounting.Ising.SpineBatch
+  CriticalCounting.Ising.SpinePool
+  CriticalCounting.Ising.SpineCap
   CriticalCounting.Integration.Tapes.CompactSupport
   CriticalCounting.Integration.Tapes.GramBounds
   CriticalCounting.Integration.Tapes.IntegerGreedy
+  CriticalCounting.Integration.Tapes.CachedMessages
+  CriticalCounting.Integration.Tapes.ScaledInput
   CriticalCounting.Ising.Proposal.Batch
   CriticalCounting.Ising.WalkNorm.RetainedBudget
