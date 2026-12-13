@@ -61,3 +61,17 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms tail_le_of_treeDepthMoment
 -- Appendix B: the Boolean width-two CNF exponential Walsh tail (constants 4, log(129/128))
 #print axioms CriticalCounting.Fourier.Switch.twoCNF_exponential_Walsh_tail
+-- Hard-core ALGORITHM (§2): conditional end-to-end correctness
+#print axioms exists_ridge_minimizer
+#print axioms RegressionRun.err_step
+#print axioms RegressionRun.err_root_of_dead
+#print axioms PortNumbering.gibbs
+#print axioms PortNumbering.Yt_gibbs
+#print axioms PortNumbering.runF_lt_card
+#print axioms PortNumbering.truePush
+#print axioms PortNumbering.trueGibbs
+#print axioms PortNumbering.root_error
+#print axioms PortNumbering.cosh_sq_root
+#print axioms PortNumbering.hcZ_eq_hcEstimate_true
+#print axioms abs_log_hcEstimate_sub_le
+#print axioms hardcore_algorithm_correct

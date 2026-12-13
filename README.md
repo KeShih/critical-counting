@@ -30,6 +30,35 @@ lake build                  # the library CriticalCounting
 lake env lean Audit.lean    # axiom audit (compare with audit/axioms.txt)
 ```
 
+## The two algorithms
+
+Goal: formalize both algorithms of Theorem 1. Each algorithm is written as a Lean definition, and
+its correctness is proved *conditionally*: every analytic estimate of the paper that is not yet
+proved in Lean is an explicit, named hypothesis, and everything else is machine-checked.
+
+**Hard-core at `λ_c` (§2) — conditional correctness proved** (`HardCore/Algorithm.lean`,
+`HardCore/History.lean`, `HardCore/Main.lean`, theorem `hardcore_algorithm_correct`):
+the algorithm deletes the vertices in a given order and multiplies the factors
+`1 + λ_c ∏_i sech² ŷ_i` (`hcEstimate`), where each angle `ŷ_i` of a port of the deleted vertex is the root
+prediction of a backward ridge regression over directed histories (`RegressionRun`).  If every regression
+run met by the algorithm satisfies `RootRun`, then `|log Ẑ − log Z(G)| ≤ 2n(d+1)(ε₁ + δF)`.
+
+* Proved: the directed history tree with slot erasures and the exact recursion `Y = F(children)`
+  (`PortNumbering.gibbs`, `Yt_gibbs`); no live history at depth `≥ n` (`runF_lt_card`); the
+  exact pushforward of the live law through the slots (`truePush`) and `Y = F(C(Y ∘ pull))` on live records
+  (`trueGibbs`); existence of ridge minimisers; the backward error recursion `a_t ≤ a_{t+1} + η`
+  (`RegressionRun.err_step`) with explicit `η = 2B√εG + √τ BF + δr√m + κ`; the root
+  error; the exact deletion product with true angles (`hcZ_eq_hcEstimate_true`); log-error
+  propagation (`abs_log_hcEstimate_sub_le`).
+* Hypotheses (the paper's analytic inputs): entrywise Gram matching within `εG` of the
+  constructed record measures (`gram_cur`, `gram_pull`; Appendix A and §2 "Finite measures"),
+  the empirical nonlinear identity within `κ` (`nonlin`; §2, derived in the paper from the forecast
+  estimate by Cauchy contours), and the forecast comparator with `ℓ¹` bound `BF` and root accuracy
+  `δF` (Appendices C–E).  Running time: not yet formalized (no cost model).
+
+**Ising (§1) — in progress** (conditional correctness of the truncated cycle-series algorithm;
+the coefficient tail (2) and the numerical coefficient device are the hypotheses).
+
 ## Claim inventory
 
 ✅ proved in Lean  ·  🟡 deterministic skeleton proved, analytic inputs as explicit hypotheses  ·
@@ -88,7 +117,7 @@ lake env lean Audit.lean    # axiom audit (compare with audit/axioms.txt)
 ## Layout
 
 ```
-lean/CriticalCounting/HardCore/    Params, Contraction, Recursion, Regression, Assembly
+lean/CriticalCounting/HardCore/    Params, Contraction, Recursion, Regression, Assembly, Algorithm, History, Main
 lean/CriticalCounting/Integration/ Greedy, GreedyRat, Ratio, Anova
 lean/CriticalCounting/Ising/       Defs, EqualityPort, EvenSubgraph, CycleRecursion
 lean/CriticalCounting/Fourier/     BooleanTail, Switch* (Boolean 2-CNF switching lemma and Walsh tail)

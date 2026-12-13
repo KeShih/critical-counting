@@ -3,6 +3,9 @@ import CriticalCounting.HardCore.Contraction
 import CriticalCounting.HardCore.Recursion
 import CriticalCounting.HardCore.Regression
 import CriticalCounting.HardCore.Assembly
+import CriticalCounting.HardCore.Algorithm
+import CriticalCounting.HardCore.History
+import CriticalCounting.HardCore.Main
 import CriticalCounting.Integration.Greedy
 import CriticalCounting.Integration.GreedyRat
 import CriticalCounting.Integration.Ratio

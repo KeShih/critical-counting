@@ -59,3 +59,16 @@
 'CriticalCounting.Fourier.Switch.twoCNF_exponential_Walsh_tail' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CriticalCounting.exists_ridge_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.RegressionRun.err_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.RegressionRun.err_root_of_dead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.gibbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.Yt_gibbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.runF_lt_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.truePush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.trueGibbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.root_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.cosh_sq_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.hcZ_eq_hcEstimate_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.abs_log_hcEstimate_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.hardcore_algorithm_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
