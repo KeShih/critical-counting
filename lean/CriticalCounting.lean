@@ -167,3 +167,9 @@ import CriticalCounting.Ising.SpineMicro
 import CriticalCounting.Ising.SpineAssemble
 import CriticalCounting.Ising.SpineMicroLaw
 import CriticalCounting.Ising.SpineMicroActive
+import CriticalCounting.HardCore.Forecast.BranchMixed
+import CriticalCounting.Ising.SpineMicroFibre
+import CriticalCounting.Ising.SpineMicroGates
+import CriticalCounting.HardCore.Walk.HeatProof.Main
+import CriticalCounting.HardCore.Walk.Visits.G1
+import CriticalCounting.HardCore.Geometry.G5

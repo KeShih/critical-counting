@@ -36,6 +36,8 @@ the assembly into `‖P^j − P^{j−2}‖ ≤ C/j` are stated as the Prop `Heat
 * `pow_mul_one_sub_sq_le`: the slow-root estimate `|u|^j (1 − u²) ≤ 2/(j + 1)` for `|u| ≤ 1`.
 
 No deviation from the paper in what is proved; the norm assembly is not proved here.
+
+Update (wave-4 integration, 2026-12-13): `HeatBound` is proved for every `(d+1)`-regular graph with `d ≥ 2` in `Walk/HeatProof/Main.lean` (`heatBound_regular`, constant `≤ 242`; `heatBound_regular_242`).
 -/
 
 noncomputable section

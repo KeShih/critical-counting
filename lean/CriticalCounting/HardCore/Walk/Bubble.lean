@@ -40,6 +40,8 @@ and the third bound of (G1): `Σ_y G(x, y)² ≤ C log(2n)`.
 * The tail claim itself (port matrices, collision lower bound, entropy) is not proved here; it
   is the Prop `RestrictedVisitsTail` (see `Walk/Ports.lean` for its proved algebraic steps).
 * The decreasing rearrangement is replaced by the equivalent "peel off a minimum" induction.
+
+Update (wave-4 integration, 2026-12-13): `RestrictedVisitsTail G d (3e¹²) (1/(16(4d+5)))` is proved for every graph of maximum degree `≤ d + 1` with `d ≥ 2` (`Visits.restrictedVisitsTail`, `Walk/Visits/Tail.lean`; `RestrictedVisitsMean` follows, `Visits.restrictedVisitsMean`). With the heat bound this gives (G1) unconditionally (`Visits.G1_unconditional`).
 -/
 
 noncomputable section

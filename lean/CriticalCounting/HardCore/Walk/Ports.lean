@@ -35,6 +35,8 @@ right through `Matrix.vecMul`):
 The tracing construction of `R` (symmetry, stochasticity), the collision lower bound and the
 entropy step are not formalized; the conclusion is the Prop `RestrictedVisitsTail`
 (`Walk/Bubble.lean`).
+
+Update (wave-4 integration, 2026-12-13): `RestrictedVisitsTail G d (3e¹²) (1/(16(4d+5)))` is proved for every graph of maximum degree `≤ d + 1` with `d ≥ 2` (`Visits.restrictedVisitsTail`, `Walk/Visits/Tail.lean`; `RestrictedVisitsMean` follows, `Visits.restrictedVisitsMean`). With the heat bound this gives (G1) unconditionally (`Visits.G1_unconditional`).
 -/
 
 noncomputable section

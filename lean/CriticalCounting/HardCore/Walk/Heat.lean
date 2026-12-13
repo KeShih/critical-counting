@@ -45,6 +45,8 @@ the transfer to graphs with missing slots (`G1_of_completion`) is in `Walk/Compl
   completion; see `Walk/Completion.lean` for the transfer).
 * Restricted visits for partial sums of dart rows is derived from the vertex form with an extra
   factor `d` (`sum_sum_kerB_le`; the dart weight `d^{−j}` fixes the first step).
+
+Update (wave-4 integration, 2026-12-13): `HeatBound` is proved for every `(d+1)`-regular graph with `d ≥ 2` in `Walk/HeatProof/Main.lean` (`heatBound_regular`, constant `≤ 242`; `heatBound_regular_242`).
 -/
 
 noncomputable section

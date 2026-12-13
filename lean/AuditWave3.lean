@@ -86,3 +86,25 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.HardCore.Forecast.ScreenedCells
   CriticalCounting.HardCore.Forecast.Chronology
   CriticalCounting.HardCore.Forecast.VirtualField
+  CriticalCounting.HardCore.Forecast.BranchMixed
+  CriticalCounting.HardCore.Walk.HeatProof.Scalar
+  CriticalCounting.HardCore.Walk.HeatProof.Lift
+  CriticalCounting.HardCore.Walk.HeatProof.Eigen
+  CriticalCounting.HardCore.Walk.HeatProof.Main
+  CriticalCounting.HardCore.Walk.Visits.Kraft
+  CriticalCounting.HardCore.Walk.Visits.Good
+  CriticalCounting.HardCore.Walk.Visits.Letters
+  CriticalCounting.HardCore.Walk.Visits.Trial
+  CriticalCounting.HardCore.Walk.Visits.Collision
+  CriticalCounting.HardCore.Walk.Visits.Window
+  CriticalCounting.HardCore.Walk.Visits.Tail
+  CriticalCounting.HardCore.Walk.Visits.G1
+  CriticalCounting.HardCore.Geometry.Paths
+  CriticalCounting.HardCore.Geometry.Meet
+  CriticalCounting.HardCore.Geometry.G3
+  CriticalCounting.HardCore.Geometry.Score
+  CriticalCounting.HardCore.Geometry.Defs
+  CriticalCounting.HardCore.Geometry.Statements
+  CriticalCounting.HardCore.Geometry.G2Det
+  CriticalCounting.HardCore.Geometry.G5Viol
+  CriticalCounting.HardCore.Geometry.G5

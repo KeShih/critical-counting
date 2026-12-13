@@ -422,3 +422,40 @@
 'CriticalCounting.Ising.Spine.Micro.physical_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.Ising.Spine.Micro.physical_active_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.Ising.Spine.Micro.physical_child_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.HeatProof.heatBound_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.HeatProof.heatBound_regular_242' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.HardCore.Walk.HeatProof.G1_of_completion_tail_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.HardCore.Walk.HeatProof.natCast_mul_abs_aSeq_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.HardCore.Walk.Visits.restrictedVisitsTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.Visits.restrictedVisitsMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.Visits.G1_of_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.Visits.G1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.meet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.G3_conv_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.G3_nbhd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.cs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.green_cs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.stopW_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.greenN_le_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.G2_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.pairI_gt_of_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.good_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.G5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.G2TailClaim.toPaper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.Branch.discard_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.Branch.one_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.Branch.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.Branch.forecast_of_mixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Spine.Micro.installed_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Micro.physical_regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Micro.physical_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Micro.physical_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Micro.physical_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]

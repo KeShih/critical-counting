@@ -139,3 +139,5 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.Ising.SpineAssemble
   CriticalCounting.Ising.SpineMicroLaw
   CriticalCounting.Ising.SpineMicroActive
+  CriticalCounting.Ising.SpineMicroFibre
+  CriticalCounting.Ising.SpineMicroGates
