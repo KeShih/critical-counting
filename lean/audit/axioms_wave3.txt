@@ -5055,4 +5055,84 @@ OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.frozen
 OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.tupleCube.eq_1 [propext,
  Classical.choice,
  Quot.sound]
-SUMMARY constants=4283 theorems=3321 nonstandard=0
+OK _private.CriticalCounting.HardCore.Forecast.FixedTilt.0.CriticalCounting.ForecastSwap.LiftedPulse.fuel_unfold [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.fuel._unsafe_rec [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.FixedTilt.0.CriticalCounting.ForecastSwap.LiftedPulse.fuel.match_1.splitter []
+OK CriticalCounting.ForecastSwap.LiftedPulse.fuel [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.fuel.eq_2 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.fuel._f [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.fuel_nonneg [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.fuel._proof_1 [propext]
+OK CriticalCounting.ForecastSwap.LiftedPulse.fuel._sunfold [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.fuel.match_1 []
+OK _private.CriticalCounting.HardCore.Forecast.FixedTilt.0.CriticalCounting.ForecastSwap.LiftedPulse.fuel.match_1.eq_1 []
+OK _private.CriticalCounting.HardCore.Forecast.FixedTilt.0.CriticalCounting.ForecastSwap.LiftedPulse.clock_supersolution [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.fuel.eq_1 [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.FixedTilt.0.CriticalCounting.ForecastSwap.LiftedPulse.fuel.match_1.eq_2 []
+OK CriticalCounting.ForecastSwap.LiftedPulse.fuel.eq_def [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.fuel_bound [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.weight_next._proof_1_2 [propext,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.restrictSum.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.split_sum [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.weight_next._proof_1_3 [propext,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.prefixWeight [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.weight_next [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.split_sum._proof_1_4 [propext,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.terminal [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.terminal._simp_1_6 [propext,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.restrictSum.congr_simp [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.prefixWeight.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.restrictSum [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.Seeds.EndpointGuard.small_kernel [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.prefixWeight.congr_simp [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.small [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.terminal._proof_1_1 [propext,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.all_prefixes [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.descend [propext,
+ Classical.choice,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.small._proof_1_1 [propext,
+ Quot.sound]
+OK CriticalCounting.Seeds.pexp.eq_1 [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.put.eq_1 []
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.split_sum._proof_1_1 [propext,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.put []
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.all_prefixes._simp_1_1 [propext,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.split_sum._proof_1_3 [propext,
+ Quot.sound]
+OK _private.CriticalCounting.HardCore.Seeds.EndpointGuard.0.CriticalCounting.Seeds.EndpointGuard.terminal._proof_1_4 [propext,
+ Quot.sound]
+SUMMARY constants=4325 theorems=3354 nonstandard=0

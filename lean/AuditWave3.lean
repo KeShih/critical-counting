@@ -149,3 +149,5 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.HardCore.Forecast.NominalProfile
   CriticalCounting.HardCore.Forecast.RejectedTags
   CriticalCounting.HardCore.Forecast.SecantTuple
+  CriticalCounting.HardCore.Forecast.FixedTilt
+  CriticalCounting.HardCore.Seeds.EndpointGuard

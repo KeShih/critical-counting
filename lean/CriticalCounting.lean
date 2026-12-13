@@ -239,3 +239,9 @@ import CriticalCounting.Ising.SpineSchedule
 import CriticalCounting.Ising.PortEvents.PooledBits
 import CriticalCounting.Ising.SpinePathPool
 import CriticalCounting.Ising.SpinePathStore
+import CriticalCounting.Ising.SpineCascade
+import CriticalCounting.Ising.SpineDyadic
+import CriticalCounting.Ising.SpineMassCache
+import CriticalCounting.Ising.SpinePacketGram
+import CriticalCounting.HardCore.Forecast.FixedTilt
+import CriticalCounting.HardCore.Seeds.EndpointGuard

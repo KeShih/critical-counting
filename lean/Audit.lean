@@ -560,3 +560,16 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.Ising.Spine.PathPay.shared_bound
 #print axioms CriticalCounting.Ising.Spine.PacketQ.Direct.positions
 #print axioms CriticalCounting.Ising.Spine.PacketQ.Direct.count_bound
+#print axioms CriticalCounting.Ising.Spine.Plan.budget
+#print axioms CriticalCounting.Ising.Spine.Plan.cascade
+#print axioms CriticalCounting.Ising.Spine.Plan.root
+#print axioms CriticalCounting.Ising.Spine.StrictColumn.down_eq
+#print axioms CriticalCounting.Ising.Spine.StrictColumn.rounded
+#print axioms CriticalCounting.Ising.Spine.Physical.Rational.MassCache.route_hits
+#print axioms CriticalCounting.Ising.Spine.Physical.Rational.MassCache.total_eq
+#print axioms CriticalCounting.Ising.Spine.Physical.Rational.MassCache.table_keys
+#print axioms CriticalCounting.Ising.Spine.PacketQ.Direct.minimized
+#print axioms CriticalCounting.Ising.Spine.PacketQ.Direct.archive_cells
+#print axioms CriticalCounting.Ising.Spine.PacketQ.Direct.queries_bound
+#print axioms CriticalCounting.ForecastSwap.LiftedPulse.fuel_bound
+#print axioms CriticalCounting.Seeds.EndpointGuard.small_kernel

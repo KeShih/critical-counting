@@ -705,3 +705,20 @@
 'CriticalCounting.Ising.Spine.PathPay.shared_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.Ising.Spine.PacketQ.Direct.positions' depends on axioms: [propext]
 'CriticalCounting.Ising.Spine.PacketQ.Direct.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.cascade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.StrictColumn.down_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.StrictColumn.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.Rational.MassCache.route_hits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.Rational.MassCache.total_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.Rational.MassCache.table_keys' depends on axioms: [propext, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.Direct.minimized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.Direct.archive_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.Direct.queries_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.fuel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Seeds.EndpointGuard.small_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]

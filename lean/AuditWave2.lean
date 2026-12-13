@@ -178,3 +178,7 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.Ising.PortEvents.PooledBits
   CriticalCounting.Ising.SpinePathPool
   CriticalCounting.Ising.SpinePathStore
+  CriticalCounting.Ising.SpineCascade
+  CriticalCounting.Ising.SpineDyadic
+  CriticalCounting.Ising.SpineMassCache
+  CriticalCounting.Ising.SpinePacketGram
