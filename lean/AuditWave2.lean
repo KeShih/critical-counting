@@ -97,5 +97,7 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.Ising.SpineGram
   CriticalCounting.Ising.SpineKernel
   CriticalCounting.Ising.SpineScalar
+  CriticalCounting.Ising.SpineWindow
+  CriticalCounting.Ising.PortEvents
   CriticalCounting.Ising.Proposal.Batch
   CriticalCounting.Ising.WalkNorm.RetainedBudget

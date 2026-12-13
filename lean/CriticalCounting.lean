@@ -60,6 +60,8 @@ import CriticalCounting.Ising.PlaneShapes
 import CriticalCounting.Ising.SpineGram
 import CriticalCounting.Ising.SpineKernel
 import CriticalCounting.Ising.SpineScalar
+import CriticalCounting.Ising.SpineWindow
+import CriticalCounting.Ising.PortEvents
 import CriticalCounting.Ising.Proposal.Batch
 import CriticalCounting.Ising.WalkNorm.RetainedBudget
 import CriticalCounting.Fourier.BooleanTail

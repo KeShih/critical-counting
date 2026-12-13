@@ -237,3 +237,12 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.HardCore.Walk.Entropy.entropy_step
 #print axioms CriticalCounting.ForecastLayers.common_error
 #print axioms CriticalCounting.ForecastLayers.forecast_of_levels
+#print axioms CriticalCounting.Ising.PortEvents.queries_exact
+#print axioms CriticalCounting.Ising.PortEvents.orientOK_forward
+#print axioms CriticalCounting.Ising.PortEvents.test_iff
+#print axioms CriticalCounting.Ising.PortEvents.factors_exact
+#print axioms CriticalCounting.Ising.PortEvents.signed_endpoint_restore
+#print axioms CriticalCounting.Ising.Spine.Window.safe_cut
+#print axioms CriticalCounting.Ising.Spine.Window.tree_spec
+#print axioms CriticalCounting.Ising.Spine.Window.obs_split
+#print axioms CriticalCounting.Ising.Spine.Window.obs_trace
