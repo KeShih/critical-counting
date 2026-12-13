@@ -75,3 +75,6 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms PortNumbering.hcZ_eq_hcEstimate_true
 #print axioms abs_log_hcEstimate_sub_le
 #print axioms hardcore_algorithm_correct
+-- Non-vacuity: the hypotheses of the hard-core algorithm theorem are jointly satisfiable
+#print axioms PortNumbering.rootRun_exists
+#print axioms hardcore_hypotheses_consistent

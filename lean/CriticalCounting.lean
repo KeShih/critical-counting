@@ -6,6 +6,7 @@ import CriticalCounting.HardCore.Assembly
 import CriticalCounting.HardCore.Algorithm
 import CriticalCounting.HardCore.History
 import CriticalCounting.HardCore.Main
+import CriticalCounting.HardCore.Witness
 import CriticalCounting.Integration.Greedy
 import CriticalCounting.Integration.GreedyRat
 import CriticalCounting.Integration.Ratio

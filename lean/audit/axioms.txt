@@ -72,3 +72,5 @@
 'CriticalCounting.PortNumbering.hcZ_eq_hcEstimate_true' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.abs_log_hcEstimate_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.hardcore_algorithm_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PortNumbering.rootRun_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.hardcore_hypotheses_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]

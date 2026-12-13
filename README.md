@@ -55,6 +55,9 @@ run met by the algorithm satisfies `RootRun`, then `|log Ẑ − log Z(G)| ≤ 2
   the empirical nonlinear identity within `κ` (`nonlin`; §2, derived in the paper from the forecast
   estimate by Cauchy contours), and the forecast comparator with `ℓ¹` bound `BF` and root accuracy
   `δF` (Appendices C–E).  Running time: not yet formalized (no cost model).
+* Non-vacuity: the hypotheses are jointly satisfiable for every graph (`rootRun_exists`,
+  `hardcore_hypotheses_consistent`: exact-information runs with `εG = κ = δF = 0` give error
+  `→ 0` as `τ → 0`; this instance uses exponentially many tests and says nothing about time).
 
 **Ising (§1) — in progress** (conditional correctness of the truncated cycle-series algorithm;
 the coefficient tail (2) and the numerical coefficient device are the hypotheses).
@@ -117,7 +120,7 @@ the coefficient tail (2) and the numerical coefficient device are the hypotheses
 ## Layout
 
 ```
-lean/CriticalCounting/HardCore/    Params, Contraction, Recursion, Regression, Assembly, Algorithm, History, Main
+lean/CriticalCounting/HardCore/    Params, Contraction, Recursion, Regression, Assembly, Algorithm, History, Main, Witness
 lean/CriticalCounting/Integration/ Greedy, GreedyRat, Ratio, Anova
 lean/CriticalCounting/Ising/       Defs, EqualityPort, EvenSubgraph, CycleRecursion
 lean/CriticalCounting/Fourier/     BooleanTail, Switch* (Boolean 2-CNF switching lemma and Walsh tail)
