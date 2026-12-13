@@ -18,6 +18,8 @@ Integration notes (review). Scope (review 2026-12-13). This module is arithmetic
 Open (review major, carried over from `SpineBatch`): `hybrid_query` still assumes the child-mass premises `0 ≤ T ≤ 1/8`, `0 ≤ b ≤ T`, and the bias term is not bounded; `kept_cap` gives only the local Down condition and the single-row rounding loss.
 
 Contributed through the Dot helper handoff resumed-forecast-20261213/ising-spine-pool (sha256 8cf6e9ad...); rechecked here.
+
+Update (integration, 2026-12-13): the rounding-table premises `hd` (Down) and `hr` (pre − z ≤ 2^-B) of `canonical_analytic` are discharged for a compiled rational table built bottom-up over shapes (`SpineCertified.stored_down`, `stored_error`; `stored_query` is `canonical_analytic` without them). The `Pool.Hybrid` premise remains, and it is still satisfiable by R = 0 with est = mean, so `stored_query` certifies the exact signed mean with a computed denominator table, not a sampled estimate. CriticalCounting.lean imports this module.
 -/
 
 noncomputable section

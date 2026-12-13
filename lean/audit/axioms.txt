@@ -532,3 +532,101 @@
 'CriticalCounting.Integration.Tapes.Compact.DP.Input.prefix_picks' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CriticalCounting.HardCore.Geometry.windowCost_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.stopped_windows_of_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.HardCore.Geometry.green_endpoint_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.SmallCell.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.SmallCell.capture_indexed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.HardCore.Geometry.SmallCell.crossing_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.SmallCell.restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.frozen_of_roots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.mixed_of_roots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.allocate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.forecast_of_root_programs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.ForecastSwap.RawSpike.raw_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.RawSpike.root_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.RawSpike.root_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Seeds.ProductChord.profile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Seeds.ProductChord.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.bad_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.roots_of_score' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.level_of_scored' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.pulses_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.value_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.stored_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.stored_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Stack.exact_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Stack.full_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PacketQ.graph_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Positive.BinaryGram.channelU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Positive.BinaryGram.channelV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Positive.BinaryGram.gramAt_cast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Spine.PhysicalDen.common_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PhysicalDen.chain_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PhysicalDen.atom_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.Rational.commonQ_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.Rational.startScale_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.Rational.chainQ_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.Rational.rowOutput_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.Rational.sampled_supported' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.Rational.cap_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.Rational.stored_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.Rational.masses_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.Rational.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.Rational.stored_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.Rational.stored_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.Rational.stored_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Positive.BinaryGram.line_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Positive.BinaryGram.rows_minimize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.HardCore.Geometry.capture_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.raw_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Transfer.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Transfer.transfer_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Transfer.numerator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Transfer.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PathPay.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.PathPay.weights_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.SmallCell.raw_restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Geometry.SmallCell.live_restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.raw_collect_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.integrated_of_columns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.roots_of_columns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

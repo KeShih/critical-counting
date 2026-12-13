@@ -36,7 +36,8 @@ Paper, Appendix C.2:
   `G(y, N_{I∖D})` by the union bound.
 * The word need not be simple; (G4) is a hypothesis for all dyadic `r ≤ 4n`, with `P ≥ 0`
   arbitrary (`P = L^{O(1)}`, `ε0 = 1/P` in the paper).
-* The paper's closing "Consequently ... `G_{≤C(2b0+1)/a}(y, N_J) ≥ a/2`" is not formalized here.
+* The paper's closing "Consequently ... `G_{≤C(2b0+1)/a}(y, N_J) ≥ a/2`" is not formalized here;
+  it is proved, in a stronger form, in `Geometry/G5Capture.lean` (`SmallCell.capture`).
 -/
 
 noncomputable section

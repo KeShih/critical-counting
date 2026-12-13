@@ -123,3 +123,15 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.HardCore.Geometry.StoppedG5
   CriticalCounting.HardCore.Forecast.PositiveStack
   CriticalCounting.HardCore.Forecast.ContourFamily
+  CriticalCounting.HardCore.Geometry.WindowScale
+  CriticalCounting.HardCore.Geometry.G5Capture
+  CriticalCounting.HardCore.Forecast.PhysicalRoots
+  CriticalCounting.HardCore.Forecast.RawSpike
+  CriticalCounting.HardCore.Forecast.ScoredRoots
+  CriticalCounting.HardCore.Forecast.LiftedPulse
+  CriticalCounting.HardCore.Geometry.CaptureSchedule
+  CriticalCounting.HardCore.Forecast.Slot
+  CriticalCounting.HardCore.Forecast.RawPulse
+  CriticalCounting.HardCore.Geometry.CrossingMass
+  CriticalCounting.HardCore.Forecast.SlotPath
+  CriticalCounting.HardCore.Forecast.AllStart

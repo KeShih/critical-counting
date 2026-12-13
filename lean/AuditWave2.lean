@@ -152,3 +152,16 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.Ising.SpineInner
   CriticalCounting.Ising.SpinePacketWitness
   CriticalCounting.Integration.Tapes.FirstOrder
+  CriticalCounting.Ising.SpinePacketBounds
+  CriticalCounting.Ising.SpineStack
+  CriticalCounting.Ising.SpinePacketSwap
+  CriticalCounting.Ising.SpineBinaryGram
+  CriticalCounting.Ising.SpinePhysicalDen
+  CriticalCounting.Ising.SpineScales
+  CriticalCounting.Ising.SpineRowOracle
+  CriticalCounting.Ising.SpineStored
+  CriticalCounting.Ising.SpineCertified
+  CriticalCounting.Ising.SpineActiveLabels
+  CriticalCounting.Ising.SpineTransfer
+  CriticalCounting.Ising.SpineTransferIntegral
+  CriticalCounting.Ising.SpinePathPay

@@ -24,9 +24,12 @@ of maximum degree `≤ d + 1`.
 * (G3) and the deterministic half of (G2), with the row bubble discharged by (G1):
   `appendixC_G3`, `appendixC_G2_det`.
 
-Not covered: the closing "consequently" clause of (G5) (if `G(y, N_J) ≥ a > 4ε₀` then
-`G_{≤C(2b₀+1)/a}(y, N_J) ≥ a/2`), which D.2 uses; the transfer from these bare-run statements to
-runs with prior erasures and truncation used in D.3 and E (a coupling on the consumer side).
+The closing "consequently" clause of (G5) (if `G(y, N_J) ≥ a > 4ε₀` then
+`G_{≤C(2b₀+1)/a}(y, N_J) ≥ a/2`), which D.2 uses, is proved in a stronger form in
+`Geometry/G5Capture.lean` (`SmallCell.capture`, `capture_indexed`), together with the one-step D.2
+next-crossing bound (`SmallCell.restart`). Not covered here: the D.2 stage iteration, the
+pre-crossing hit bound, charts/(H1)/(H1b), and the transfer from these bare-run statements to runs
+with prior erasures and truncation used in D.2, D.3 and E (a coupling on the consumer side).
 `G2TailClaim` is the strengthened `C·A·L` form; the paper's `C_A` form is `G2TailClaim.toPaper`.
 The Lean statements allow `L ≥ 2 + log(n + 2)` and every live start in `SP G`. Nothing here is a
 running-time statement.
