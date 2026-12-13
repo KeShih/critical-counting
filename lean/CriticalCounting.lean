@@ -264,3 +264,10 @@ import CriticalCounting.Ising.SpinePresentation
 import CriticalCounting.HardCore.Forecast.Recorder
 import CriticalCounting.HardCore.Forecast.RealDrift
 import CriticalCounting.HardCore.Forecast.NominalPayment
+import CriticalCounting.HardCore.Forecast.PositiveSlots
+import CriticalCounting.HardCore.Forecast.CrudeLog
+import CriticalCounting.HardCore.Forecast.DensityGuard
+import CriticalCounting.Ising.SpineRunBits
+import CriticalCounting.Ising.SpineEmitter
+import CriticalCounting.HardCore.Forecast.GateScale
+import CriticalCounting.HardCore.Forecast.SlotCenter

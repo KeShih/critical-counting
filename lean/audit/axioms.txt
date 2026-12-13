@@ -773,3 +773,25 @@
 'CriticalCounting.ForecastSwap.LiftedPulse.discard_ticket_paid' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.RawWord.emit_of_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.RawWord.wordList_depart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.ell_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.crude_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.discard_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.discard_density_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.RunCost.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.RunCost.run_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.emitter_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Plan.signed_hybrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.gateClock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.LiftedPulse.gateIntensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.RawWord.boundary_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.RawWord.centered_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
