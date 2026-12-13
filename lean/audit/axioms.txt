@@ -209,3 +209,6 @@
 'CriticalCounting.Ising.Spine.Exterior.sweep_accurate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.AngularLoss.Residual.real_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.AngularLoss.Residual.diagonal_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.PrefixDensity.stopped_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.single_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastSwap.replacement_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

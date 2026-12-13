@@ -202,3 +202,6 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.Ising.Spine.Exterior.sweep_accurate
 #print axioms CriticalCounting.AngularLoss.Residual.real_identity
 #print axioms CriticalCounting.AngularLoss.Residual.diagonal_row
+#print axioms CriticalCounting.PrefixDensity.stopped_telescope
+#print axioms CriticalCounting.ForecastSwap.single_Q
+#print axioms CriticalCounting.ForecastSwap.replacement_bound
