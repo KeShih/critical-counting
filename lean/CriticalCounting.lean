@@ -14,6 +14,9 @@ import CriticalCounting.HardCore.Seeds.Records
 import CriticalCounting.HardCore.Seeds.Consistency
 import CriticalCounting.HardCore.Seeds.Forecast
 import CriticalCounting.HardCore.Seeds.Reset
+import CriticalCounting.HardCore.Seeds.Root
+import CriticalCounting.HardCore.Product.Normalize
+import CriticalCounting.HardCore.Residual
 import CriticalCounting.Integration.Greedy
 import CriticalCounting.Integration.GreedyRat
 import CriticalCounting.Integration.Ratio
@@ -30,6 +33,8 @@ import CriticalCounting.Ising.Cycles.Trees
 import CriticalCounting.Ising.Proposal.Words
 import CriticalCounting.Ising.Tail.Main
 import CriticalCounting.Ising.WalkNorm.CaseC
+import CriticalCounting.Ising.WalkNorm.Loss
+import CriticalCounting.Ising.TapeBridge
 import CriticalCounting.Fourier.BooleanTail
 import CriticalCounting.Fourier.SwitchBudget
 import CriticalCounting.Fourier.SwitchCharge

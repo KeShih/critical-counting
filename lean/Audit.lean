@@ -124,3 +124,19 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.PortNumbering.seedTarget_push
 #print axioms CriticalCounting.PortNumbering.seedTarget_forecast_norm
 #print axioms CriticalCounting.PortNumbering.regressionOfSeedTargets
+
+-- Contributed through the Dot helper handoffs (rechecked and rebuilt here).
+#print axioms CriticalCounting.Ising.WalkNorm.Loss.loss_propagation
+#print axioms CriticalCounting.Ising.WalkNorm.Loss.stepMass_ball
+#print axioms CriticalCounting.Ising.WalkNorm.Loss.stepMass_lipschitz
+#print axioms CriticalCounting.Ising.TapeBridge.reps_le_of_shapes
+#print axioms CriticalCounting.Ising.portExpansion_algorithm_eps_of_tapes
+#print axioms CriticalCounting.PortNumbering.seed_eq_default_zero
+#print axioms CriticalCounting.PortNumbering.seedRootError
+#print axioms CriticalCounting.PortNumbering.seedRootEvalError
+#print axioms CriticalCounting.Product.guardedMerge_correct
+#print axioms CriticalCounting.Product.pattern_budget
+#print axioms CriticalCounting.Residual.hcZ_map
+#print axioms CriticalCounting.Residual.angle
+#print axioms CriticalCounting.Residual.forecast
+#print axioms CriticalCounting.Residual.algorithm_correct

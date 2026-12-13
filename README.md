@@ -10,7 +10,7 @@ with `|t_e| ≤ 1/d`; deterministic `exp(O_Δ(1 + log((n+2)/ε))^{C_Δ})` approx
 at `λ_c`) is **not** verified in Lean. What is machine-checked are the self-contained finite,
 algebraic and deterministic steps of the proof listed below. The analytic estimates on which
 Theorem 1 rests are partly proved: the Ising coefficient tail (2) and walk norm (3) are proved;
-loss propagation (4) and the numerical coefficient device (§1.4, Appendix A arity `≥ 3` and
+loss propagation (4) is proved; the numerical coefficient device (§1.4, Appendix A arity `≥ 3` and
 Tape 2), the simple-walk geometry of Appendix C and the hard-core forecast estimate of
 Appendices D–E are open, and so are all running-time claims (no cost model is formalized).
 
@@ -69,8 +69,14 @@ run met by the algorithm satisfies `RootRun`, then `|log Ẑ − log Z(G)| ≤ 2
   `h ≥ 2|S|`, `forecastEstimate_of_card_le`). `Seeds/Reset.lean` (contributed via the Dot helper
   branch, rechecked here) bridges records to `StepInputs` by resetting unused future calendars in the
   auxiliary target law (`seedTarget_push`, `seedTarget_forecast_norm`, `regressionOfSeedTargets`).
-  Not yet wired: `PortInj` into `PortNumbering`, the numbering of the current graph `G − D`, Gram
-  matching for the seed records.
+  `Residual.algorithm_correct` (Dot handoff, rechecked) re-bases each estimator call on the induced
+  residual graph `G[S]` (ports to deleted vertices become missing, labels kept) and proves the deletion
+  product's error `≤ 2n(d+1)η` from an estimator accurate within `η` at every good root of every
+  residual; `Residual.forecast` instantiates `ForecastTheorem` there. `seedRootEvalError` (Dot,
+  rechecked) bounds the root prediction of a seed-record regression by `H·η + δF`;
+  `Product.guardedMerge_correct` (Dot, rechecked) merges the per-pattern empirical pieces with
+  total mass `≤ 1` and Gram loss `2|β|ε`. Not yet composed into one theorem; Gram matching for the
+  seed records is not constructed.
 * Non-vacuity: the hypotheses are jointly satisfiable for every graph (`rootRun_exists`,
   `hardcore_hypotheses_consistent`: exact-information runs with `εG = κ = δF = 0` give error
   `→ 0` as `τ → 0`; this instance uses exponentially many tests and says nothing about time).
@@ -95,6 +101,14 @@ approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrd
   `M(r_R) ≤ C_Δ(1 − M(R))^{−2}` with `C_3 = 150` (`Ising.WalkNorm.walkNorm`, `Ising/WalkNorm/`).
 * Hypothesis: the accuracy of the numerical coefficient device at the queried pairs
   (`OracleAccurate`; §1.4 and Appendix A).  Running time: not yet formalized.
+* §1.4 pieces (Dot handoff, rechecked): loss propagation (4) with constant `16 C_Δ`
+  (`Ising.WalkNorm.Loss.loss_propagation`), invariance of the ball `M(T) ≤ 1/8` under the stability
+  map for `ξ C_Δ ≤ 1/32` (`stepMass_ball`) and its ordered Lipschitz bound (`stepMass_lipschitz`);
+  `Ising.portExpansion_algorithm_eps_of_tapes`: if for every query the true coefficient is within
+  `η/2` of a finite weighted sum of exact binary Markov-forest integrals ("plans"), the algorithm with
+  the deterministic binary tape procedure of Appendix A in place of the oracle is correct. This is a
+  composition step: without size bounds on the plans the hypothesis is trivially satisfiable, and
+  constructing small plans from the graph (the device proper) is open.
 
 ## Claim inventory
 
@@ -117,7 +131,8 @@ approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrd
 | §1.3 Walk-norm bound (3) `M(r_R) ≤ C_Δ(1 − M(R))^{−2}`; `M` bounds the sup norm | ✅ | `Ising.WalkNorm.walkNorm`, `rR_le`, `portExpansion_walkNorm` (`Ising/WalkNorm/`; `r_R` is half the sum over oriented rooted cycle words — the 2-to-1 map to simple cycles is not formalized; `Δ ≥ 3`) |
 | §1.4 Ratio bounds in physical vertex removal (`≤ 8`, `≥ c_Δ`) | ✅ | `portExpansion_ratio_le`, `portExpansion_ratio_ge` |
 | §1.2 Truncation at `K = O(log(n/ε))` at `z = 1`, telescoped product, relative error | ✅ | `ZPoly_one_eq_mul_tsum`, `abs_tsum_sub_sum_le`, `algorithm_correct`, `portExpansion_algorithm_eps_of_oracle` |
-| §1.4 Loss propagation (4), numerical device | ⬜ | |
+| §1.4 Loss propagation (4); invariant ball and Lipschitz bound of the stability map | ✅ | `Ising.WalkNorm.Loss.loss_propagation`, `stepMass_ball`, `stepMass_lipschitz` (`Ising/WalkNorm/Loss.lean`, Dot handoff) |
+| §1.4 Stability limit, child-mass majorization, numerical device (plans from the graph, masks, rounding, pruning) | ⬜ | composition with Appendix A binary tapes: `portExpansion_algorithm_eps_of_tapes` (`Ising/TapeBridge.lean`) |
 
 ### §2 Hard-core
 
@@ -138,6 +153,8 @@ approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrd
 | Backward ridge regression: projection in the augmented space | ✅ | `pythag_of_min`, `ridge_error` |
 | Backward chain `a_t ≤ a_{t+1} + O(δ^{1/4})` ⇒ `a_0 ≤ H·O(δ^{1/4})` | 🟡 | `wnorm_angF_clip_le`, `backward_chain` (forecast, identity and Gram-matching inputs are hypotheses) |
 | Deletion telescoping `Z = ∏ (1 + λ ∏ sech² Y_i)` | ✅ | `hcZ_eq_prod_cosh_sq`, `cosh_sq_hcAngle_eq`, `hcZ_ratio_eq_delFactor` |
+| Self-reduction on the residual graph `G − D` (estimator called on `G[S]`) | ✅ | `Residual.algorithm_correct`, `Residual.angle`, `Residual.forecast` (`HardCore/Residual.lean`, Dot handoff) |
+| Root prediction from seed records; merged empirical pieces | ✅ | `PortNumbering.seedRootEvalError` (`Seeds/Root.lean`), `Product.guardedMerge_correct` (`Product/Normalize.lean`), Dot handoffs |
 | Log factors have coordinate derivatives ≤ 2; relative error of the assembled product | ✅ | `log_factor_lipschitz`, `abs_log_prod_factors_sub_le` |
 | Running time `exp((1 + log((n+2)/ε))^{O_Δ(1)})` | ⬜ | no cost model |
 
@@ -175,7 +192,8 @@ None of these is an error in the paper; each is a reading the Lean statements ha
   law of the forecast estimate live on the current graph `G − D`; the pushforward with weight `1/d`
   holds for functions of the next record's current seeds only (as the paper says, no nested
   calendars), so the product step uses a reset auxiliary target (`Seeds/Reset.lean`).
-* Product step: `ν_t = Σ_b ν_{t,b}` has mass `≤ μ_t(Ω) + O(εG)`, not `≤ 1`; constants only.
+* Product step: `ν_t = Σ_b ν_{t,b}` has mass `≤ μ_t(Ω) + O(εG)`, not `≤ 1`; constants only
+  (`guardedMerge` divides by the known bound `1 + |β|ε`).
 
 ## Layout
 

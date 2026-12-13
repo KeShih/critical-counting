@@ -2,7 +2,9 @@ import CriticalCounting
 import Lean
 
 /-! Axiom audit of every declaration in the wave-2 modules (Ising tail (2), walk norm (3),
-hard-core product/clipping estimates, seed records, seed-reset bridge).
+hard-core product/clipping estimates, seed records, and the modules contributed through the Dot
+helper branch and rechecked here: seed-reset bridge, seed root error, guarded merge, residual-graph
+algorithm, loss propagation (4), tape bridge).
 
 The command enumerates *all* constants defined in the listed modules (theorems and
 definitions, including auxiliary ones), collects the axioms each depends on, and prints
@@ -50,6 +52,9 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.HardCore.Seeds.Consistency
   CriticalCounting.HardCore.Seeds.Records
   CriticalCounting.HardCore.Seeds.Reset
+  CriticalCounting.HardCore.Seeds.Root
+  CriticalCounting.HardCore.Product.Normalize
+  CriticalCounting.HardCore.Residual
   CriticalCounting.Ising.Tail.Stack
   CriticalCounting.Ising.Tail.Orient
   CriticalCounting.Ising.Tail.Encode
@@ -65,3 +70,5 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.Ising.WalkNorm.Coupling
   CriticalCounting.Ising.WalkNorm.Raw
   CriticalCounting.Ising.WalkNorm.CaseC
+  CriticalCounting.Ising.WalkNorm.Loss
+  CriticalCounting.Ising.TapeBridge
