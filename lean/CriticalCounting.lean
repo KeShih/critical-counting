@@ -220,3 +220,6 @@ import CriticalCounting.HardCore.Forecast.ScoreDefs
 import CriticalCounting.HardCore.Forecast.RawClock
 import CriticalCounting.HardCore.Forecast.SlotGeometry
 import CriticalCounting.HardCore.Forecast.PhysicalCrossing
+import CriticalCounting.Ising.SpineMix
+import CriticalCounting.HardCore.Forecast.StageCount
+import CriticalCounting.HardCore.Forecast.PulseColumns

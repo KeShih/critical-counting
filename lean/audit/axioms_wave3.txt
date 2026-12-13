@@ -4766,4 +4766,101 @@ OK CriticalCounting.ForecastSwap.LiftedPulse.chartBudget_of_detector [propext, C
 OK CriticalCounting.ForecastSwap.LiftedPulse.ChartBudget [propext, Classical.choice, Quot.sound]
 OK CriticalCounting.ForecastSwap.LiftedPulse.CrossingTest [propext, Classical.choice, Quot.sound]
 OK CriticalCounting.ForecastSwap.LiftedPulse.CrossingPlan [propext, Classical.choice, Quot.sound]
-SUMMARY constants=4101 theorems=3181 nonstandard=0
+OK CriticalCounting.ForecastSwap.LiftedPulse.pieceZone [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.pieceNext_iff [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.PieceRow [propext, Classical.choice, Quot.sound]
+OK _private.CriticalCounting.HardCore.Forecast.StageCount.0.CriticalCounting.ForecastSwap.LiftedPulse.stageIn_nonneg [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.pieceCenter.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.pieceCenter [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.pieceZone.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.stageMark [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.raw_stage_bounds [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.pieceRestart.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.pieceNext_small [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.plan_stage_count [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.stageMark.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.piece_stage_count [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.pieceNext [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.stageIn [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.pieceCross [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.pieceNext_iff._simp_1_3 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.keepSide_target [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.pieceNext.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.pieceNext._proof_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.pieceCross.congr_simp [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.keepSide [propext, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.pieceRestart [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.pieceRestart.congr_simp [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.keepSide.eq_1 [propext, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.keepSide_far [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastSwap.LiftedPulse.stageIn.eq_1 [propext, Classical.choice, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.endpoint_budget [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.child_back [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.prior_field._simp_1_2 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.columns_of_transport [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.guardBack [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.cost_succ._simp_1_2 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.cost_succ._simp_1_4 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.row_endpoint [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.ordered_set [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.guarded_missed [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.guardBack.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.HasBack [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.prior_field._simp_1_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.row_column [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.row_endpoint._proof_1_1 [propext, Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.prior_field._simp_1_3 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.cost_succ._simp_1_5 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.cost_succ._simp_1_3 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.cost_succ._proof_1_6 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.prior_field [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.cost_succ._simp_1_1 [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.ordered [propext,
+ Classical.choice,
+ Quot.sound]
+OK CriticalCounting.ForecastLayers.Dyadic.Branch.Physical.Scored.AllStart.cost_succ [propext,
+ Classical.choice,
+ Quot.sound]
+SUMMARY constants=4152 theorems=3220 nonstandard=0
