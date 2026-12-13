@@ -12,3 +12,15 @@ import CriticalCounting.Ising.EqualityPort
 import CriticalCounting.Ising.EvenSubgraph
 import CriticalCounting.Ising.CycleRecursion
 import CriticalCounting.Fourier.BooleanTail
+import CriticalCounting.Fourier.SwitchBudget
+import CriticalCounting.Fourier.SwitchCharge
+import CriticalCounting.Fourier.SwitchDecoder
+import CriticalCounting.Fourier.SwitchMass
+import CriticalCounting.Fourier.SwitchNormalize
+import CriticalCounting.Fourier.SwitchPrefix
+import CriticalCounting.Fourier.SwitchSelect
+import CriticalCounting.Fourier.SwitchTags
+import CriticalCounting.Fourier.SwitchTheorem
+import CriticalCounting.Fourier.SwitchTrace
+import CriticalCounting.Fourier.SwitchTree
+import CriticalCounting.Fourier.SwitchWitness

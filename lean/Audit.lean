@@ -59,3 +59,5 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms DecisionTree.coeff_zero_of_depth_lt
 #print axioms tail_le_of_restriction_budget
 #print axioms tail_le_of_treeDepthMoment
+-- Appendix B: the Boolean width-two CNF exponential Walsh tail (constants 4, log(129/128))
+#print axioms CriticalCounting.Fourier.Switch.twoCNF_exponential_Walsh_tail
