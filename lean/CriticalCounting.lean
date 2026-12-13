@@ -23,6 +23,8 @@ import CriticalCounting.HardCore.Forecast.TriangularStack
 import CriticalCounting.HardCore.Forecast.AngularLoss
 import CriticalCounting.HardCore.Forecast.NeutralDecay
 import CriticalCounting.HardCore.Forecast.WarmMoment
+import CriticalCounting.HardCore.Forecast.CalibratedLoss
+import CriticalCounting.HardCore.Forecast.CalibratedChord
 import CriticalCounting.HardCore.Forecast.TriangularReadout
 import CriticalCounting.HardCore.Forecast.RawRowTrial
 import CriticalCounting.HardCore.Forecast.PrefixDensityBellman

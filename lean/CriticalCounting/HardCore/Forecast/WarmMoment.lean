@@ -19,7 +19,8 @@ every natural `P ≥ 1` (the paper takes `P = ⌈L⌉ + 6`) with explicit `P`-in
 `0 < δ ≤ 1/(sinh 2 cosh 2)` and `B ≥ max(2/y*, (2/sinh y* + δ)² cosh²1/δ)`, chosen after `δ`
 (e.g. `δ = 1/(sinh 2 cosh 2)`, `B = 150d`); equality holds at `y = y*`. The proof is a
 Jensen/concavity argument, not the paper's centered-exponential Taylor bound; it uses only the
-fixed point, `E_i a_i² ≤ 1` and RMS contraction, not (U3). Not covered: the chord-integrated
+fixed point, `E_i a_i² ≤ 1` and RMS contraction, not (U3). Not covered here (the chord version is proved in
+`CalibratedChord.lean`, `Chord.warm_chord`): the chord-integrated
 slopes of line 1262 ("(U4) persists when both tuples are warm"; extension by monotonicity of
 `Ψ` and convexity of `x^P`), the Hölder/Minkowski step of line 1329, any complex/lifted/tube
 version, and rows with other slot counts or deleted slots (warmness excludes deleted slots).

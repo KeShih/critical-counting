@@ -192,3 +192,8 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.Ising.Spine.Exterior.phi_matrix
 #print axioms CriticalCounting.Ising.Spine.Exterior.phi_real
 #print axioms CriticalCounting.Ising.Spine.Exterior.Layer.kernel_mass
+#print axioms CriticalCounting.AngularLoss.Warm.calibrated_loss
+#print axioms CriticalCounting.AngularLoss.Chord.chart_exists
+#print axioms CriticalCounting.AngularLoss.Chord.signed_transport
+#print axioms CriticalCounting.AngularLoss.Chord.calibrated_chord
+#print axioms CriticalCounting.AngularLoss.Chord.warm_chord

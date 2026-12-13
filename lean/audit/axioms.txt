@@ -199,3 +199,8 @@
 'CriticalCounting.Ising.Spine.Exterior.phi_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.Ising.Spine.Exterior.phi_real' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.Ising.Spine.Exterior.Layer.kernel_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.AngularLoss.Warm.calibrated_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.AngularLoss.Chord.chart_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.AngularLoss.Chord.signed_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.AngularLoss.Chord.calibrated_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.AngularLoss.Chord.warm_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
