@@ -132,7 +132,8 @@ approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrd
 | §1.4 Ratio bounds in physical vertex removal (`≤ 8`, `≥ c_Δ`) | ✅ | `portExpansion_ratio_le`, `portExpansion_ratio_ge` |
 | §1.2 Truncation at `K = O(log(n/ε))` at `z = 1`, telescoped product, relative error | ✅ | `ZPoly_one_eq_mul_tsum`, `abs_tsum_sub_sum_le`, `algorithm_correct`, `portExpansion_algorithm_eps_of_oracle` |
 | §1.4 Loss propagation (4); invariant ball and Lipschitz bound of the stability map | ✅ | `Ising.WalkNorm.Loss.loss_propagation`, `stepMass_ball`, `stepMass_lipschitz` (`Ising/WalkNorm/Loss.lean`, Dot handoff) |
-| §1.4 Stability limit, child-mass majorization, numerical device (plans from the graph, masks, rounding, pruning) | ⬜ | composition with Appendix A binary tapes: `portExpansion_algorithm_eps_of_tapes` (`Ising/TapeBridge.lean`) |
+| §1.4 Ancestor masks as binary label tests: `T ∈ H.trees ↔ Candidate T ∧ Safe (treeRows T)` (exact), and the product of pair factors over local site records equals the tree indicator | ✅ (pointwise; proposal, local record emission and decoder open) | `Ising.AncestorMask.mem_trees_iff`, `prod_eq_tree_indicator` (`Ising/AncestorMask.lean`, Dot handoff) |
+| §1.4 Stability limit, child-mass majorization, numerical device (plans from the graph, rounding, pruning) | ⬜ | composition with Appendix A binary tapes: `portExpansion_algorithm_eps_of_tapes` (`Ising/TapeBridge.lean`) |
 
 ### §2 Hard-core
 
@@ -173,7 +174,8 @@ approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrd
 | B/E: general independent coordinates (selector bits): a conjunction of unary/binary tests on a finite product space has ANOVA tail `≤ 4 e^{−k log(257/256)}`; truncation error; product degree `≤ j + k`; bounded-multiplier transfer `‖V w − V_{≤j} w‖² ≤ 4M² e^{−(j+1) log(257/256)}` | ✅ | `Integration.Selector.anova_tail_of_selectorCNF`, `anova_trunc_error_of_selectorCNF`, `l2_degree_mul`, `validity_multiplier_transfer` (`Fourier/Selector*.lean`) |
 | C: endpoint heat, row bubble (G1); scores (G2)–(G4); short-window partition (G5) | ⬜ | |
 | D: (U1)–(U22), transport (T1)–(T3), (A1)–(A4e), (H1)–(H2) | ⬜ | |
-| E: triangular algebra, order induction (I)–(II), midpoint coordinates, replacements | ⬜ | |
+| E: triangular algebra — Möbius transform `∂_Q` and its inverse, Leibniz rule, plus lift `f̃⁺` = conjugated multiplication, multiplicative, diagonal = `M_f`, truncation without boundary term (single outputs), weights `c_k = α^k/√k!` with `c²_{t+k}/c²_t = c_k²/binom(t+k,k)` | ✅ (algebra only; real symbols) | `Triangular.diff_mul`, `backward_forward`, `forward_backward`, `plus_conjugate`, `plus_mul`, `plus_sub_diag`, `plus_truncated`, `weight_ratio` (`HardCore/Forecast/Triangular.lean`, Dot handoff) |
+| E: minus (adjoint) lift, two-sign stack bound, erasure-indicator bound, order induction (I)–(II), midpoint coordinates, replacements | ⬜ | |
 
 ## Points of the paper made precise by the formalization
 

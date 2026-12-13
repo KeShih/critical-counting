@@ -143,3 +143,13 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.Residual.angle
 #print axioms CriticalCounting.Residual.forecast
 #print axioms CriticalCounting.Residual.algorithm_correct
+#print axioms CriticalCounting.Ising.AncestorMask.stack_iff
+#print axioms CriticalCounting.Ising.AncestorMask.mem_trees_iff
+#print axioms CriticalCounting.Ising.AncestorMask.prod_eq_tree_indicator
+#print axioms CriticalCounting.Triangular.diff_mul
+#print axioms CriticalCounting.Triangular.backward_forward
+#print axioms CriticalCounting.Triangular.forward_backward
+#print axioms CriticalCounting.Triangular.plus_conjugate
+#print axioms CriticalCounting.Triangular.plus_mul
+#print axioms CriticalCounting.Triangular.plus_truncated
+#print axioms CriticalCounting.Triangular.weight_ratio
