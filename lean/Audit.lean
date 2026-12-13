@@ -183,3 +183,12 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.Ising.Spine.Cut.gram_split
 #print axioms CriticalCounting.Ising.Spine.Cut.replace_both
 #print axioms CriticalCounting.Ising.Spine.Cut.abs_N_le_Q
+#print axioms CriticalCounting.RawRowTrial.u6_of_a1
+#print axioms CriticalCounting.RawRowTrial.root_bound
+#print axioms CriticalCounting.PrefixDensity.conditional_row
+#print axioms CriticalCounting.ForecastLayers.selector_recovery
+#print axioms CriticalCounting.ForecastLayers.union_bound
+#print axioms CriticalCounting.ForecastLayers.lift_truncation
+#print axioms CriticalCounting.Ising.Spine.Exterior.phi_matrix
+#print axioms CriticalCounting.Ising.Spine.Exterior.phi_real
+#print axioms CriticalCounting.Ising.Spine.Exterior.Layer.kernel_mass
