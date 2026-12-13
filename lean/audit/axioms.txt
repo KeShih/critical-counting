@@ -275,3 +275,16 @@
 'CriticalCounting.Ising.Spine.Retain.capped_query' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.Integration.Tapes.Compact.mkReps_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.Integration.Tapes.Compact.compact_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.Compact.clears_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.Compact.table_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.Compact.Table.compared_bits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.Compact.Table.intPick_greedy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.Compact.integer_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.PortEvents.Denominators.row_clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.PortEvents.Denominators.signedChecks_clears' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

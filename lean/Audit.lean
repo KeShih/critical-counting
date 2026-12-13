@@ -262,3 +262,10 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.Ising.Spine.Retain.capped_query
 #print axioms CriticalCounting.Integration.Tapes.Compact.mkReps_sweep
 #print axioms CriticalCounting.Integration.Tapes.Compact.compact_error
+#print axioms CriticalCounting.Integration.Tapes.Compact.clears_gram
+#print axioms CriticalCounting.Integration.Tapes.Compact.table_exists
+#print axioms CriticalCounting.Integration.Tapes.Compact.Table.compared_bits
+#print axioms CriticalCounting.Integration.Tapes.Compact.Table.intPick_greedy
+#print axioms CriticalCounting.Integration.Tapes.Compact.integer_error
+#print axioms CriticalCounting.Ising.PortEvents.Denominators.row_clears
+#print axioms CriticalCounting.Ising.PortEvents.Denominators.signedChecks_clears
