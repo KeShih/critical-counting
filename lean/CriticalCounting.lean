@@ -7,10 +7,12 @@ import CriticalCounting.HardCore.Algorithm
 import CriticalCounting.HardCore.History
 import CriticalCounting.HardCore.Main
 import CriticalCounting.HardCore.Witness
+import CriticalCounting.HardCore.Nonlinear.Consistency
 import CriticalCounting.Integration.Greedy
 import CriticalCounting.Integration.GreedyRat
 import CriticalCounting.Integration.Ratio
 import CriticalCounting.Integration.Anova
+import CriticalCounting.Integration.Tapes.Arity
 import CriticalCounting.Ising.Defs
 import CriticalCounting.Ising.EqualityPort
 import CriticalCounting.Ising.EvenSubgraph
@@ -18,6 +20,8 @@ import CriticalCounting.Ising.CycleRecursion
 import CriticalCounting.Ising.Series
 import CriticalCounting.Ising.Algorithm
 import CriticalCounting.Ising.RatioBounds
+import CriticalCounting.Ising.Cycles.Trees
+import CriticalCounting.Ising.Proposal.Words
 import CriticalCounting.Fourier.BooleanTail
 import CriticalCounting.Fourier.SwitchBudget
 import CriticalCounting.Fourier.SwitchCharge
@@ -31,3 +35,6 @@ import CriticalCounting.Fourier.SwitchTheorem
 import CriticalCounting.Fourier.SwitchTrace
 import CriticalCounting.Fourier.SwitchTree
 import CriticalCounting.Fourier.SwitchWitness
+import CriticalCounting.Fourier.SelectorAssembly
+import CriticalCounting.Fourier.SelectorProduct
+import CriticalCounting.Fourier.SelectorSupport

@@ -1,0 +1,561 @@
+'CriticalCounting.Integration.Selector.anova_tail_of_selectorCNF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Selector.anova_trunc_error_of_selectorCNF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Fourier.SelectorCNF.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Fourier.SelectorCNF.selector_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Fourier.SelectorCNF.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Fourier.SelectorCNF.length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Fourier.SelectorCNF.compile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Fourier.SelectorCNF.truth_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Selector.selector_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Selector.anova_depends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Selector.anova_of_missing_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Selector.anova_trunc_product_vanish' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Selector.bounded_multiplier_trunc_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Selector.trunc_eq_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Selector.anova_eq_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Selector.l2_degree_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Selector.anova_trunc_hasL2Degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Selector.validity_multiplier_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Fourier.SelectorCNF.Support.holds' depends on axioms: [propext, Quot.sound]
+'CriticalCounting.Fourier.SelectorCNF.Support.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Fourier.SelectorCNF.Support.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Fourier.Switch.twoCNF_indicator_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Selector.selector_moment_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Selector.anova_family_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Selector.anova_trunc_error_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.csech_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.casinh_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.angFc_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.cosh_add_mul_I_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.abs_sinh_le_cosh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.norm_cosh_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.norm_cosh_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.norm_csech_mul_cosh_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.cosh_ne_zero_of_abs_im_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.norm_prod_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.exp_half_lt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.one_add_pow_le_exp_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.mem_strip_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.prod_csech_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.re_pos_and_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.sq_add_one_mem_slitPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.re_csqrt1_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.csqrt1_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.add_csqrt1_mem_slitPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.differentiableAt_casinh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.abs_log_le_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.norm_casinh_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.etaD_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.etaD_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.four_etaD_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.isOpen_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.isOpen_stripPi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.arg_re_pos_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.differentiableOn_angFc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.norm_angFc_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.ofReal_mem_stripPi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.exactReadout_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.exactReadout_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.slotFactor_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.exactReadout_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.norm_exactReadout_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.pullFn_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.nonlin_hypotheses_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.exists_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.sum_norm_iterRect_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.norm_two_pi_I_pow_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.continuousOn_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.continuousOn_angFc_bdry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.l1_readout_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.l1_sub_angF_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.clip02_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.clip02_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.wnorm_angF_sub_le_of_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.nonlin_of_contour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.iterRect_zero_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.iterRect_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.cons_mem_bdryPi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.continuous_finCons'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.continuous_cons_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.differentiable_cons_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.differentiable_cons_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.iterRect_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.iterRect_const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.iterRect_zero_fun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.norm_iterRect_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.continuousOn_iterRect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.continuousOn_cons_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.continuousOn_slice_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.iterRect_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.iterRect_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.iterRect_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.iterRect_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.rect_subset_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.rectPerim_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.angF_eq_iterRect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.norm_inv_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.bdryPi_subset_stripPi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.norm_integrand_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.l1_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.norm_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.l1_sub_prod_inv_le_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.l1_sub_prod_inv_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.l1_sub_prod_inv_le_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.l1_slot_clip_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.bot_mem_rectBdry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.top_mem_rectBdry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.right_mem_rectBdry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.left_mem_rectBdry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.rectBdry_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.not_mem_rectBdry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.ne_of_mem_rectBdry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.rectInt_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.rectInt_const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.rectInt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.intervalIntegrable_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.intervalIntegrable_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.intervalIntegrable_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.intervalIntegrable_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.rectInt_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.norm_rectInt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.continuousOn_param_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.continuousOn_rectInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.integral_inv_horiz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.integral_inv_vert_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.integral_inv_vert_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.log_sub_log_neg_of_im_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.log_neg_sub_log_of_im_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.rectInt_inv_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Nonlinear.rectInt_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.exactOracle_accurate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.output_exactOracle_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.sum_uw_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.fiber_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.hyb_unary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.PairFactor.arity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.Factor.exists_pairFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.touched_toFactor_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.blockAsg_eq_blk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.touchedProd_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.prod_indFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.binOracle_eq_gramTrue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.binOracle_accurate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.binaryOutput_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.blockAsg_of_anc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.blockAsg_of_not_anc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.blockAsg_congr_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.blockAsg_congr_idx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.blockAsg_congr_reps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.merge_blockAsg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.decode_congr_x' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.decode_congr_reps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.decode_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.decode_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.decode_succ_off_x' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.decode_succ_off_idx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.decode_succ_eq_blockAsg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.decode_eq_merge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.sum_uw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.uw_eq_inv_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.uw_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.sum_sum_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.sum_sum_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.abs_prodFactors_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.law_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.plaw_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.par_val_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.pst_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.pst_update_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.plaw_dependsOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.plaw_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.plaw_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.plaw_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.plaw_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.pst_update_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.card_ne_zero'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.sum_plaw_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.integral_eq_plaw_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.integral_eq_plaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.integral_cond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.integral_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.sum_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.mem_children' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.lt_of_mem_children' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.nodeMsg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.pidx_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.pidx_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.pidx_eq_succ_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.filter_lt_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.front_eq_insert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.not_mem_front'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.front_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.disjoint_front'_children' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.front_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.front_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.stageFn_dependsOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.sum_stageFn_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.integral_stageFn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.integral_unary_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.integral_unary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.restrictAbove_of_lt' depends on axioms: [propext, Classical.choice]
+'CriticalCounting.Integration.Tapes.MarkovForest.reps_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.blkLaw_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.sum_blkLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.qW_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.sum_qW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.sum_condMass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.prodFactors_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.restProd_blockAsg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.abs_touchedProd_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.abs_restProd_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.card_idx_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.uw_mul_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.hyb_succ_eq_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.hyb_eq_reps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.hyb_sub_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.hyb_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.hyb_step_abs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.hyb_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.hyb_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.gramTrue_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.reps_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.output_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.output_error_abs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.approxPhi_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.isGreedy_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.inner_wemb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.norm_wemb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.replacement_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.replacement_error_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.pidx_of_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.anc_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.anc_root_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.anc_par_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.anc_of_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.anc_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.anc_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.top_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.top_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.mem_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.top_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.top_mem_front' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.anc_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.le_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.top_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.mem_front_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.top_of_anc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.succ_le_of_anc_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.top_succ_of_not_anc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.par_top_succ_of_anc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.anc_top_succ_of_anc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.not_anc_top_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Integration.Tapes.MarkovForest.par_top_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.CoeffDom.coeff_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.CoeffDom.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.CoeffDom.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.CoeffDom.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.CoeffDom.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.CoeffDom.C_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.CoeffDom.X_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.CoeffDom.inv_one_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.constantCoeff_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.rescale_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.rescale_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.coeff_neg_rescale_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.withParams_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.withParams_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.support_withParams' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.polymersThrough_withParams' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.coeffDom_stackProd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.coeffDom_Bser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.abs_coeff_Bser_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.neg_one_pow_mul_coeff_Bser_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.abs_coeff_Bser_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.ZPolyP_eq_add_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.coe_ZPolyP_eq_add_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.constantCoeff_one_add_Bser' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.constantCoeff_one_add_Bser_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.constantCoeff_ZPolyP_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.inv_one_add_Bser_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.stackProd_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.stackProd_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.stackProd_mul_ZPolyP' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.stackProd_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.stackProd_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.prod_fin_length_cons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.stackProd_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.erase_sdiff_erase_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.ratio_eq_stackProd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.ratio_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.Bser_eq_sum_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.Bser_eq_sum_stackProd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.Bser_eq_sum_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.coeff_zero_Bser_of_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.coeff_one_Bser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.coeff_one_Bser_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.CycleForest.signedWeight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.CycleForest.weight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.CycleForest.abs_weight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.IsOrientation.toFinset_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.isOrientation_toList' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.stackSet_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.stackSet_cons_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.stackSet_cons_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.mem_stackSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.stackProd_cons_eq_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.sum_stackSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.mem_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.coeff_succ_Bser_eq_sum_trees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.tree_term_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.coeff_succ_Bser_eq_neg_one_pow_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.neg_one_pow_mul_tree_term_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.abs_tree_term_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.isOrientation_withParams' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.isStack_withParams' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.trees_withParams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.WeightedMultigraph.abs_coeff_succ_Bser_le_trees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Proposal.dR_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.one_le_dR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.natDiv_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.h_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.h_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.h_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.one_le_hNum' depends on axioms: [propext, Quot.sound]
+'CriticalCounting.Ising.Proposal.hNum_le' depends on axioms: [propext, Quot.sound]
+'CriticalCounting.Ising.Proposal.inv_le_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.h_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.h_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.w_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.wh_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.inv_le_wh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.tail_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.head_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.tail_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.head_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.tail_extDart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.head_ext_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.head_ext_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.proposal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.rootLaw_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.inv_le_proposal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.sum_xdart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.sum_le_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.outWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.outWeight_rev_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.sum_proposal_le_outWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.row_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.killProb_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.sum_proposal_add_killProb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.rootLaw_sum_le'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.rootLaw_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.portExpansion_row_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.portExpansion_rootLaw_sum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.Proposal.h_ratio_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.wordWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.wordProb_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.wordProb_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.wordProb_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.rootWordProb_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.rootWordProb_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.h_of_isExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.w_of_isExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.w_of_not_isExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.wordProb_ext_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Proposal.transit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
