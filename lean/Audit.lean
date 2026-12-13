@@ -319,3 +319,7 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.Ising.PortEvents.IntegerTape.pooled_error
 #print axioms CriticalCounting.Ising.PortEvents.IntegerTape.first_error
 #print axioms CriticalCounting.Ising.PortEvents.RationalPort.factorQ_cast
+#print axioms CriticalCounting.HardCore.Walk.PairSplit.offMass_sum_le
+#print axioms CriticalCounting.HardCore.Walk.PairSplit.window_pair_bound
+#print axioms CriticalCounting.Ising.Spine.Physical.numerator
+#print axioms CriticalCounting.Ising.Spine.Positive.real_minimizes

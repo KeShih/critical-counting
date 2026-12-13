@@ -352,3 +352,7 @@
 'CriticalCounting.Ising.PortEvents.IntegerTape.pooled_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.Ising.PortEvents.IntegerTape.first_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.Ising.PortEvents.RationalPort.factorQ_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.PairSplit.offMass_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.PairSplit.window_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Physical.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.Spine.Positive.real_minimizes' depends on axioms: [propext, Classical.choice, Quot.sound]
