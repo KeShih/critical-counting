@@ -177,6 +177,7 @@ approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrd
 | Directed setting: at most `d` live slots when the predecessor is vacant | ✅ | `card_alive_nbrs_le` |
 | Contraction: `F` is 1-Lipschitz for root-mean-square distance (numerator `D + λ(1 − dΣp_i) ≥ 0`) | ✅ | `gap_ineq`, `angF_sq_sub_le` (all real tuples; AM–GM proof instead of convexity) |
 | Seeds: nominal path, dyadic midpoint quantile seeds, law pushforward; records, pushforward of next-time span functions with weight `1/d`, Gibbs identity on records | ✅ | `Seeds.seed_path_law`, `PortNumbering.seed_nomPath_law`, `seedPush`, `seed_push_field`, `seedGibbs`, `seedTarget_push` (`HardCore/Seeds/`) |
+| Forecast bridge: `ForecastEstimate` (same seed law, tests `D_t(h)`, targets, `e^{−L}`) from an aggregated per-birth-level sector-energy budget, via the explicit projection of the end-to-end theorem | 🟡 bookkeeping (glue from `branch_energy`, dead histories for `t > n+1`, physical per-level estimates open) | `ForecastLayers.common_error`, `forecast_of_levels` (`HardCore/Forecast/ForecastBridge.lean`, Dot handoff) |
 | Forecast estimate `‖f − proj f‖₂ ≤ e^{−L}`, `h = L^{O(1)}` (Appendices D–E) | ⬜ stated | `ForecastTheorem` (Prop, not proved); trivial case `forecastEstimate_of_card_le` |
 | Finite measures: greedy record choice ("`4D + 2` per step") | ✅ | `Integration.norm_sq_sum_le_of_inner_le` |
 | Gram matching controls `L²` norms within `‖c‖₁√ε` | ✅ | `abs_sqrt_quad_sub_le` |
@@ -206,7 +207,8 @@ approximate cycle-series coefficients `[z^k] B_{G̃[U]}(x)`.  With `K = truncOrd
 | B: Walsh inversion and Parseval; exact sign-averaging of restricted coefficients; binomial thinning of degree (`E s^{deg} → (1+p(s−1))^{deg}`); decision trees of depth `D` have Fourier degree `≤ D`; transfer "restriction trees with depth-moment budget ⇒ `tail ≤ C e^{−ck}`" | ✅ | `Fourier.walsh_inversion`, `walsh_parseval`, `retained_degree_pgf`, `spectralMoment_restrict`, `DecisionTree.coeff_zero_of_depth_lt`, `tail_le_of_treeDepthMoment` |
 | B/E: width-2 CNF on the Boolean cube has squared Walsh tail `Σ_{|A|≥k} f̂(A)² ≤ 4 e^{−k log(129/128)}` (random restriction, canonical decision tree, switching encoder) | ✅ | `Fourier.Switch.twoCNF_exponential_Walsh_tail : Fourier.BooleanTail` (`Fourier/Switch*.lean`) |
 | B/E: general independent coordinates (selector bits): a conjunction of unary/binary tests on a finite product space has ANOVA tail `≤ 4 e^{−k log(257/256)}`; truncation error; product degree `≤ j + k`; bounded-multiplier transfer `‖V w − V_{≤j} w‖² ≤ 4M² e^{−(j+1) log(257/256)}` | ✅ | `Integration.Selector.anova_tail_of_selectorCNF`, `anova_trunc_error_of_selectorCNF`, `l2_degree_mul`, `validity_multiplier_transfer` (`Fourier/Selector*.lean`) |
-| C: endpoint heat, row bubble (G1); scores (G2)–(G4); short-window partition (G5) | ⬜ | |
+| C.1 (G1): `Σ_y G_j(x,y) ≤ C`, `G_j(x,y) ≤ C(1+j)^{−2}` (pointwise — the summed form is false, e.g. Petersen; the paper's layout and uses are pointwise), `Σ_y G(x,y)² ≤ C log(2n)`; completion to a regular graph; port-mass identity; entropy step; Ihara/Hashimoto block algebra; the `M`-bootstrap | 🟡 (G1) proved conditional on `HeatBound` (`‖P^j − P^{j−2}‖ ≤ C/j`) and `RestrictedVisitsTail` (both stated, not proved) | `HardCore.Walk.G1`, `G1_of_completion`, `sum_greenJ_le`, `row_heat`, `Entropy.entropy_step` (`HardCore/Walk/`) |
+| C.2: scores (G2)–(G4); short-window partition (G5) | ⬜ | |
 | D (U1) pointwise: `E_i a_i² ≤ 1 − cH_y²`, `max|a_i − 1| ≤ CH_y`, `0 ≤ 1 − E_i a_i ≤ CH_y²` for `a_i = −d∂_iF` at `λ_c`, constants depending only on `d` | ✅ | `AngularLoss.slope_gap`, `slope_deviation_max`, `slope_mean_drift` (`HardCore/Forecast/AngularLoss.lean`, Dot handoff; exp-tangent/AM–GM instead of a Hessian) |
 | D (U2): `|Y − y∗|² ≤ C/(j+1) + 4·Pr(killed by depth j)` at every good root, uniform slot law, no conditioning on survival | ✅ | `PortNumbering.angle_first_failure`, `stAngle_decay` (`HardCore/Forecast/NeutralDecay.lean`, Dot handoff) |
 | D.3 (U4) pointwise: warm calibrated slopes `E_i (a#_i)^P ≤ 1` for every integer `P ≥ 1`, explicit `P`-independent constants (`δ = 1/(sinh 2 cosh 2)`, `B = 150d` admissible), equality at `y∗`; scalar Jensen route, no (U3) | ✅ (pointwise; the chord version of line 1262 is `Chord.warm_chord`, below) | `AngularLoss.Warm.warm_moment` (`HardCore/Forecast/WarmMoment.lean`, Dot handoff) |
@@ -245,6 +247,12 @@ None of these is an error in the paper; each is a reading the Lean statements ha
   law of the forecast estimate live on the current graph `G − D`; the pushforward with weight `1/d`
   holds for functions of the next record's current seeds only (as the paper says, no nested
   calendars), so the product step uses a reset auxiliary target (`Seeds/Reset.lean`).
+* (G1): the second bound holds pointwise (`G_j(x,y) ≤ C(1+j)^{−2}`); summed over `y` it is false
+  (in a `(d+1)`-regular graph of girth `> j+1` at `x`, `Σ_y G_j(x,y) = (d+1)/d`). The paper's display
+  and its later uses are pointwise; the formalization makes the reading explicit. All of Appendix C
+  needs `d ≥ 2`, as the paper assumes.
+* (U19): the paper's "with the same stopping rules" is imprecise — `Q^paper ≤ Q^reroll` can fail if
+  the paper's `σ₀` lacks the score stop; the refereed Dot note bypasses it via `Q^safe ≤` both.
 * Product step: `ν_t = Σ_b ν_{t,b}` has mass `≤ μ_t(Ω) + O(εG)`, not `≤ 1`; constants only
   (`guardedMerge` divides by the known bound `1 + |β|ε`).
 

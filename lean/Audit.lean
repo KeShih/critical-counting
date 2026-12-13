@@ -230,3 +230,10 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.Integration.TapesGeneral.TwoObj.ratio_error_pair
 #print axioms CriticalCounting.AngularLoss.Chord.maskedMean_flat
 #print axioms CriticalCounting.AngularLoss.Chord.Raw.common_transport
+#print axioms CriticalCounting.HardCore.Walk.G1
+#print axioms CriticalCounting.HardCore.Walk.G1_of_completion
+#print axioms CriticalCounting.HardCore.Walk.sum_greenJ_le
+#print axioms CriticalCounting.HardCore.Walk.row_heat
+#print axioms CriticalCounting.HardCore.Walk.Entropy.entropy_step
+#print axioms CriticalCounting.ForecastLayers.common_error
+#print axioms CriticalCounting.ForecastLayers.forecast_of_levels

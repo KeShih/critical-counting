@@ -65,3 +65,15 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.Integration.TapesGeneral.JointLaw
   CriticalCounting.Integration.TapesGeneral.TwoObjective
   CriticalCounting.Integration.TapesGeneral.TwoObjectiveArity
+  CriticalCounting.HardCore.Walk.Basic
+  CriticalCounting.HardCore.Walk.Darts
+  CriticalCounting.HardCore.Walk.Spectral
+  CriticalCounting.HardCore.Walk.L2
+  CriticalCounting.HardCore.Walk.Bubble
+  CriticalCounting.HardCore.Walk.Heat
+  CriticalCounting.HardCore.Walk.Bootstrap
+  CriticalCounting.HardCore.Walk.Bridge
+  CriticalCounting.HardCore.Walk.Completion
+  CriticalCounting.HardCore.Walk.Entropy
+  CriticalCounting.HardCore.Walk.Ports
+  CriticalCounting.HardCore.Forecast.ForecastBridge
