@@ -132,3 +132,4 @@ elab "#audit_modules " mods:ident* : command => do
   CriticalCounting.Integration.Tapes.IntegerRoot
   CriticalCounting.Ising.SpineBuilder
   CriticalCounting.Ising.SpinePhysicalSigned
+  CriticalCounting.Ising.PortEvents.GraphFirst

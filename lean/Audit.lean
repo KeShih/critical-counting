@@ -323,3 +323,16 @@ open CriticalCounting CriticalCounting.Integration CriticalCounting.Ising Critic
 #print axioms CriticalCounting.HardCore.Walk.PairSplit.window_pair_bound
 #print axioms CriticalCounting.Ising.Spine.Physical.numerator
 #print axioms CriticalCounting.Ising.Spine.Positive.real_minimizes
+#print axioms CriticalCounting.Ising.PortEvents.RationalPort.FiniteGraph.solve_error
+#print axioms CriticalCounting.Ising.PortEvents.RationalPort.FiniteGraph.order_injective
+#print axioms CriticalCounting.Ising.PortEvents.RationalPort.firstValue_error
+#print axioms CriticalCounting.HardCore.Walk.PreSlot.anytime
+#print axioms CriticalCounting.HardCore.Walk.PreSlot.anytime_family
+#print axioms CriticalCounting.HardCore.Walk.PreSlot.orderedLag_eq_twice
+#print axioms CriticalCounting.HardCore.Walk.PreSlot.orderedLag_tail
+#print axioms CriticalCounting.ForecastLayers.Dyadic.decode_grid
+#print axioms CriticalCounting.ForecastLayers.Dyadic.decoded_replacement
+#print axioms CriticalCounting.ForecastLayers.Dyadic.block_bridge_law
+#print axioms CriticalCounting.ForecastLayers.Dyadic.block_kernel_pos
+#print axioms CriticalCounting.ForecastLayers.Dyadic.nominal_block_law
+#print axioms CriticalCounting.ForecastLayers.Dyadic.cemetery_step

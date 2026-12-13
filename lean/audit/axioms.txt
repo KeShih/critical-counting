@@ -356,3 +356,22 @@
 'CriticalCounting.HardCore.Walk.PairSplit.window_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.Ising.Spine.Physical.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CriticalCounting.Ising.Spine.Positive.real_minimizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Ising.PortEvents.RationalPort.FiniteGraph.solve_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.PortEvents.RationalPort.FiniteGraph.order_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Ising.PortEvents.RationalPort.firstValue_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.HardCore.Walk.PreSlot.anytime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.PreSlot.anytime_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.PreSlot.orderedLag_eq_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.HardCore.Walk.PreSlot.orderedLag_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.decode_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.decoded_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.block_bridge_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.block_kernel_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.nominal_block_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.ForecastLayers.Dyadic.cemetery_step' depends on axioms: [propext, Classical.choice, Quot.sound]
