@@ -1,32 +1,41 @@
-# An FPTAS for Zero-Field Ising at the Tree Uniqueness Threshold
+# Critical Ising Counting in Arbitrary Degree
 
-[Paper (PDF)](paper/ising.pdf) · [LaTeX](paper/ising.tex) · [Lean theorem](lean/CriticalCounting/Walks/Cost/IsingPoly.lean#L553-L559)
+[Paper](paper/ising.pdf) · [LaTeX](paper/ising.tex) · [Lean](lean/CriticalCounting/Threshold) · [Exact arithmetic checks](checks/critical_ising.py)
 
-For every fixed degree bound $\Delta \ge 3$, we give an FPTAS for the zero-field Ising partition function. Ferromagnetic and antiferromagnetic edges can occur together, even at their critical values.
+We give an FPTAS for the zero-field Ising partition function at both tree uniqueness thresholds. The maximum degree may grow with the graph. Ferromagnetic and antiferromagnetic edges can occur together, even at opposite thresholds.
 
-An edge $e$ has weight $\beta_e$ for equal spins and weight one otherwise. Each rational $\beta_e$ can be chosen independently in the interval
+Let $G$ have $n$ vertices and maximum degree at most $\Delta \ge 3$. Each edge $e$ has weight $\beta_e$ for equal spins and weight one otherwise. Theorem 1 allows rational weights chosen independently in the interval
 
 $$
 \frac{\Delta-2}{\Delta} \le \beta_e \le \frac{\Delta}{\Delta-2}.
 $$
 
+After a linear scan of the input, the algorithm gives relative error at most $\varepsilon$ in $O((n/\varepsilon)^{64})$ bit operations.
+
 ## Lean verification
 
-[`ising_fptas`](lean/CriticalCounting/Walks/Cost/IsingPoly.lean#L553-L559) proves relative error at most $\varepsilon$ and polynomial [bit cost](lean/CriticalCounting/Ising/Cost/TimeM.lean) in the input size and $1/\varepsilon$ for the normalized model with $t_e=(\beta_e-1)/(\beta_e+1)$.
+The formalization of Theorem 1 is **partial**. [CheckThreshold.lean](lean/CheckThreshold.lean) prints the statements, hypotheses and axioms of the following results.
 
-[`estimate_correct`](lean/CriticalCounting/Walks/Ising/Paper.lean#L63) proves the same relative error bound in the paper’s original weights. The paper also analyzes a linear scan to round long inputs.
+- [Edge insertion and comparison](lean/CriticalCounting/Threshold/Correlation.lean) start from sums over spin configurations on a finite vertex set.
+- [Averaging over rotations](lean/CriticalCounting/Threshold/Rotations.lean), [the scan inequality](lean/CriticalCounting/Threshold/Scan.lean) and [the block estimate](lean/CriticalCounting/Threshold/Block.lean) give a [uniform moment bound](lean/CriticalCounting/Threshold/Moment.lean) for walks satisfying the local mass and pair estimates.
+- [Truncation](lean/CriticalCounting/Threshold/Tail.lean) counts surviving orientations given the return constraint. [Accuracy](lean/CriticalCounting/Threshold/Accuracy.lean) bounds the error from the moment and compression estimates.
+- [Cost](lean/CriticalCounting/Threshold/Cost.lean) verifies the arithmetic of the exponent given the operation counts in Section 4.
+
+The remaining steps include constructing the walk from the graph, proving the required local bounds for that construction, and verifying the compressed algorithm and its operation counts end to end. The separate theorem [ising_fptas](lean/CriticalCounting/Walks/Cost/IsingPoly.lean#L553-L559) has a degree-dependent cost bound.
 
 ## Reproduce the checks
 
-With [elan](https://github.com/leanprover/elan) installed, run from the repository root.
+The project pins Lean and Mathlib to v4.33.1. With [elan](https://github.com/leanprover/elan) installed, run from the repository root.
 
 ```sh
 cd lean
 lake exe cache get
-lake build CriticalCounting.Walks.Cost.IsingPoly CriticalCounting.Walks.Ising.Paper
-lake env lean CheckIsing.lean
+lake build CriticalCounting.Threshold
+lake env lean CheckThreshold.lean
 ```
 
-[CheckIsing.lean](lean/CheckIsing.lean) prints both statements and their axioms. The project pins Lean and Mathlib to v4.33.1.
+For small-graph checks of the identities and inequalities, run the following from the repository root with Python 3.9 or later.
 
-[Earlier joint manuscript and proof notes](https://github.com/KeShih/critical-counting/tree/dbb6878ce38be0a99d773ebcde824fd689075e5e)
+```sh
+python3 checks/critical_ising.py --large
+```

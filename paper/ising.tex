@@ -9,7 +9,7 @@
 \usepackage{tikz}
 \usetikzlibrary{svg.path}
 \usepackage{hyperref}
-\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfstartview=Fit,pdftitle={An FPTAS for Zero-Field Ising at the Tree Uniqueness Threshold}}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfstartview=Fit,pdftitle={Critical Ising Counting in Arbitrary Degree}}
 \usepackage{enumitem}
 \setlist[enumerate]{leftmargin=2em,itemsep=0.2em,topsep=0.35em}
 \usepackage{fancyhdr}
@@ -30,17 +30,9 @@
 \newtheorem{lemma}{Lemma}[section]
 \newtheorem{proposition}[lemma]{Proposition}
 \newcommand{\E}{\mathbb E}
-\newcommand{\PP}{\mathbb P}
-\newcommand{\Var}{\operatorname{Var}}
-\newcommand{\sech}{\operatorname{sech}}
-\newcommand{\asinh}{\operatorname{arsinh}}
 \newcommand{\atanh}{\operatorname{artanh}}
-\newcommand{\ind}{\mathbf 1}
 \newcommand{\norm}[1]{\lVert #1\rVert}
-\newcommand{\dd}{\mathrm d}
-\newcommand{\poly}{\operatorname{poly}}
 \newcommand{\eps}{\varepsilon}
-\newcommand{\wt}{\widetilde}
 \newcommand{\wh}{\widehat}
 % OpenAI Blossom from https://cdn.openai.com/brand/openai-logos.zip
 \newcommand{\toolicon}[2]{%
@@ -65,227 +57,299 @@
 \setlength{\belowdisplayshortskip}{.45em plus .1em minus .1em}
 \thispagestyle{opening}
 
-\begin{center}
-  {\LARGE\bfseries An FPTAS for Zero-Field Ising\\[.2em] at the Tree Uniqueness Threshold\par}
-\end{center}
-\begin{abstract}
-We give an FPTAS for the zero-field Ising partition function up to and including both tree uniqueness thresholds.
+\newcommand{\slot}[1]{\mathbf e_{#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
 
-For any fixed degree bound~$\Delta\ge3$, interactions may vary in strength and sign from edge to edge. We express the effect of inserting an edge as a signed first-hit weight. One ordered list answers first-hit queries for all vertex sets. Counting departures at a given depth controls the error in compressing distributions on these lists.
+\begin{center}
+ {\LARGE\bfseries Critical Ising Counting in Arbitrary Degree\par}
+\end{center}
+
+\begin{abstract}
+We give an FPTAS for zero-field Ising at both tree uniqueness thresholds.
+
+The degree is unrestricted and interactions may vary in strength and sign. We scan the incident edges in cyclic order. Averaging over starting positions controls error growth. Pairing each order with its reverse gives an exponential tail for the number of revisits.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
-Let~$G=(V,E)$ be a simple graph on~$n\ge1$ vertices of maximum degree at most a fixed~$\Delta\ge3$. An edge~$e$ has rational weight~$\beta_e$ for equal spins and weight one otherwise. The zero-field Ising partition function is
-\begin{equation*}
- Z_{\rm I}(G)=\sum_{\sigma\in\{\pm1\}^V}\ \prod_{\substack{uv\in E\\\sigma_u=\sigma_v}}\beta_{uv}\,.
-\end{equation*}
-On the infinite~$\Delta$-regular tree the homogeneous thresholds are~$1/\beta_c$ and~$\beta_c$, where~$\beta_c=\Delta/(\Delta-2)$.
+
+Can we count deterministically at the tree uniqueness threshold, even when the maximum degree grows with the graph? Chen, Chen, Yin and Zhang~\cite[Section~7]{CCYZ} asked this question for approximate counting at criticality. For zero-field Ising we give an affirmative answer at both thresholds. A single instance may contain edges at opposite thresholds.
+
+Let~$G=(V,E)$ be a simple graph on~$n\ge1$ vertices of maximum degree at most~$\Delta$, where~$\Delta\ge3$ is an integer. An edge~$e$ has weight~$\beta_e$ for equal spins and weight one otherwise. The zero-field partition function is
+\[
+ Z_{\rm I}(G)=\sum_{\sigma\in\{\pm1\}^V}
+       \prod_{\substack{xy\in E\\\sigma_x=\sigma_y}}\beta_{xy}\,.
+\]
+For homogeneous interactions on the infinite~$\Delta$-regular tree, the two uniqueness thresholds in this convention are $1/\beta_c$ and~$\beta_c$, where $\beta_c=\Delta/(\Delta-2)$.
 
 \begin{theorem}\label{thm:main}
-Suppose~$1/\beta_c\le\beta_e\le\beta_c$ for every edge~$e$. For~$0<\eps<1$, a deterministic algorithm approximates~$Z_{\rm I}(G)$ to relative error at most~$\eps$ in time~$(n/\eps)^C$ after a linear scan of the input, where~$C=C(\Delta)$.
+Suppose every edge has a rational weight satisfying
+\[
+  \frac{\Delta-2}{\Delta}\le \beta_e\le \frac{\Delta}{\Delta-2}\,.
+\]
+For rational~$0<\eps<1$, a deterministic algorithm approximates~$Z_{\rm I}(G)$ to relative error at most~$\eps$ in~$O\bigl((n/\eps)^{64}\bigr)$ bit operations after a linear scan of the input.
 \end{theorem}
 
-Chen, Chen, Yin and Zhang~\cite[Section~7]{CCYZ} asked whether one can count efficiently and deterministically at criticality. For homogeneous zero-field Ising at either endpoint they obtained time~$\exp(O(n^{2/3}\log^2(n/\eps)))$~\cite[Theorem~6.5]{CCYZ}. Theorem~\ref{thm:main} gives polynomial time even when both endpoint weights occur in the same graph.
+For homogeneous Ising at either endpoint, Chen, Chen, Yin and Zhang~\cite[Theorem~6.5]{CCYZ} gave a deterministic algorithm running in time~$\exp(O(n^{2/3}\log^2(n/\eps)))$. Miao~\cite[Section~7]{M} asked for an FPTAS at the ferromagnetic endpoint for fixed~$\Delta$, and proposed a degree-independent exponent as a stronger goal. Theorem~\ref{thm:main} achieves this goal throughout the closed interval.
 
-For homogeneous antiferromagnets the threshold is sharp. We obtain an FPTAS at~$\beta=1/\beta_c$. For fixed~$\beta$ in the tree nonuniqueness region~$0<\beta<1/\beta_c$, no FPRAS exists unless~$\mathrm{RP}=\mathrm{NP}$~\cite{GSV,SlySun}. Jerrum and Sinclair~\cite{JS} gave an FPRAS for ferromagnets at all temperatures.
-
-\paragraph{The proof.}
-Insert one edge at a time. Each normalized insertion ratio is one plus the expected signed weight of a first hit on a frozen set. There are exponentially many such sets, but one ordered list of arrivals answers the first-hit question for all of them. We compress distributions on lists by comparing their answers on sets visited by a nonbacktracking walk.
-
-The exact calculation keeps a stack of vertices. A return can restart the computation and amplify errors by a factor~$(1-p)^{-1}$, where~$p$ is the retry probability. By counting departures at a fixed stack depth, Lemma~\ref{lem:occupation} bounds a moment of the product of these factors. A mean-square error bound at each compression then suffices.
+For homogeneous antiferromagnets the lower endpoint is sharp. For fixed~$\Delta$ and fixed~$0<\beta<1/\beta_c$, there is no FPRAS on graphs of maximum degree at most~$\Delta$ unless~$\mathrm{RP}=\mathrm{NP}$~\cite{GSV,SlySun}. At~$\beta=1/\beta_c$ the theorem gives an FPTAS. On the ferromagnetic side, Jerrum and Sinclair~\cite{JS} gave an FPRAS at all temperatures.
 
 \paragraph{Inside the uniqueness interval.}
-For fixed~$0<\delta<1$ put~$b_\delta=(\Delta-\delta)/(\Delta-2+\delta)$. Zhang, Liang and Bai~\cite[Theorems~1 and~3]{ZLB} use correlation decay when~$\beta_e\in[1/b_\delta,b_\delta]$. For homogeneous interactions, Liu, Sinclair and Srivastava~\cite[Corollary~3]{LSS} use zero-freeness in the open uniqueness interval. Yin and Zhang~\cite[Theorem~1]{YZ} obtain an FPTAS with exponent independent of~$\Delta$ for~$\beta\in[1/b_\delta,b_\delta]$.
+For~$0<\delta<1$ put~$b_\delta=(\Delta-\delta)/(\Delta-2+\delta)$. At fixed degree and fixed slack, Zhang, Liang and Bai~\cite[Theorems~1 and~3]{ZLB} use correlation decay for~$\beta_e\in[1/b_\delta,b_\delta]$. For homogeneous interactions Liu, Sinclair and Srivastava~\cite[Corollary~3]{LSS} use zero-freeness in the open interval. Yin and Zhang~\cite[Theorem~1]{YZ} obtain an FPTAS for a common weight~$\beta\in[1/b_\delta,b_\delta]$ with exponent independent of~$\Delta$. Their exponent may depend on~$\delta$. Here we allow~$\delta=0$.
 
 \paragraph{Sampling.}
-Randall and Wilson~\cite{RW} gave a polynomial-time sampler for ferromagnetic Ising. At criticality, Glauber dynamics mixes in polynomial time for homogeneous Ising of either sign~\cite[Theorem~1.2]{CCYZ}. Prodromidis and Sly~\cite[Theorem~1.1]{PS} independently treated regular ferromagnets. See also the influence bounds of Bencs et al.~\cite[Theorem~10]{BGJ} and Pei~\cite[Theorem~1.1]{Pei}. On random regular graphs, critical ferromagnetic Glauber dynamics needs~$\Omega(\sqrt n)$ time with high probability at rate one per site~\cite[Corollary~1.3]{PS26}. Miao~\cite[Theorem~1.1]{M} gave an approximate sampler with near-linear expected work for~$1<\beta\le\beta_c$.
+Randall and Wilson~\cite{RW} gave a polynomial-time sampler for ferromagnetic Ising. At either critical point, Chen, Chen, Yin and Zhang~\cite[Theorem~1.2]{CCYZ} proved polynomial mixing of Glauber dynamics for homogeneous Ising. Prodromidis and Sly~\cite[Theorem~1.1]{PS} independently treated regular ferromagnets. On random regular graphs at the ferromagnetic threshold they proved an~$\Omega(\sqrt n)$ lower bound with high probability when each site updates at rate one~\cite[Corollary~1.3]{PS26}. For bounds on influences see Bencs et al.~\cite[Theorem~10]{BGJ} for homogeneous interactions of either sign on regular graphs and Pei~\cite[Theorem~1.1]{Pei} for inhomogeneous ferromagnets. Miao~\cite[Theorem~1.1]{M} obtained an approximate ferromagnetic sampler with near-linear expected work for~$1<\beta\le\beta_c$.
 
-\paragraph{Formalization.}
-The \href{https://github.com/KeShih/critical-counting/blob/a206ac22206248505561189c10c9eba3f3730944/paper/Critical_Ising_and_Hard_Core_Compact_Proof.pdf}{earlier proof} uses a cycle expansion. A \href{https://github.com/KeShih/critical-counting/blob/773238fe4edee117bda72a99f3db522bce01f7f0/lean/CriticalCounting/Walks/Cost/IsingPoly.lean\#L553-L559}{Lean~4 formalization} of the method below verifies the relative error and polynomial bit cost for the normalized model.
+\paragraph{The proof.}
+We insert edges one at a time. Each insertion requires a single spin correlation. To compute it we scan the edges at one endpoint. At an undeleted edge we either pass to the next edge or cross the current edge and start a fresh scan. Both branches divide by the same scalar. When this scalar is less than one, errors can grow.
 
-\paragraph{Open question.}
-Does the hard-core model admit an FPTAS at the tree uniqueness threshold? In a companion paper, we give a QPTAS up to and including this threshold.
+The key observation is that the coordinates used to compute the divisor are discarded before the next update. We use their total mass in a ferromagnetic comparison model to control error growth. The first few positions can make a negative contribution to the resulting bound. Averaging over cyclic shifts compensates for this loss, since each pair of incident edges contributes at the earlier of its two positions. This yields a uniform bound on the $3/2$ moment of the accumulated error multiplier.
 
-\section{Edge insertions and first hits}\label{sec:ising}
-Write~$d=\Delta-1$. We round~$\eps$ down to a power of two within a factor of four using the bit lengths of its binary numerator and denominator.
+Every scan depends on the set of edges already deleted. One ordered list answers queries for many such sets. We compress distributions on lists by the averaging method of Yin and Zhang~\cite{YZ}. The moment bound lets us use the same polynomial number of lists for all degrees. Pairing each scan with its reverse also limits the number of times we need to revisit a vertex. The algorithm takes all these averages deterministically.
 
-Put~$t_e=(\beta_e-1)/(\beta_e+1)$, so~$|t_e|\le 1/d$. For independent fair spins,
-\begin{equation*}
- Z_{\rm I}(G)=2^n\biggl(\prod_{e\in E}\frac{\beta_e+1}{2}\biggr)Z_G,\qquad
- Z_G=\E_\sigma\prod_{uv\in E}(1+t_{uv}\sigma_u\sigma_v)\,.
-\end{equation*}
-Inserting~$e=uv$ gives the normalized ratio
-\begin{equation*}
- \frac{Z_{\rm after}}{Z_{\rm before}}=1+t_e\E_{\rm before}[\sigma_u\sigma_v]\in[1-1/d,1+1/d]\,,
-\end{equation*}
-where the expectation uses the Gibbs law before insertion. The ratio equals~$2/(1+\beta_e)$ times the reciprocal of the edge-deletion ratio used by Shao and Shi~\cite[Section~3]{SS}.
+Section~\ref{sec:scan} gives the recursion. Section~\ref{sec:weight} proves the moment bound. Section~\ref{sec:table} gives the algorithm and its bit cost.
 
-We adapt the port construction and walk normalization of Miao~\cite[Proposition~4.1 and eq.~(13)]{M}. At maximum degree three, each even subgraph is a union of disjoint cycles. To achieve this, replace each vertex after insertion by a path of~$\Delta$ ports. Attach incident edges to distinct ports, putting~$e$ at an end port~$x$ of~$u$. Internal edges have~$t=1$. Their factors~$2\ind_{\sigma_i=\sigma_j}$ cancel the probability that all copies agree, preserving the normalized partition function on the expanded graph~$H$. Without~$e$, the leaf~$x$ integrates out. The ratio is~$Z_H/Z_{H-x}$.
+\section{Scanning the edges at a vertex}\label{sec:scan}
 
-\paragraph{The walk.}
-A dart is an oriented edge. A turn~$(a,b)$ follows dart~$a$ by~$b$ without reversing. Give internal edges weight~$w=1$ and external edges weight~$w=1/d$. Darts inherit~$t,w$ from their edges. Record the sign and strength in~$r_a=t_a/w_a\in[-1,1]$.
+We compute a spin correlation by deleting edges one at a time. To control errors we collect correlations with endpoints of deleted edges in one vector. Its coordinates will tell us both where to continue the computation and how much a local error can grow.
 
-Let~$h_a=1$ on external darts and~$h_a=k/d$ on internal darts with~$k$ ports ahead, counting the head. On turns put
-\begin{equation}\label{eq:walk}
- Q_{ab}=w_b h_b/h_a\,.
+Put $d=\Delta-1$, $t_e=(\beta_e-1)/(\beta_e+1)$ and $r_e=d t_e$. Thus $|r_e|\le1$. For a subgraph $D$ on $V$, let
+\[
+ Z_D=\E_\sigma\prod_{xy\in E(D)}(1+t_{xy}\sigma_x\sigma_y)
+\]
+under independent fair spins. Write $C_D(v,z)$ for the expectation of $\sigma_v\sigma_z$ under the law tilted by this product. We have
+\[
+ Z_{\rm I}(G)=2^{n-|E|}\prod_{e\in E}(1+\beta_e)\,Z_G\,.
+\]
+Starting with no edges, insert them in any order. Inserting~$e=vy$ into~$D$ multiplies~$Z_D$ by
+\[
+ \frac{Z_{D+e}}{Z_D}=1+t_e C_D(v,y)\,.
+\]
+This normalized ratio equals~$2/(1+\beta_e)$ times the reciprocal of the edge-deletion ratio used by Shao and Shi~\cite[Section~3]{SS}. For this insertion use the graph consisting of~$e$ and all earlier edges.
+
+\paragraph{Slots.}
+Miao~\cite[Proposition~4.1 and equation~(13)]{M} replaces each vertex by a path of ports in a sampling algorithm. We use the associated pass and exit probabilities directly on the original graph.
+
+An edge has one slot at each endpoint. Give both slots the same label, the edge itself. Pad the slots at each vertex to $\Delta$ by dummies, each with a private label. A query $S$ is a set of labels containing all dummy labels. Call its labels frozen and let $D$ be the graph with the frozen edges removed.
+
+At a vertex $v$, mark a nonempty proper set $P$ of its slots whose labels are frozen. Write $i=|P|$ and $k=\Delta-i$. For a slot $g$ let $z_g$ denote its vertex. A slot is visible if its label is frozen and it lies outside $P$. Define
+\begin{equation}\label{eq:vector}
+ F(v,P,S)_g=\begin{cases}
+    C_D(v,z_g)/k & g\text{ visible}\,,\\
+    0 & \text{otherwise}\,.
+ \end{cases}
 \end{equation}
-Other entries vanish. Kill with the remaining probability. After an external arrival each other port contributes~$1/d$ to its direction. After an internal arrival with~$k$ ports left, the external exit, if present, has probability~$1/k$ and continuation has probability~$(k-1)/k$. Thus row sums are at most one and allowed turns have probability at least~$1/d$. Around a cycle the~$h_a$ factors cancel, so multiplying the turn probabilities by the~$r$ factors gives the product of the~$t$ parameters.
+For the insertion, freeze only $e$ and the dummies. Mark the slot of $e$ at $v$. If $b$ is its opposite slot, then $k=d$ and the insertion ratio is $1+r_e F(v,P,S)_b$.
 
-\paragraph{The first hit.}
-Miao's exploration~\cite[Section~4.2]{M} stops at the first repeated directed edge unless killed earlier. We need to account for cycles sharing a vertex. The following return rule supplies the reciprocal of a vertex-deletion ratio.
+\paragraph{One scan.}
+Choose a slot $j$ at $v$ outside $P$. Let $f$ be its label. A pass continues at $v$ and is available only for $k>1$. A take stops at $j$ if $f\in S$ and crosses $f$ otherwise. Write $S'=S\cup\{f\}$ and $P'=P\cup\{j\}$. Put
+\[
+ G'=F(v,P',S')\quad(k>1)\,.
+\]
+For a real edge $f=vy$, let $j^*$ be the opposite slot at $y$. If $f$ is unfrozen put $H=F(y,\{j^*\},S')$. For a set of slots $U$, write $\pi_U$ for the operation of zeroing its coordinates. Write $\pi_g$ for a single slot.
 
-Start on a dart~$a$ whose tail lies in a frozen set~$S$. Stop at the first arrival in~$S$, possibly on~$a$ itself. Outside~$S$ maintain a stack of distinct vertices. Push each new vertex with its incoming dart and the departure~$b$ drawn from~$Q$. This triple is one frame. Depth counts frames.
-
-A return to a stack vertex removes all frames above it. Draw from~$Q$ using the new arrival. Continue only if the draw repeats the stored departure~$b$, keeping the original frame. Call this a retry. Any other outcome kills the walk.
-
-The return cannot arrive along the original incoming edge since its other endpoint lies lower in the stack or in~$S$. The reverse of~$b$ would prevent repeating~$b$. Thus a successful return must use the third edge, on a dart~$c$ pointing in. The reverse of the original incoming edge is an alternative to~$b$ with probability at least~$1/d$. Consequently
-\begin{equation}\label{eq:tail}
- \PP(\text{at least } k\text{ successful returns})\le(1-1/d)^k\,.
+\begin{lemma}\label{lem:scan}
+The pass and take vectors $L,R$ below satisfy
+\begin{equation}\label{eq:mix}
+ F(v,P,S)=\frac{k-1}{k}L+\frac1k R\,.
 \end{equation}
-Between returns the depth strictly increases. In particular the walk stops almost surely.
-
-Let~$F_a(S)$ be the vector of expected exit weights, indexed by the dart that first hits~$S$. A hit contributes the product of all traversed~$r$ factors, including~$r_a$, with a sign change at every retry. Death contributes zero. Write~$v=\operatorname{head}(a)$. For a turn~$(a,b)$ with~$v\notin S$ let~$U_{ab}(S)$ be the corresponding continuation vector given the departure~$b$. It includes~$r_b$ and excludes both~$r_a$ and the probability~$Q_{ab}$ of choosing~$b$. Both vectors have~$\ell^1$ norm at most one.
-
-Write~$S+v=S\cup\{v\}$. Let~$P_S$ keep coordinates for darts entering~$S$, and let~$\mathbf e_a$ be the unit vector at~$a$. Until the next hit of~$S+v$ we may treat~$v$ as frozen. Thus
+Omit the pass whenever $k=1$. If $f$ is frozen, set $L=G'$ and $R=\slot{j}$, the coordinate vector at $j$. Otherwise use
 \begin{align}
- F_a(S)&=r_a
- \begin{cases}
- \mathbf e_a & v\in S\,,\\
- \sum_b Q_{ab} U_{ab}(S)&v\notin S\,,
- \end{cases}\label{eq:F}\\
- U_{ab}(S)&=P_S F_b(S+v)-Q_{cb}[F_b(S+v)]_c\, U_{ab}(S)\qquad(v\notin S)\,.\label{eq:U}
+ L&=\pi_{j^*}G'-r_f\frac{k-1}{d}G'_{j^*}L\,,\label{eq:pass}\\
+ R&=r_f\biggl(\pi_{P'}H-\frac{1}{i+1}\sum_{s\in P'}H_s\,R\biggr)\,.
+ \label{eq:take}
 \end{align}
-Throughout, omit terms involving~$c$ if the third edge is absent. Otherwise a return on~$c$ followed by~$b$ reverses the sign and restarts the same continuation. The alternative departure along the original incoming edge gives~$Q_{cb}\le1-1/d$.
-
-\begin{lemma}\label{lem:ratio}
-At~$x$ choose an incoming dart~$c_0$ and let~$b_0$ depart along the other edge. Then
-\begin{equation}\label{eq:ratio}
- \frac{Z_H}{Z_{H-x}}=1+[F_{b_0}(\{x\})]_{c_0}\,.
-\end{equation}
+Both equations have divisor $1+p$ on solving, where $p=t_f C_{D-f}(v,y)$. All of $F,L,R$ have $\ell^1$ norm at most one.
 \end{lemma}
+
 \begin{proof}
-Only even subgraphs survive the spin expansion. On each induced subgraph~$D$ of~$H$,~$Z_D$ thus sums products of edge parameters over disjoint cycle families, including the empty one.
+For frozen $f$, the pass loses the visible slot $j$, which the take supplies. When $k=1$ the vertex $v$ is isolated and every correlation with a different vertex vanishes.
 
-Solving~\eqref{eq:U} divides the direct term by~$1+Q_{cb}[F_b(S+v)]_c$. This is positive since~$\norm{F_b(S+v)}_1\le1$ and~$Q_{cb}\le1-1/d$. We claim that
-\begin{equation*}
- 1+Q_{cb}[F_b(S+v)]_c=\frac{Z_D}{Z_{D-v}}\,,\qquad D=H-S\,.
-\end{equation*}
-Since the predecessor is frozen, only the edges of~$b,c$ can remain at~$v$. If either is missing both sides equal one.
+Now let $f$ be unfrozen. The pass exposes one new slot $j^*$ at $y$. The take marks $j^*$ instead and exposes the $i+1$ slots in $P'$ at $v$. Thus the projections in \eqref{eq:pass} and \eqref{eq:take} leave precisely the old visible slots. The deleted coordinates give the same scalar in either direction,
+\[
+ r_f\frac{k-1}{d}G'_{j^*}
+   =\frac{r_f}{i+1}\sum_{s\in P'}H_s
+   =t_f C_{D-f}(v,y)=p\,,
+\]
+with the first expression omitted for $k=1$. At an old visible slot at $z$, the weighted numerators in \eqref{eq:mix} are $C_{D-f}(v,z)/k$ and $t_f C_{D-f}(y,z)/k$. Inserting $f$ gives
+\[
+ (1+p)C_D(v,z)=C_{D-f}(v,z)+t_f C_{D-f}(y,z)\,.
+\]
+If $k=1$, $v$ is isolated in $D-f$ and no old visible slot is at $v$. The missing pass term is therefore zero.
 
-Induct on~$|D|$. In~$F_b(S+v)$ expand~\eqref{eq:F} and the solved form of~\eqref{eq:U} up to the first hit of~$S+v$. Ending on~$c$ selects each simple cycle~$C$ through~$v$ once, oriented to start on~$b$. At each intervening vertex~$y$, earlier vertices have been removed. In the current graph~$D'$ the reciprocal divisor is~$Z_{D'-y}/Z_{D'}$ by induction. Telescoping and including the closing turn~$Q_{cb}$ in~\eqref{eq:walk} gives the contribution
-\begin{equation*}
- \biggl(\prod_{a\in C}t_a\biggr)\frac{Z_{D-V(C)}}{Z_{D-v}}\,.
-\end{equation*}
-This counts the families using~$v$, and the term one counts those avoiding~$v$.
-
-At~$x$ the closing turn has probability~$Q_{c_0 b_0}=1$ in either orientation, since the external edge occupies an end port. Apply the same cycle decomposition in~$H$, freezing~$x$ after the initial departure. This gives~\eqref{eq:ratio}.
+To bound the norms, regard either equation as an update $X\gets b-uX$ with its child vector held fixed. For a child of $\ell^1$ norm at most one,
+\begin{equation}\label{eq:unit}
+ \norm b_1+|u|\le1\,,\qquad |u|\le1-1/d\,.
+\end{equation}
+Indeed, the retained and deleted coordinates are disjoint. The deleted coordinates are multiplied by at most $(k-1)/d$ on a pass and $1/(i+1)$ on a take. The update contracts the unit ball into itself. A pass decreases $k$ and a take that continues deletes an edge. Induction first on $|E(D)|$ and then on $k$, followed by \eqref{eq:mix}, proves the claim.
 \end{proof}
 
-\section{A table of signed lists}\label{sec:lists}
-To avoid a table indexed by~$S$, store a list of signed darts. Its answer to~$S$ is~$s\mathbf e_a$ for the first item~$(a,s)$ whose head belongs to~$S$, or zero if there is none. Here~$s=\pm1$. We need the dart to recognize a return on~$c$. Keep only the first occurrence of each head. A mixture of lists represents its average answer, of~$\ell^1$ norm at most one for every set.
+\section{A uniform bound on error amplification}\label{sec:weight}
 
-Put~$N=|V(H)|$. At level~$h$ the computed mixtures~$\wh F_a$ and, for~$h<N$,~$\wh U_{ab}$ serve all admissible~$S$ of size~$h$. All mixing is deterministic. Section~\ref{sec:occupation} sets the iteration count~$J$ and compression size~$M$.
-\begin{enumerate}
-\item At~$h=N$ set~$\wh F_a$ to the singleton~$(a,+1)$ multiplied by~$r_a$. To multiply a list by~$r_a$, multiply its signs by~$\operatorname{sgn}r_a$ on a fraction~$|r_a|$ of its mass and assign the rest to the empty list. Omit zero-mass choices.
+An error can grow by a factor~$(1-|p|)^{-1}$ at a scan. We bound the product of these factors by averaging over the order of the slots.
 
-\item For~$h=N-1,\ldots,1$ carry out this step and the next. For each turn~$(a,b)$ at~$v$, start with the empty list and iterate~\eqref{eq:U} for~$J$ steps. Pair a list from~$\wh F_b$ at level~$h+1$ with a list from the preceding iterate using product weights. Keep the first list up to but excluding its first arrival at~$v$, or all of it if absent. Only for arrival~$(c,s)$, append the second list with signs multiplied by~$-s$ on a fraction~$Q_{cb}$ of the pair's mass. Leave all other mass unextended. Keep first occurrences and compress to~$M$ lists after each iteration. The final mixture is~$\wh U_{ab}$.
-\item For each~$a$, mix the~$\wh U_{ab}$ with weights~$Q_{ab}$, putting leftover mass on the empty list. Prepend~$(a,+1)$ to every list, retain first occurrences and multiply by~$r_a$. This gives~$\wh F_a$ at level~$h$.
+A \emph{block} starts with a single marked slot. Fix a cyclic order of the other~$d$ slots for each possible starting slot. Choose a starting position and direction uniformly from the~$2d$ pairs, independently in each block. Scan in this order, passing with probability~$(k-1)/k$ and taking with probability~$1/k$ at position~$i$, where~$k=d+1-i$. The take position is therefore uniform. Update~$S$ as in Section~\ref{sec:scan}. A take stops on a frozen label and otherwise starts a new block at the opposite slot. Each continuing take freezes a new edge.
+
+Set~$p=0$ on frozen labels and write~$W_\gamma=\prod_\gamma(1-|p|)^{-1}$ for each prefix~$\gamma$ of scans.
+
+\begin{lemma}\label{lem:weight}
+For every starting query with a single marked slot,
+\[
+ \E\max_{\gamma} W_\gamma^{3/2}\le100\,.
+\]
+\end{lemma}
+
+\begin{proof}
+We first compare with an all-positive system. There the coordinates discarded by the projections in Lemma~\ref{lem:scan} have known total mass. At an unfrozen slot in position $i$, the take discards $i+1$ coordinates. Averaging over rotations gives enough weight to late positions.
+
+\emph{Comparison.}
+Use a superscript $+$ for the model with all $t_f=1/d$. At an unfrozen slot of $f=vy$ put $a=C^+_{D-f}(v,y)/d$ and at a frozen slot put $a=0$. Then $|p|\le a\le1/d$. Indeed, take independent spins $\sigma,\tau$ from the positive and original laws on $D-f$. Conditional on $\xi_x=\sigma_x\tau_x$ for every $x$, the law of $\sigma$ is ferromagnetic. The coefficient of $\sigma_x\sigma_z$ in its log weight is
+$\atanh(1/d)+\xi_x\xi_z\atanh(t_{xz})\ge0$ on each edge. All spin products in a zero-field ferromagnet have nonnegative expectation by expanding the edge factors and averaging fair spins. Applying this fact conditionally to $\sigma_v\sigma_y$ and multiplying by $1\pm\xi_v\xi_y$ proves the comparison after averaging.
+
+For~$\rho=3/2$, convexity of~$x\mapsto(1-x)^\rho$ gives
+\[
+ A=\frac{1}{1-\rho a}\ge (1-a)^{-\rho}\ge (1-|p|)^{-\rho}\,.
+\]
+
+\emph{One scan.}
+Let~$B=\norm{F^+}_1$. Write~$B_L,B_R$ for the masses of~$(G')^+,H^+$ before projection, setting~$B_R=1$ for a stopping take. Lemma~\ref{lem:scan} gives
+\begin{equation}\label{eq:mass}
+ (k-1)B_L+B_R=k(1+a)B+(d+i+1)a\,.
+\end{equation}
+Indeed, for an unfrozen label the pass discards mass $da/(k-1)$ when present, and the take discards $i+1$ coordinates of mass $a$ each. When $k=1$ we have $a=0$. For a frozen label the take contributes exactly one.
+
+Put~$K=100/99$ and~$V=K-B\in[K-1,K]$, with~$V_L,V_R$ defined likewise. Since~$\rho K=1+17/33$ and~$d+i+1=k+2i$, equation~\eqref{eq:mass} gives
+\begin{equation}\label{eq:change}
+ V-A\frac{(k-1)V_L+V_R}{k}
+ = Aa\biggl(\frac{2i}{k}-\frac{17}{33}+(1+\rho)B\biggr)
+ \ge Aa\biggl(\frac{2i}{k}-\frac{17}{33}\biggr).
+\end{equation}
+The last expression can be negative early in a block. We show that later scans compensate for this loss on average.
+
+\emph{One block.}
+Fix the order and index the scans by~$i$. Put~$T_i=\prod_{j\le i}A_j$, $T_0=1$ and~$c_i=2i-17k_i/33$. Write~$I$ for the take position and~$V_{\rm next}$ for the potential at the next block, or~$K-1$ upon stopping. Multiply~\eqref{eq:change} by~$T_{i-1}k_i/d$ and sum. The pass terms telescope, giving
+\begin{equation}\label{eq:block}
+ d\bigl(V-\E[T_I V_{\rm next}\mid\text{order}]\bigr)\ge\sum_i T_i c_i a_i\,.
+\end{equation}
+
+\emph{Averaging over rotations.}
+Remove all edges at~$v$ at block entry to get~$D_0$. Give each pair of initially unfrozen slots at~$v$, with opposite vertices~$y,z$, weight~$C^+_{D_0}(y,z)/d^2$. Let~$w_i$ be the total weight of pairs whose earlier position is~$i$. We show below that
+\begin{equation}\label{eq:pair}
+ \tfrac58 w_i\le a_i\le w_i\le(d-i)/d^2\le 1/\Delta\,.
+\end{equation}
+We bound the loss at early positions using~$x_+=\max(x,0)$. We claim that
+\begin{equation*}
+ T_i c_i a_i\ge\bigl[\tfrac58 c_i-(\Delta/4-i)_+\bigr]w_i\,.
+\end{equation*}
+For~$c_i\ge0$ use~$T_i\ge1$. Otherwise~$x=i/\Delta<17/83$ and~$T_i^{-1}\ge1-\rho\sum_{j\le i}a_j\ge1-3x/2$ by~\eqref{eq:pair}. The claim reduces to
+\begin{equation*}
+ \frac{17-83x}{33}\left(\frac1{1-3x/2}-\frac58\right)\le\frac14-x\,,
+\end{equation*}
+which follows from~$679x^2-161x+10>0$.
+
+For a fixed pair of slots, let~$Y_1,Y_2$ be their positions and~$Y=\min(Y_1,Y_2)$. Each position is uniform on~$\{1,\dots,d\}$ under a random cyclic shift. We use only these two marginals. For any real~$t$,
+\[
+ \E(t-Y)_+\le \E(t-Y_1)_++\E(t-Y_2)_+
+ =\frac2d\sum_{i=1}^d(t-i)_+\le\frac{(t-1/2)^2}{d}\,.
+\]
+The last inequality follows by summing
+$2x_+\le(x+1/2)_+^2-(x-1/2)_+^2$ at~$x=t-i$.
+Taking~$t=\Delta/2$ gives~$\E Y\ge \Delta/2-d/4\ge\Delta/4$. Taking~$t=\Delta/4$ gives
+\[
+ \E(\Delta/4-Y)_+\le\frac{(d-1)^2}{16d}
+  \le\frac d{16}<\frac{25\Delta}{352}\le\tfrac58\E c_Y\,.
+\]
+Thus each pair has nonnegative expected contribution to the lower bound in~\eqref{eq:block}.
+
+\emph{Proof of \eqref{eq:pair}.}
+At most~$d-i$ pairs contribute to~$w_i$. For a frozen label~$a_i=w_i=0$. Otherwise let~$y$ be the opposite vertex at position~$i$ and~$U$ the opposite vertices of the later unfrozen slots. Write $m(J)=\E^+_{D_0}\prod_{z\in J}\sigma_z$. Expanding just the remaining edges at $v$ gives
+\[
+ d a_i=
+ \frac{\displaystyle\sum_{J\subseteq U,\ |J|\ \mathrm{odd}}d^{-|J|}m(J\cup\{y\})}
+      {\displaystyle\sum_{J\subseteq U,\ |J|\ \mathrm{even}}d^{-|J|}m(J)}\,.
+\]
+The denominator lies between one and $\cosh(1)<8/5$, since $|U|\le d$. The singleton terms give the lower bound. For the upper bound use
+\[
+ m(J\cup\{y\})\le\sum_{z\in J}m(\{y,z\})\,m(J\setminus\{z\})\,.
+\]
+To see this, expand two copies of the edge product on $D_0$. After clearing their partition functions, the left side sums pairs of edge sets with odd-degree sets $J\cup\{y\}$ and $\varnothing$. Their symmetric difference contains a path from $y$ to some $z\in J$. Choose such a path deterministically from the symmetric difference alone and exchange the two sets along it. Their new odd-degree sets are $J\setminus\{z\}$ and $\{y,z\}$. The symmetric difference is unchanged, so this weight-preserving map is injective. Summing the inequality over the odd subsets with weights $d^{-|J|}$ bounds the numerator by the denominator times $\sum_{z\in U}m(\{y,z\})/d$. This proves~\eqref{eq:pair}.
+
+\emph{All prefixes.}
+Conditional on the past at any block entry, we have proved $\E[T_I V_{\rm next}]\le V$. Keep the potential equal to $K-1$ and use multiplier one after stopping. Iterating for $|E|+1$ blocks gives $\E\prod A\le K/(K-1)=100$ over the complete walk. Every $A\ge1$, so this same product bounds $\max_\gamma W_\gamma^\rho$.
+\end{proof}
+
+\section{Compressing the queries}\label{sec:table}
+
+We stop the walk early and use one list to answer many queries.
+
+\paragraph{Truncation.}
+The probability of crossing~$T\ge n$ edges is at most~$2^{n-T}$. The take slot is uniform for every order, so choose it first. Ignoring frozen labels, generate a path of~$T$ edges, stopping if a dummy is chosen. A repeated edge precludes survival.
+
+Fix a path of distinct edges and, in each block, the order up to reversal. The remaining~$T$ orientation bits are independent and fair. At a vertex visited again, the next arrival slot must come \emph{after} the current departure slot in the current order, since the scan freezes the earlier labels. This fixes the orientation of every departure except the last one from each vertex. Thus at most~$2^n$ of the~$2^T$ orientations allow the path to survive.
+
+\paragraph{The table.}
+For each insertion use a separate table, keeping $m=|E|$ for the original graph and $N=n\Delta$ throughout. A list consists of slots carrying signs $\pm1$. Given $S$, it returns $s\slot{g}$ at the first item $(g,s)$ whose label lies in $S$, and zero if none exists. Only the first occurrence of each label matters. A mixture returns the mean of its answers and has $\ell^1$ norm at most one on every query.
+
+A table entry specifies the block number from~$1$ to~$T$, the initial marked slot, direction, cyclic shift and scan position. These indices determine $v,P,j$ without knowing $S$. Work backwards by block number and within each block by scan position. For a pass use the next scan as child. A take on a real edge uses the next block at the opposite slot, averaged over its~$2d$ orders. Use the empty list beyond block~$T$.
+
+At each entry, compute the two branches separately, omitting the pass if $k=1$. For each branch hold the child fixed, start with the empty list and perform $J$ updates, compressing to $M$ lists each time. Mix the final branch distributions as in~\eqref{eq:mix}. Average over all orders at the root.
+
+\paragraph{One update.}
+Use a child list and a list from the preceding iterate, paired with product weights. A retry appends the latter list, multiplying its signs by a given scalar $c\in[-1,1]$. This means appending it with signs multiplied by $\sgn c$ on a fraction $|c|$ of the mass, and appending nothing on the rest. All fractions are implemented by splitting weights deterministically.
+
+\begin{enumerate}[midpenalty=0]
+\item \begin{samepage}\emph{Pass.} Keep the prefix strictly before the first item labelled~$f$, or the whole list if none exists. If the item is at the opposite slot of a real edge, say~$(j^*,s)$, also keep it and append a retry with scalar~$-s r_f(k-1)/d$. No other item triggers a retry.\end{samepage}
+\item \begin{samepage}\emph{Take.} Begin with $(j,+1)$, which suffices for a dummy. For a real label build a continuation from the child list. Cut it at the first item whose label belongs to a slot in $P'$, retaining all earlier items. If there is no cut keep the entire child list. At a cut item $(g,s)$ with $g\in P'$ replace that item by a retry with scalar $-s/(i+1)$. If $g\notin P'$, keep the cut item unless $g=j^*$. Scale the entire continuation by $r_f$ using the same rule for signs and fractions.\end{samepage}
 \end{enumerate}
-To see step~2, take~$v\notin S$. A hit of~$S$ before~$v$ survives the cut, and a hit of~$v$ first can contribute only by a retry. The product weights implement the product in~\eqref{eq:U}. At level one use~$\wh F_{b_0}(\{x\})$ in~\eqref{eq:ratio}.
+Keep only first occurrences of labels. The child is queried on~$S'$, so the first forced label ends its search. A pass tests~$j^*$ on~$S$, retaining the answer for frozen~$f$ and reaching the retry otherwise. On a take the initial item handles frozen~$f$. Otherwise all labels of~$P'$ lie in~$S'$, and only the slots in~$P'$ themselves trigger a retry. This implements~\eqref{eq:pass} and~\eqref{eq:take}.
 
-\paragraph{Compressing the lists.}
-We use the averaging rule of Yin and Zhang~\cite[Algorithm~1 and Proposition~4]{YZ} in Hilbert space. Their scalar~$L^2$ proof extends to vector-valued answers.
+Every list returns a visible slot or zero when the marked labels are frozen. The cuts preserve this property, as does compression, which selects actual candidates. Thus neither child can return its newly marked slot ($j$ for a pass and $j^*$ for a take).
 
-\begin{lemma}\label{lem:average}
-Given a finite mixture of vectors of norm at most one in a Hilbert space, one can approximate its mean to error~$M^{-1/2}$ by the uniform average of~$M$ of the vectors, allowing repetitions. Only their Gram matrix and the mixture weights are needed.
-\end{lemma}
-\begin{proof}
-Let~$m$ be the mean and start at~$s=0$. Choose~$v$ minimizing~$\norm{s+v-m}^2$, then add~$v-m$ to~$s$. Each step increases~$\norm s^2$ by at most one since, under the mixture,
-\begin{equation*}
-  \E\norm{s+v-m}^2=\norm s^2+\E\norm v^2-\norm m^2\le\norm s^2+1\,.
-\end{equation*}
-The resulting error is~$\norm{s}/M\le M^{-1/2}$. All comparisons use only inner products and weights.
-\end{proof}
+\paragraph{The reference walk.}
+In the \emph{raw walk}, a take crosses every real edge, even if frozen. Dummy takes still stop. Add the scanned label to~$S$ on a pass or a continuing take. Stop after~$T$ blocks. For each entry and branch~$\alpha$ let~$\mu_\alpha$ be the law of~$S$ just before that branch, including the probability of reaching it and choosing it. Every genuine history to~$\alpha$ is a raw history of equal probability.
 
-The error recursion tests sets of preceding vertices. Use the \emph{raw walk}, which follows~$Q$ with killing and no stack. Start on~$b_0$ and write~$a_1=b_0,a_2,\ldots$ for successive darts. With~$v_i=\operatorname{head}(a_i)$ put
-\begin{equation*}
- S_h=\{x,v_1,\ldots,v_{h-1}\}\,,\qquad
- \mu_h=\text{law of }S_h\text{ on survival through arrival }h-1\,.
-\end{equation*}
-Keep the original mass without renormalizing. Thus~$S_1=\{x\}$, and repeats can give~$|S_h|<h$.
+Use the Euclidean inner product of answers integrated against~$\mu_\alpha$. Only matching slots contribute. For each match, all preceding labels in both lists must be absent from~$S$ and the matching label present. Subtract two avoidance probabilities, one also forbidding the matching label, and multiply by the signs. To compute each probability check the initial set, then propagate raw masses on table entries, discarding transitions that add forbidden labels. No other transition depends on~$S$.
 
-Lists have norm at most one in~$L^2(\mu_h)$ with Euclidean dart coordinates. Only matching darts contribute to a pairwise inner product. Their common head must belong to~$S_h$ and all earlier heads in both lists must be absent. Subtract two avoidance probabilities, one also forbidding the common head, and multiply by the signs. Check~$x$, then propagate masses by~$Q$ through~$h-1$ arrivals, discarding forbidden heads. Repeats are allowed, so this is a Markov calculation.
+\paragraph{Compression.}
+Write~$q_\alpha$ for the total mass of~$\mu_\alpha$. Apply the averaging rule of Yin and Zhang~\cite[Algorithm~1 and Proposition~4]{YZ}. For a mixture of mean~$z$, start with~$s=0$. Repeatedly choose a candidate~$v$ minimizing~$\norm{s+v-z}^2$, breaking ties by index, and add~$v-z$ to~$s$. The mean increment of~$\norm s^2$ under the mixture is~$\E\norm v^2-\norm z^2\le q_\alpha$. Thus~$M$ choices give a uniform mixture with error at most~$\sqrt{q_\alpha/M}$.
 
-\paragraph{One level of error.}
-Fix a turn~$(a,b)$ at~$v$ and restrict to~$|S|=h$ with the predecessor in~$S$ and~$v\notin S$. Hold~$\wh F_b$ from level~$h+1$ fixed. Let~$U^*_{ab}$ solve~\eqref{eq:U} with this input. This separates the error made at level~$h$ from errors inherited from deeper levels.
-
-The update preserves the unit~$\ell^1$ ball because the direct and retry coordinates of the input are disjoint. It contracts by at most~$1-1/d$. There are at most~$3N$ darts, so Lemma~\ref{lem:average} bounds each compression error in~$L^2(\mu_h)$ with~$\ell^1$ coordinates by~$\sqrt{3N/M}$. The initial distance is at most one. Summing the errors geometrically, the local error~$\delta_{ab}(S)=\norm{\wh U_{ab}(S)-U^*_{ab}(S)}_1$ satisfies
-\begin{equation}\label{eq:local}
- 0\le\delta_{ab}\le2,\qquad
- \norm{\delta_{ab}}_{2,\mu_h}\le(1-1/d)^J+d\sqrt{3N/M}=:\eta\,.
-\end{equation}
-Set~$\delta_{ab}=0$ outside the indicated sets. Restriction can only decrease the compression error.
-
-\section{Counting departures}\label{sec:occupation}
-It remains to propagate the errors of individual levels back to~$x$. Write~$e_a(S)=\norm{\wh F_a(S)-F_a(S)}_1$. For a turn~$(a,b)$ at~$v$ define the retry probability
-\begin{equation*}
- p_{ab}(S)=Q_{cb}\,\PP_b\{\text{the unsigned stack walk first hits }S+v\text{ on }c\}\,,
-\end{equation*}
-with value zero when there is no third edge. The walk in this probability starts on~$b$ with~$S+v$ frozen. It includes all retries at deeper vertices and ignores signs and~$r$ factors. The factor~$Q_{cb}$ pays for choosing~$b$ again. The initial choice of~$b$ is fixed. Thus~$Q_{cb}|[F_b(S+v)]_c|\le p_{ab}(S)\le1-1/d$.
-
-Compare the ideal update~$U^*_{ab}$ with the exact continuation~$U_{ab}$. For~$g=\wh F_b(S+v)-F_b(S+v)$, subtracting their equations gives
-\begin{equation*}
- U^*_{ab}-U_{ab}
- =P_Sg-Q_{cb}g_c U^*_{ab}
-   -Q_{cb}[F_b(S+v)]_c(U^*_{ab}-U_{ab})\,.
-\end{equation*}
-The first two terms together have norm at most~$\norm{P_Sg}_1+|g_c|\le\norm g_1=e_b(S+v)$ since~$c$ enters~$v\notin S$. The last term uses the \emph{exact} coefficient, bounded in modulus by~$p_{ab}(S)$. Moving it to the left, adding the local error and averaging as in~\eqref{eq:F} gives
-\begin{equation}\label{eq:propagate}
- e_a(S)\le\sum_b Q_{ab}\left(\delta_{ab}(S)+\frac{e_b(S+v)}{1-p_{ab}(S)}\right)\qquad(v\notin S)\,.
-\end{equation}
-Immediate hits are exact. Thus the expansion stops at the first repeat of a vertex. On the raw walk let~$I_h$ be the event that~$x,v_1,\ldots,v_h$ are distinct and that the walk chooses a departure~$a_{h+1}$ at~$v_h$. We impose no condition on its head. Put~$p_i=p_{a_i a_{i+1}}(S_i)$ along this prefix. Iterating~\eqref{eq:propagate} yields
-\begin{equation}\label{eq:prefix}
- e_{b_0}(\{x\})\le
- \sum_{h=1}^{N-1}\E_{\rm raw}\left[
- \ind_{I_h}\,\delta_{a_h a_{h+1}}(S_h)
- \prod_{i<h}(1-p_i)^{-1}\right].
-\end{equation}
-The error made at depth~$h$ is amplified only at earlier turns. The next lemma controls the product even with the last turn included.
-
-\begin{lemma}\label{lem:occupation}
-For each~$1\le h<N$ and~$\rho=1+1/d$,
-\begin{equation*}
- \E_{\rm raw}\left[\ind_{I_h}\prod_{i=1}^h(1-p_i)^{-\rho}\right]\le d^2\,.
-\end{equation*}
-\end{lemma}
-\begin{proof}
-Fix a prefix in~$I_h$ and let~$\pi$ be its raw probability, including the last turn. In the unsigned stack walk with~$x$ frozen, mark every departure from depth~$h$ at which the stack and its stored turns agree with this prefix. For each frame still on the stack, let~$k_i$ count its retries up to and including the mark.
-
-Read the surviving frames from the bottom up. The original turn at each frame is included in~$\pi$. Each retry at frame~$i$ costs~$p_i$ by restart. The last departure from this frame up to the mark creates the next surviving frame or is the mark itself. Conversely, inserting the retry excursions before these last departures reconstructs the marked history. Returns within a discarded excursion have already been summed in~$p_i$. Giving each recorded retry weight~$\rho$, we get expected total weight
-\begin{equation*}
- \pi\sum_{k_1,\ldots,k_h\ge0}\prod_i(\rho p_i)^{k_i}
- =\pi\prod_i(1-\rho p_i)^{-1}\ge \pi\prod_i(1-p_i)^{-\rho}\,,
-\end{equation*}
-since~$(1-p)^\rho\ge1-\rho p>0$ for~$0\le p\le1-1/d$.
-
-Sum over prefixes. Each mark fixes a unique prefix. After~$k$ successful returns in the entire walk, a departure carries weight at most~$\rho^k$. At a fixed depth there is at most one such departure for each~$k$, since the depth strictly increases until the next return. By~\eqref{eq:tail} the expected total weight is at most~$\sum_{k\ge0}(\rho(1-1/d))^k=d^2$.
-\end{proof}
+To limit the number of inner products, group the candidates in batches of at most~$M$. Drop zero weights. Compress each normalized batch and restore its total weight. Merge batches in pairs and compress again, in a balanced binary tree. There are at most~$16dM^2$ candidates per update, from~$4dM$ child lists, $M$ iterate lists and at most four outcomes per pair. Thus there are at most~$h=1+\lceil\log_2(16dM)\rceil$ levels. By convexity the total error is at most~$h\sqrt{q_\alpha/M}$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Let~$q=d+1$ be conjugate to~$\rho$. From~$\delta_{ab}^q\le2^{q-2}\delta_{ab}^2$ and~\eqref{eq:local} we obtain~$\norm{\delta_{ab}}_{q,\mu_h}\le2\eta^{2/q}$.
-Apply H\"older in~\eqref{eq:prefix} at depth~$h$ with the last turn fixed to~$(a,b)$. For the error factor, drop all restrictions except survival through arrival~$h-1$. This leaves exactly~$\mu_h$ on~$S_h$. For the product keep~$I_h$ and include the last turn. Lemma~\ref{lem:occupation} bounds its~$L^\rho$ norm by~$d^{2/\rho}$. There are at most~$6N$ turns and~$N$ depths. Thus the absolute error in~\eqref{eq:ratio} is at most
+For a branch~$\alpha$ write~$X=b-pX$ for its exact equation. Let~$\wh X_j$ denote iterate~$j$, $\wh b,\wh p$ the coefficients from the computed child and~$\zeta_j$ the compression error vector. Subtraction gives
 \begin{equation*}
-  N\cdot 6N\cdot 2\eta^{2/q}d^{2/\rho}\le12d^2 N^2\eta^{2/q}\,.
+ \wh X_j-X=\wh b-b-(\wh p-p)\wh X_{j-1}-p(\wh X_{j-1}-X)+\zeta_j\,.
 \end{equation*}
-With~$m=|E(G)|$, we want this error to be at most~$\eps/(8(m+1))$. By~\eqref{eq:local} it suffices to choose the least positive integers~$J,M$ satisfying
+Since the coefficient differences use disjoint coordinates and~$\norm{\wh X_{j-1}}_1\le1$, together they contribute at most the child error in~$\ell^1$, zero for a stopping take. Summing with~$|p|\le1/d\le1/2$ bounds the branch error by the child error divided by~$1-|p|$, plus
+\begin{equation}\label{eq:local}
+ \delta_\alpha=\min\left\{2,2^{-J}+\sum_{j=1}^J2^{j-J}\norm{\zeta_j}_1\right\},\qquad
+ \norm{\delta_\alpha}_{2,\mu_\alpha}\le\sqrt{q_\alpha}\underbrace{(2^{-J}+2h\sqrt{N/M})}_{\eta}\,.
+\end{equation}
+The cap follows since both answers have $\ell^1$ norm at most one. The second estimate uses~$\norm x_1\le\sqrt N\norm x_2$. The expected number of raw scans is~$\sum_\alpha q_\alpha\le L_0:=Td$. Genuine histories form a subset, so~$\E\sum\delta_\alpha^3\le 2\sum_\alpha\norm{\delta_\alpha}_{2,\mu_\alpha}^2\le2L_0\eta^2$. Iterating the error bound and applying H\"older with Lemma~\ref{lem:weight} gives root error at most
 \begin{equation*}
- \max\left\{(1-1/d)^{2J},\frac{3d^2 N}{M}\right\}\le\frac14\left(\frac{\eps}{96d^2 N^2(m+1)}\right)^q .
+ \E\sum_{\rm scans}W_{\rm before}\delta_\alpha+\E[W_{\rm end}\mathbf1_{\rm continues}]
+ \le (100L_0)^{2/3}(2L_0\eta^2)^{1/3}+100^{2/3}2^{(n-T)/3}\,.
 \end{equation*}
-Clip each ratio to~$[1-1/d,1+1/d]$. Multiply the ratios and restore the prefactor~$2^{n-m}\prod_e(\beta_e+1)$. The lower bound~$1/2$ on each ratio gives total log error at most~$\eps/4$.
+Here~$W_{\rm before}$ uses only earlier scans. The first term uses~$\E\sum W_{\rm before}^{3/2}\le100L_0$. If all~$T$ blocks continue, the omitted child has error at most one. The truncation bound gives the second term.
 
-Truncate numerators and denominators to~$k=\lceil\log_2(32(m+1)/\eps)\rceil$ significant bits in the initial scan. The relative loss is at most~$2^{1-k}$, so each log changes by at most~$2^{2-k}$. Clip~$\beta_e$ to~$[1/\beta_c,\beta_c]$. Each configuration weight, hence~$Z_{\rm I}$, incurs log error at most~$m2^{3-k}\le\eps/4$. This gives total relative error at most~$\eps$. Since~$1/3\le\beta_e\le 3$, each rounded~$\beta_e$ uses~$O(k)$ bits after cancelling common powers of two.
+\emph{Error per insertion.}
+For~$\tau\in(\eps/4,\eps]$ put~$u=\tau/(16(m+1))$, $T=n+3\lceil\log_2(32/u)\rceil$. Take the least positive~$J$ and least power of two~$M$ with
+\begin{equation*}
+ \max\{2^{-2J},4h^2N/M\}\le\tfrac14\bigl(u/(32L_0)\bigr)^3\,.
+\end{equation*}
+Then~$\eta^2\le(u/(32L_0))^3$. Each term in the root bound is at most~$u$. Since~$|r_e|\le1$, the insertion ratio has error at most~$2u$. Clip each estimate to~$[1-1/d,1+1/d]$, which contains the true ratio. The lower endpoint is at least~$1/2$, so each log ratio changes by at most~$4u$. Multiplying all~$m$ estimates gives log error at most~$\tau/4$.
 
-Both~$M$ and~$J$ are polynomial in~$n/\eps$. Each insertion uses~$O(N^2J)$ compressions of~$O_\Delta(M^2)$ lists of length at most~$N$. Each compression resets the weights to~$1/M$. Raw path probabilities in Gram entries have common denominator~$(d!)^N$. Thus the bit cost after the scan is polynomial in~$n/\eps$.
+\emph{Input precision.}
+Cap~$\Delta$ at~$\max(3,n-1)$, which can only widen the interval. For~$\eps=a/b$ use binary lengths to set~$\tau=2^{\ell(a)-\ell(b)-1}$. In linear time keep the leading~$\lceil\log_2(32(m+1)/\tau)\rceil$ bits of each weight numerator and denominator, zeroing lower bits. Cancel common trailing zeros and clip to the interval. Since~$1/3\le\beta_e\le3$, the result has logarithmic bit length. Truncation loses at most a fraction~$u$ per integer, hence changes~$\log\beta_e$ by at most~$4u$. Using rounded weights throughout changes each configuration weight by at most~$\tau/4$ in log scale. The combined log error~$\tau/2$ suffices since~$e^{\tau/2}\le1+\eps$.
+
+\emph{Bit costs.}
+Write~$x=n/\eps$. Then~$T=O(x)$, $J=O(\log(2x))$ and~$N,L_0,u^{-1}=O(x^2)$. Since~$h$ grows logarithmically in~$dM$, doubling gives $M=O(N(L_0/u)^3\log^2(2x))=O(x^{15})$. There are~$O(mTNd^2)=O(x^7)$ table entries across all insertions, each using~$O(JdM)$ batches.
+
+An avoidance calculation visits~$O(TNd^2)$ states with at most~$2d+1$ successors each. Each block has~$2d^2$ equiprobable pairs of order and take position. Hence~$(2d^2)^T$ is a common denominator even for partial blocks, with~$O(x\log(2x))$ bits. Each Gram entry needs at most~$2N$ such calculations, costing~$O(x^{10}\log^2(2x))$ bit operations in all with quadratic integer arithmetic.
+
+Within one update the uniform mixtures, local factors and one rounded edge weight give the candidates a common denominator of~$O(\log(2x))$ bits. Batch totals are subset sums, so normalization preserves this bound. For each batch of at most~$2M$ lists, compute mean inner products once and add the chosen Gram column at each step. This takes~$O(M^2)$ operations on~$O(x\log(2x))$-bit numbers. The bit cost after reading the input is
+\[
+ O\bigl(x^7\cdot JdM\cdot M^2 x^{10}\log^2(2x)\bigr)=O\bigl(x^{63}\log^3(2x)\bigr).\qedhere
+\]
 \end{proof}
 
 \clearpage
