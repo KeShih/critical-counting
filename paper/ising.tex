@@ -87,16 +87,18 @@ Suppose~$1/\beta_c\le\beta_e\le\beta_c$ for every edge~$e$. For~$0<\eps<1$, a de
 
 Chen, Chen, Yin and Zhang~\cite[Section~7]{CCYZ} asked whether one can count efficiently and deterministically at criticality. For homogeneous zero-field Ising at either endpoint they obtained time~$\exp(O(n^{2/3}\log^2(n/\eps)))$~\cite[Theorem~6.5]{CCYZ}. Theorem~\ref{thm:main} gives polynomial time even when both endpoint weights occur in the same graph.
 
+For homogeneous antiferromagnets the threshold is sharp. We obtain an FPTAS at~$\beta=1/\beta_c$. For fixed~$\beta$ in the tree nonuniqueness region~$0<\beta<1/\beta_c$, no FPRAS exists unless~$\mathrm{RP}=\mathrm{NP}$~\cite{GSV,SlySun}. Jerrum and Sinclair~\cite{JS} gave an FPRAS for ferromagnets at all temperatures.
+
 \paragraph{The proof.}
 Insert one edge at a time. Each normalized insertion ratio is one plus the expected signed weight of a first hit on a frozen set. There are exponentially many such sets, but one ordered list of arrivals answers the first-hit question for all of them. We compress distributions on lists by comparing their answers on sets visited by a nonbacktracking walk.
 
 The exact calculation keeps a stack of vertices. A return can restart the computation and amplify errors by a factor~$(1-p)^{-1}$, where~$p$ is the retry probability. By counting departures at a fixed stack depth, Lemma~\ref{lem:occupation} bounds a moment of the product of these factors. A mean-square error bound at each compression then suffices.
 
-\paragraph{Below the threshold.}
+\paragraph{Inside the uniqueness interval.}
 For fixed~$0<\delta<1$ put~$b_\delta=(\Delta-\delta)/(\Delta-2+\delta)$. Zhang, Liang and Bai~\cite[Theorems~1 and~3]{ZLB} use correlation decay when~$\beta_e\in[1/b_\delta,b_\delta]$. For homogeneous interactions, Liu, Sinclair and Srivastava~\cite[Corollary~3]{LSS} use zero-freeness in the open uniqueness interval. Yin and Zhang~\cite[Theorem~1]{YZ} obtain an FPTAS with exponent independent of~$\Delta$ for~$\beta\in[1/b_\delta,b_\delta]$.
 
-\paragraph{Sampling and counting.}
-Jerrum and Sinclair~\cite{JS} gave an FPRAS for ferromagnetic Ising at all temperatures, and Randall and Wilson~\cite{RW} gave a polynomial-time sampler. At criticality, Glauber dynamics mixes in polynomial time for homogeneous Ising of either sign~\cite[Theorem~1.2]{CCYZ}. Prodromidis and Sly~\cite[Theorem~1.1]{PS} independently treated regular ferromagnets. See also the influence bounds of Bencs et al.~\cite[Theorem~10]{BGJ} and Pei~\cite[Theorem~1.1]{Pei}. On random regular graphs, critical ferromagnetic Glauber dynamics needs~$\Omega(\sqrt n)$ time with high probability at rate one per site~\cite[Corollary~1.3]{PS26}. Miao~\cite[Theorem~1.1]{M} gave an approximate sampler with near-linear expected work for~$1<\beta\le\beta_c$.
+\paragraph{Sampling.}
+Randall and Wilson~\cite{RW} gave a polynomial-time sampler for ferromagnetic Ising. At criticality, Glauber dynamics mixes in polynomial time for homogeneous Ising of either sign~\cite[Theorem~1.2]{CCYZ}. Prodromidis and Sly~\cite[Theorem~1.1]{PS} independently treated regular ferromagnets. See also the influence bounds of Bencs et al.~\cite[Theorem~10]{BGJ} and Pei~\cite[Theorem~1.1]{Pei}. On random regular graphs, critical ferromagnetic Glauber dynamics needs~$\Omega(\sqrt n)$ time with high probability at rate one per site~\cite[Corollary~1.3]{PS26}. Miao~\cite[Theorem~1.1]{M} gave an approximate sampler with near-linear expected work for~$1<\beta\le\beta_c$.
 
 \paragraph{Formalization.}
 The \href{https://github.com/KeShih/critical-counting/blob/a206ac22206248505561189c10c9eba3f3730944/paper/Critical_Ising_and_Hard_Core_Compact_Proof.pdf}{earlier proof} uses a cycle expansion. A \href{https://github.com/KeShih/critical-counting/blob/773238fe4edee117bda72a99f3db522bce01f7f0/lean/CriticalCounting/Walks/Cost/IsingPoly.lean\#L553-L559}{Lean~4 formalization} of the method below verifies the relative error and polynomial bit cost for the normalized model.
@@ -302,6 +304,11 @@ Xiaoyu Chen, Zongchen Chen, Yitong Yin and Xinyuan Zhang.
 \emph{Rapid mixing at the uniqueness threshold}.
 \href{https://arxiv.org/abs/2411.03413v3}{arXiv:2411.03413v3}, 2026.
 
+\bibitem{GSV}
+Andreas Galanis, Daniel \v{S}tefankovi\v{c} and Eric Vigoda.
+\href{https://doi.org/10.1017/S0963548315000401}{Inapproximability of the partition function for the antiferromagnetic Ising and hard-core models}.
+\emph{Combinatorics, Probability and Computing} 25, 500--559, 2016.
+
 \bibitem{JS}
 Mark Jerrum and Alistair Sinclair.
 \href{https://doi.org/10.1137/0222066}{Polynomial-time approximation algorithms for the Ising model}.
@@ -341,6 +348,11 @@ In \emph{SODA}, pp.~959--960, 1999.
 Shuai Shao and Ke Shi.
 \href{https://doi.org/10.4230/LIPIcs.ITCS.2026.114}{Zero-freeness is all you need: A Weitz-type FPTAS for the entire Lee--Yang zero-free region}.
 In \emph{ITCS}, LIPIcs~362, article~114, 2026.
+
+\bibitem{SlySun}
+Allan Sly and Nike Sun.
+\href{https://doi.org/10.1109/FOCS.2012.56}{The computational hardness of counting in two-spin models on~$d$-regular graphs}.
+In \emph{FOCS}, pp.~361--369, 2012.
 
 \bibitem{YZ}
 Yitong Yin and Xinyuan Zhang.
