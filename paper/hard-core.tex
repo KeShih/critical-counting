@@ -1,0 +1,1072 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1em}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage{tikz}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfstartview=Fit,pdftitle={A QPTAS for the Hard-Core Model at the Tree Uniqueness Threshold}}
+\usepackage{enumitem}
+\setlist[enumerate]{leftmargin=2em,itemsep=0.2em,topsep=0.35em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small A QPTAS for the hard-core model at the tree uniqueness threshold}
+\fancyhead[R]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\numberwithin{equation}{section}
+\hypersetup{bookmarksdepth=2}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\newcommand{\wh}{\widehat}
+\newcommand{\logoOpenAIPath}{(0.9284,0.5908) .. controls (0.9510,0.6589) and (0.9432,0.7335) .. (0.9069,0.7954) .. controls (0.8525,0.8901) and (0.7425,0.9391) .. (0.6357,0.9162) .. controls (0.5754,0.9833) and (0.4837,1.0132) .. (0.3955,0.9945) .. controls (0.3073,0.9759) and (0.2355,0.9114) .. (0.2075,0.8258) .. controls (0.1372,0.8113) and (0.0765,0.7673) .. (0.0410,0.7049) .. controls (-0.0140,0.6104) and (-0.0015,0.4903) .. (0.0719,0.4092) .. controls (0.0492,0.3412) and (0.0570,0.2665) .. (0.0932,0.2046) .. controls (0.1477,0.1099) and (0.2578,0.0609) .. (0.3646,0.0838) .. controls (0.4123,0.0302) and (0.4808,-0.0004) .. (0.5525,0.0000) .. controls (0.6619,-0.0001) and (0.7596,0.0710) .. (0.7930,0.1752) .. controls (0.8633,0.1897) and (0.9240,0.2337) .. (0.9596,0.2961) .. controls (1.0139,0.3905) and (1.0013,0.5098) .. (0.9284,0.5908) -- cycle (0.5525,0.0654) .. controls (0.5087,0.0654) and (0.4663,0.0807) .. (0.4326,0.1088) -- (0.4386,0.1122) -- (0.6377,0.2271) .. controls (0.6477,0.2330) and (0.6540,0.2438) .. (0.6540,0.2555) -- (0.6540,0.5362) -- (0.7382,0.4875) .. controls (0.7390,0.4871) and (0.7396,0.4863) .. (0.7398,0.4853) -- (0.7398,0.2527) .. controls (0.7395,0.1501) and (0.6551,0.0657) .. (0.5525,0.0655) -- cycle (0.1500,0.2373) .. controls (0.1280,0.2753) and (0.1201,0.3197) .. (0.1277,0.3629) -- (0.1336,0.3594) -- (0.3329,0.2444) .. controls (0.3429,0.2386) and (0.3554,0.2386) .. (0.3654,0.2444) -- (0.6089,0.3848) -- (0.6089,0.2876) .. controls (0.6088,0.2866) and (0.6083,0.2856) .. (0.6075,0.2850) -- (0.4058,0.1687) .. controls (0.3168,0.1175) and (0.2014,0.1484) .. (0.1500,0.2373) -- cycle (0.0975,0.6710) .. controls (0.1196,0.7092) and (0.1546,0.7383) .. (0.1961,0.7532) -- (0.1961,0.5167) .. controls (0.1959,0.5050) and (0.2021,0.4942) .. (0.2123,0.4885) -- (0.4545,0.3487) -- (0.3704,0.3000) .. controls (0.3694,0.2995) and (0.3683,0.2995) .. (0.3674,0.3000) -- (0.1661,0.4161) .. controls (0.0773,0.4676) and (0.0464,0.5830) .. (0.0975,0.6720) -- cycle (0.7890,0.5104) -- (0.5460,0.6515) -- (0.6300,0.7000) .. controls (0.6309,0.7005) and (0.6320,0.7005) .. (0.6329,0.7000) -- (0.8342,0.5837) .. controls (0.8969,0.5475) and (0.9332,0.4781) .. (0.9272,0.4059) .. controls (0.9212,0.3338) and (0.8738,0.2713) .. (0.8060,0.2460) -- (0.8060,0.4826) .. controls (0.8056,0.4942) and (0.7992,0.5047) .. (0.7890,0.5104) -- cycle (0.8728,0.6363) -- (0.8669,0.6399) -- (0.6680,0.7558) .. controls (0.6579,0.7617) and (0.6454,0.7617) .. (0.6353,0.7558) -- (0.3920,0.6154) -- (0.3920,0.7126) .. controls (0.3919,0.7136) and (0.3924,0.7146) .. (0.3932,0.7152) -- (0.5945,0.8313) .. controls (0.6573,0.8675) and (0.7358,0.8641) .. (0.7953,0.8226) .. controls (0.8548,0.7811) and (0.8851,0.7086) .. (0.8728,0.6371) -- cycle (0.3461,0.4640) -- (0.2619,0.5125) .. controls (0.2611,0.5130) and (0.2605,0.5139) .. (0.2604,0.5149) -- (0.2604,0.7469) .. controls (0.2604,0.8194) and (0.3026,0.8857) .. (0.3683,0.9164) .. controls (0.4340,0.9472) and (0.5119,0.9372) .. (0.5677,0.8908) -- (0.5618,0.8875) -- (0.3627,0.7725) .. controls (0.3526,0.7666) and (0.3464,0.7558) .. (0.3463,0.7442) -- cycle (0.3918,0.5626) -- (0.5003,0.6251) -- (0.6089,0.5626) -- (0.6089,0.4376) -- (0.5006,0.3751) -- (0.3920,0.4376) -- cycle;}
+\newcommand{\aiicon}[2]{%
+  \raisebox{-0.56ex}{\begin{tikzpicture}[x=2.6ex,y=2.6ex]\fill[#1,even odd rule] #2\end{tikzpicture}}%
+}
+\newcommand{\toolmarks}{%
+  \small\sffamily
+  \aiicon{black}{\logoOpenAIPath}\;GPT%
+}
+\fancypagestyle{opening}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancyfoot[C]{\toolmarks}%
+  \fancyfoot[R]{\small\thepage}%
+}
+\begin{document}
+\setlength{\abovedisplayskip}{.63em plus .2em minus .1em}
+\setlength{\belowdisplayskip}{.63em plus .2em minus .1em}
+\setlength{\abovedisplayshortskip}{.15em plus .1em}
+\setlength{\belowdisplayshortskip}{.45em plus .1em minus .1em}
+\thispagestyle{opening}
+
+\begin{center}
+  {\LARGE\bfseries A QPTAS for the Hard-Core Model\\[.2em] at the Tree Uniqueness Threshold\par}
+\end{center}
+
+\begin{abstract}
+We give a deterministic quasipolynomial-time approximation scheme for the hard-core partition function on graphs of bounded degree. The activity at each vertex may range independently from zero to the tree uniqueness threshold. At the threshold a common error in all child messages can persist to first order, with alternating sign. We keep the full depth of the recursion and approximate its messages by sums of functions of a few positions in the walk history. To find the coefficients we construct weighted samples of histories, fit the recursion backwards and check its residual on each level.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Let~$G=(V,E)$ be a simple graph on~$n\ge1$ vertices with maximum degree at most a fixed~$\Delta\ge3$. Give vertex~$v$ a nonnegative rational activity~$\lambda_v$. Write~$Z(G)$ for the hard-core partition function and~$\lambda_c$ for the critical activity on the infinite~$\Delta$-regular tree,
+\begin{equation*}
+ Z(G)=\sum_{I\text{ independent}}\prod_{v\in I}\lambda_v\,,
+ \qquad
+ \lambda_c=\frac{(\Delta-1)^{\Delta-1}}{(\Delta-2)^\Delta}\,.
+\end{equation*}
+
+\begin{theorem}\label{thm:main}
+Suppose~$0\le\lambda_v\le\lambda_c$ for every vertex~$v$. Given a rational~$0<\eps<1$, a deterministic algorithm returns~$\wh Z$ with
+\begin{equation*}
+ |\wh Z-Z(G)|\le\eps Z(G)
+\end{equation*}
+in time~$(n/\eps)^{\log^C(n/\eps)}$ after a linear scan of the input, where~$C=C(\Delta)$.
+\end{theorem}
+
+At the common activity~$\lambda_c$, Chen, Chen, Yin and Zhang~\cite[Theorem~6.4 and Section~7]{CCYZ} gave a deterministic algorithm running in time~$\exp(O(\sqrt n\log^2(n/\eps)))$ and asked about efficient deterministic counting at criticality. The earlier manuscript~\cite[Theorem~1]{fixed} gives a quasipolynomial bound at this common activity. Theorem~\ref{thm:main} allows critical, arbitrarily small and zero activities in the same graph, with a uniform time bound. Ju, Liu and Yin~\cite[Section~9]{JLY} discuss the remaining question of a deterministic polynomial-time scheme at the threshold.
+
+\paragraph{Below the threshold.}
+For each fixed subcritical activity and fixed~$\Delta$, Weitz~\cite[Corollary~2.8]{W} gives a fully polynomial-time approximation scheme. For fixed~$0<\delta<1$ and common activity~$0\le\lambda\le(1-\delta)\lambda_c$, Yin and Zhang~\cite[Theorem~1]{YZ} give such a scheme with exponent independent of~$\Delta$. We use their deterministic averaging rule. For activities that vary by vertex, Peters and Regts~\cite[Theorem~4.2]{PR} proved that the partition function has no zeros when each activity lies in a complex neighborhood of~$[0,(1-\delta)\lambda_c]$ depending only on~$\Delta$ and~$\delta$.
+
+\paragraph{Sampling and counting.}
+At critical activity, Chen, Chen, Yin and Zhang~\cite[Theorem~1.1]{CCYZ} proved polynomial mixing of Glauber dynamics. Chen and Jiang~\cite[Theorem~1.1]{CJ} improved the bound. Chen, Ju, Miao, Yin and Zhang~\cite[Condition~1 and Theorem~1.3]{CJMYZ} proved polynomial mixing for a broader class of critical antiferromagnetic two-spin systems. Ju, Liu and Yin~\cite[Theorems~1.3 and~2.6]{JLY} gave randomized sampling and counting algorithms in a window extending above~$\lambda_c$. At~$\lambda_c$ both run in polynomial time.
+
+\paragraph{Above the threshold.}
+For each fixed~$\Delta$, Sly~\cite{Sly} ruled out a fully polynomial-time randomized approximation scheme for common activities in a short interval just above~$\lambda_c$, unless~$\mathrm{RP}=\mathrm{NP}$. Galanis, \v{S}tefankovi\v{c} and Vigoda~\cite{GSV} and, independently, Sly and Sun~\cite{SlySun} proved this for every fixed~$\lambda>\lambda_c$.
+
+\paragraph{Why keep the whole walk?}
+Delete the vertices in order. Each ratio of consecutive partition functions is the reciprocal of a vacancy probability. To evaluate it, we follow a recursion that deletes the current vertex and the neighbors already tested. Two walks ending at the same vertex can leave different sets of vertices available.
+
+In a suitable coordinate the critical recursion sends a small error vector~$(u_1,\ldots,u_d)$ at its fixed point to~$-\sum_i u_i/d$ to first order, where~$d=\Delta-1$. The loss in squared error is the variance of the child errors. A common error can therefore travel many levels. We keep all the levels but represent a message at each one by a sum of functions that each inspect only polylogarithmically many positions in its history. Below the critical activity there is an additional loss. We use it to reduce the weight of the walk at that vertex.
+
+\paragraph{Two tasks.}
+Section~\ref{sec:hc} explains why orthogonal projection onto such functions would suffice if we could average over all histories. To compute the projections on a manageable sample, we generate representative histories in one forward pass. We then fit the messages backwards. An independent check of the recursion bounds the final error and tells us when to stop increasing the number of positions.
+
+It remains to show that a small number of positions suffices. In Section~\ref{sec:interval} we split a history into intervals. Given their endpoints, the interiors are independent until we impose the deletion rules. We bound the interactions among intervals by studying what happens when one more interval imposes its deletions. Section~\ref{sec:lift} makes this reduction precise.
+
+A long interval can delete many sites. The estimates on simple paths in Section~\ref{sec:geometry} and on squared errors in Section~\ref{sec:transport} let us sum the squares of the individual effects in Section~\ref{sec:single}. For the square of their sum, Section~\ref{sec:word} uses the sign reversal at criticality. The part that can travel furthest is also the part that cancels between successive steps.
+
+\section{Projecting the recursion onto functions of a few positions}\label{sec:hc}
+A vertex deletion gives one factor of the partition function. We express this factor in terms of the neighbors' vacancy probabilities. The same calculation at each neighbor gives a recursion in which a branch records both the vertices visited and the neighbors already tested. Our aim is to compute with many branches at once.
+
+\paragraph{Vacancies and angles.}
+Give each independent set probability proportional to its weight. At a vertex~$v$ write~$\lambda=\lambda_v$. For occupancy probability~$p$ and odds~$R=p/(1-p)$ use the angle
+\begin{equation*}
+ Y=\atanh\sqrt p=\asinh\sqrt R\,,\qquad 1-p=\sech^2Y\,.
+\end{equation*}
+This choice comes from the potential of Li, Lu and Yin~\cite[Section~3]{LLY} at~$(\beta,\gamma)=(0,1)$. For~$R>0$ the derivative~$dY/dR$ is half their potential. We follow the normalization of Sinclair, Srivastava, \v{S}tefankovi\v{c} and Yin~\cite[eq.~(10)]{SSSY}. An absent vertex has angle zero.
+
+The occupancy odds at~$v$ equal~$\lambda$ times the probability that all neighbors are vacant after deleting the vertex. Factor this joint probability by testing the neighbors in a fixed order, as in the self-avoiding walk recursion of Weitz~\cite[proof of Theorem~3.1, eq.~(2)]{W}. A child query deletes the parent and all earlier neighbors. Fix the order once at each vertex. In a directed query omit the incoming edge and keep slots even for erased neighbors.
+
+After the first descent the predecessor is absent, leaving~$d=\Delta-1$ ordered slots with missing ones padded by zero. A live query therefore has angle
+\begin{equation}\label{eq:map}
+ F(y)=\asinh\left(\sqrt\lambda\prod_{i=1}^d\sech y_i\right),\qquad
+ 0\le F(y)\le A_0=\asinh\sqrt{\lambda_c}<2\,.
+\end{equation}
+Only the top vertex can have~$\Delta$ children. Its inverse vacancy probability is
+\begin{equation*}
+ \frac{Z(G)}{Z(G-v)}=1+\lambda\prod_i\sech^2 y_i\,.
+\end{equation*}
+Delete the vertices in a fixed order. Multiplying these ratios gives~$Z(G)$ and requires at most~$n\Delta$ directed root queries.
+
+\paragraph{The critical estimate.}
+We write~$a\lesssim b$ for~$a\le C_\Delta b$. We measure errors in the child angles by their root mean square. This gives a bound even for predictions outside the interval of possible angles. Writing~$p_i=\tanh^2 y_i$ and~$D=\prod_i(1-p_i)^{-1}$ gives
+\begin{equation}\label{eq:derivative}
+ -\partial_i F=\tanh F\tanh y_i\,,\qquad
+ 1-d\norm{\nabla F}_2^2=\frac{D+\lambda(1-d\sum_i p_i)}{D+\lambda}\,.
+\end{equation}
+At~$\lambda_c$ the numerator vanishes with its gradient at~$p_i=1/d$. Its Hessian in~$p$ is~$D(uu^\top+\operatorname{diag}(u_i^2))\ge I$ with~$u_i=(1-p_i)^{-1}$. Write
+\begin{equation*}
+ y_*=\atanh(1/\sqrt d),\qquad
+ \rho_v=1-\lambda_v/\lambda_c,\qquad
+ \omega_v=1-\rho_v/32\,.
+\end{equation*}
+We omit the subscript at the current site. The numerator in~\eqref{eq:derivative} is the convex combination of the critical numerator and~$D$ with weights~$1-\rho,\rho$. Thus~$1-d\norm{\nabla F}_2^2\ge\rho/5$ everywhere. On~$[0,A_0]^d$, using~$|\tanh^2 y_i-1/d|\ge c_\Delta |y_i-y_*|$, we get the stronger bound
+\begin{equation}\label{eq:deficit}
+ 1-d\norm{\nabla F(y)}_2^2
+ \ge c_\Delta\left(\rho+\frac1d\sum_i(y_i-y_*)^2\right).
+\end{equation}
+At criticality,~$F(y_*,\ldots,y_*)=y_*$ and each partial derivative there is~$-1/d$. A common perturbation of the children therefore reverses sign and retains its size to first order. At every allowed activity, integration along a segment and Cauchy--Schwarz give
+\begin{equation}\label{eq:nonexpansion}
+ |F(y)-F(z)|^2\le \frac{\omega}{d}\sum_i |y_i-z_i|^2\qquad(y,z\in\mathbb R^d)\,.
+\end{equation}
+
+\paragraph{What happens to a nonconstant error?}
+On the angle box we can keep track of the loss in~\eqref{eq:nonexpansion}. Put~$a_i(y)=-d\partial_i F(y)$ and use~$\E_i$ for the average over slots. For two child tuples~$y,y'$ let
+\begin{equation}\label{eq:chords}
+ b_i=\int_0^1 a_i((1-t)y+ty')\,\dd t\,,\qquad
+ B_0^2=\rho+\E_i\big((y_i-y_*)^2+(y_i'-y_*)^2\big)\,.
+\end{equation}
+Jensen's inequality and~\eqref{eq:deficit} give~$\E_i b_i^2\le1-cB_0^2$, since the integral of a squared linear interpolation is at least one sixth the sum of the squared endpoints. Also~$|b_i-1|\lesssim B_0$ by smoothness near the critical tuple and boundedness elsewhere.
+
+Write~$u_i=y'_i-y_i$ and~$w=F(y)-F(y')=\E_i b_i u_i$. Completing the square gives
+\begin{equation}\label{eq:loss}
+ \E_i u_i^2-w^2=\E_i(u_i-b_i w)^2+(1-\E_i b_i^2)w^2
+ \gtrsim \Var_i u_i+B_0^2\E_i u_i^2\,.
+\end{equation}
+Indeed the two terms together control~$\E_i(u_i-w)^2\ge\Var_i u_i$, and Cauchy--Schwarz gives the last loss. Thus only a common error can persist near criticality. The estimate on trees in Section~\ref{sec:transport} will use the same identity for vectors.
+
+\paragraph{Histories.}
+The right side of~\eqref{eq:nonexpansion} suggests choosing a uniform slot and continuing with probability~$\omega$. This walk specifies the weights in our error estimates. The algorithm evaluates the required averages deterministically.
+
+A \emph{dart} is an oriented edge. Start a directed query at time zero, recording the incoming dart from the predecessor. Remove the earlier fixed deletions from the graph, except that we keep the predecessor as a permanently vacant site. A root already erased has value zero and needs no computation. The \emph{raw} walk chooses one of the~$d$ nonreverse slots uniformly, ignoring erasures and sending missing moves to an absorbing dummy. For the \emph{nominal} law~$\pi_t$ through time~$t$, make the same choice of slot and independently send the walk to the dummy with probability~$1-\omega_v$ on departure from~$v$. A history is \emph{live} if it avoids the dummy and each arriving vertex is still present. In testing this condition, every departure erases the current vertex and the neighbors in all slots preceding the chosen one. We use two further measures,
+\begin{equation*}
+  \mu_t=\ind_{\{\rm live\}}\,\pi_t,\qquad
+  \nu_t=\text{a finite weighted sample of live histories constructed below}.
+\end{equation*}
+Both have mass at most one. We integrate true errors against~$\mu_t$ and perform the computations on~$\nu_t$. At~$H=n+1$ no history is live. A function~$g$ of the next history pulls back through slot~$i$ to~$g_i$, with zero for a missing or erased slot. This pull uses the indicated slot without the extra random stop. The use of unnormalized mass gives
+\begin{equation}\label{eq:push}
+ \frac1d\sum_i\norm{\sqrt\omega\,g_i}_{2,\mu_t}^2=\norm{g}_{2,\mu_{t+1}}^2\,.
+\end{equation}
+On live histories let~$Y_t=F(y)$, where~$y_i$ are the pulls of~$Y_{t+1}$.
+
+\paragraph{Projection and residuals.}
+Write~$\mathcal T_t g=F(g_1,\ldots,g_d)$ on live histories. By~\eqref{eq:nonexpansion} and~\eqref{eq:push},~$\mathcal T_t$ is nonexpanding from~$L^2(\mu_{t+1})$ to~$L^2(\mu_t)$. Write~$\norm{\cdot}_t$ for the latter norm. Suppose for a moment that we can compute orthogonal projections~$P_t$ onto chosen spaces~$V_t$ in these true norms. Starting with zero at~$H$ and setting~$p_t=P_t\mathcal T_t p_{t+1}$ gives
+\begin{align*}
+ \norm{Y_t-p_t}_t^2
+ &=\operatorname{dist}(Y_t,V_t)^2+
+   \norm{P_t(\mathcal T_t Y_{t+1}-\mathcal T_t p_{t+1})}_t^2\\
+ &\le\operatorname{dist}(Y_t,V_t)^2+\norm{Y_{t+1}-p_{t+1}}_{t+1}^2\,.
+\end{align*}
+Thus the squared root error is bounded by the sum of the squared approximation errors.
+
+There are two tasks. We need spaces~$V_t$ with small approximation error, and we need a way to compute on them without summing over all histories. We use a projection on a finite sample for the second task. To check its accuracy we use the following bound, valid for any predictions~$\wh Y_t$ with~$\wh Y_H=0$,
+\begin{equation}\label{eq:recurerror}
+ |\wh Y_0-Y_0|\le\sum_{t<H}\norm{\wh Y_t-\mathcal T_t\wh Y_{t+1}}_t\,.
+\end{equation}
+Indeed insert~$\mathcal T_t\wh Y_{t+1}$ at each level, use nonexpansion and sum. The root measure is a point mass.
+
+\paragraph{Functions of a few positions.}
+A \emph{cylinder} of order at most~$h$ fixes the incoming darts at up to~$h$ specified positions of the walk. Its value is the indicator of these equalities. There are at most~$(\Delta(n+2))^{2h+2}$ such tests. The following proposition, proved in Sections~\ref{sec:interval}--\ref{sec:word}, allows us to approximate the angles by linear combinations of these tests. We will also use it for functions of the angles that arise when checking the residual.
+
+\begin{proposition}[Approximation on histories]\label{prop:forecast}
+Fix a complex neighborhood of~$[0,A_0]^d$. For~$0<s<1/2$ one can take~$h,\log B\le\poly_\Delta(1+\log((n+2)/s))$ so that for every analytic~$f$ bounded by one there, the readout~$f(y)$ has an approximant~$v_f$ satisfying
+\begin{equation*}
+ \norm{v_f-f(y)}_{2,\mu_t}\le s,\qquad
+ v_f=\sum_{\text{order}\le h} c_j\phi_j,\qquad \sum_j |c_j|\le B\,.
+\end{equation*}
+Here~$\phi_j$ are cylinders. The function~$f$ may depend on the terminal dart, with the same analytic bound for each dart. The bounds are uniform in the directed query and~$t$, with constants allowed to depend on the neighborhood. For a real readout take the real part of the approximant.
+\end{proposition}
+
+\subsection{Fitting the angles}\label{sec:fit}
+The proposition guarantees a good approximation without giving its coefficients. We learn them from the recursion, starting at the bottom. A trial uses cylinders of order~$h$ to predict the angles and order~$l\ge h$ to check the predictions. We first describe one trial with precision~$\tau<1/2$. Section~\ref{sec:stop} gives a stopping rule independent of the constants in Proposition~\ref{prop:forecast}.
+
+Let~$\Phi_t$ list all cylinders of order at most~$h$. Start with~$\wh Y_H=0$. At level~$t$ let~$q_i$ be the pull of~$\wh Y_{t+1}$ through slot~$i$. Evaluate~$F(q)$ on the sample~$\nu_t$ and round within~$\tau$ to give a response~$r_t$. Take
+\begin{equation}\label{eq:fit}
+ \wh Y_t=c^\top\Phi_t\,,\qquad
+ c=\arg\min_b\left\{\norm{b^\top\Phi_t-r_t}_{2,\nu_t}^2+2^{-2h}\norm b_2^2\right\}\,.
+\end{equation}
+This is the orthogonal projection of~$(r_t,0)$ onto the subspace of pairs~$(b^\top\Phi_t,2^{-h}b)$ in~$L^2(\nu_t)\oplus\mathbb R^{|\Phi_t|}$. The penalty makes the normal equations positive definite. Comparison with zero gives~$\norm c_2\le 3\cdot 2^h$. Thus~$\norm c_1\le A_h$, where we use~$A_j=3\cdot 2^j(\Delta(n+2))^{j+1}$.
+
+\paragraph{What the sample must preserve.}
+In checking a prediction we will encounter products of a cylinder on the present history and a cylinder pulled back through a slot~$i$. The latter checks whether slot~$i$ is available and imposes equalities on the darts. An equality on the new dart can be checked using the last dart and~$i$. Thus squaring an expression that uses only this slot still calls for just one availability test.
+
+For each~$t$ match under~$\nu_t$ the integral under~$\mu_t$ of every cylinder on up to~$4l$ positions, optionally times the indicator that a specified slot is available. We also allow a factor of modulus at most one depending on the last dart. Require additive error~$\zeta$ in each integral. If~$u$ is a linear combination of such tests on up to~$2l$ positions, with the same optional slot and sum of absolute coefficients at most~$R$, expansion of~$|u|^2$ gives
+\begin{equation}\label{eq:normtransfer}
+ \left|\norm u_{2,\mu_t}-\norm u_{2,\nu_t}\right|\le R\sqrt\zeta\,.
+\end{equation}
+
+\paragraph{Constructing the sample.}
+We use the averaging rule of Yin and Zhang~\cite[Algorithm~1 and Proposition~4]{YZ}. Their proof for scalar functions in~$L^2$ works in any Hilbert space.
+
+\begin{lemma}\label{lem:average}
+A finite mixture of vectors in the unit ball admits an average of~$M$ of its vectors, with repetitions, within~$M^{-1/2}$ of its mean. The Gram matrix and mixture weights suffice to find the average deterministically.
+\end{lemma}
+\begin{proof}
+Let~$m$ be the mean. Starting at~$s=0$, add~$v-m$ to~$s$ with~$v$ chosen to minimize~$\norm{s+v-m}^2$. Its minimum is at most its mixture average, which equals~$\norm s^2+\E\norm v^2-\norm m^2\le\norm s^2+1$. All comparisons use inner products. After~$M$ steps divide by~$M$.
+\end{proof}
+
+One forward pass generates samples at all levels. At each step keep the exact nominal mass of each real dart and a uniform list of~$M$ representative prefixes conditional on that dart, with repetitions. To advance, append the new dart and mix the lists according to the reverse transition probabilities, skipping zero masses. A dead prefix represents zero but retains its weight. Yin and Zhang~\cite[Section~2.2]{YZ} compute inner products by averaging over histories conditional on their endpoint. Here we compare two prefixes ending at the same dart by averaging over a common continuation.
+
+At time~$s$, all prefixes ending at the same dart have the same nominal law of the remaining suffix. For each live prefix~$P$ let~$D_P$ consist of the predecessor and all vertices erased before arrival at time~$s$. Represent~$P$ by a vector of functions of this common suffix. Index the coordinates by a final time~$s\le t\le H$, a cylinder on the prefix of order at most~$4l$ and a choice of either no slot or one slot at time~$t$. Each coordinate is the cylinder times the indicator that
+\begin{itemize}[leftmargin=1.5em,itemsep=.1em,topsep=.3em]
+\item all suffix moves through~$t$ are real and their arrivals avoid~$D_P$, and
+\item the requested final slot, if any, exists and its endpoint avoids~$D_P$.
+\end{itemize}
+A dead prefix has the zero vector. Use the average of the squared~$L^2$ norms over coordinates as squared norm. An inner product is computable by summing over coordinates. For each pair of prefixes run the nominal Markov chain with their two forbidden sets united and test the requested slot at the end. This calculation ignores conflicts created by the suffix itself.
+
+Those conflicts depend only on the suffix and its starting dart. Consequently each desired test, including liveness, is one coordinate times a common function of the suffix of modulus at most one. Split its prescribed positions at~$s$ to obtain that coordinate. If~$J_0$ bounds the number of coordinates, Lemma~\ref{lem:average} and Cauchy--Schwarz bound the change of each integral by~$\sqrt{J_0/M}$ per compression, averaged over the exact current dart masses. Comparing successive compressed prefixes with exact continuations gives total error at most~$\zeta$ for
+\begin{equation*}
+ J_0=(H+1)(d+1)(\Delta(n+2))^{8l+2}\,,\qquad M=\left\lceil(H+1)^2 J_0/\zeta^2\right\rceil\,.
+\end{equation*}
+After each compression record the live part, with its unconditional weights, as~$\nu_s$. Keep the entire list for the next step.
+
+\subsection{Checking the recursion}\label{sec:consistency}
+At a given level write~$p=\wh Y_t$ and let~$q_i$ be the fitted child values. The sample preserves norms of products of cylinders. The residual~$p-F(q)$ is nonlinear and the predictions can be large. We reduce the check to products of two linear forms by evaluating the equation~$\sinh p=\sqrt\lambda\prod_i\sech q_i$ one multiplication at a time.
+
+\paragraph{A polynomial equation.}
+Put~$\xi=\tau/(8\Delta)$. Choose the least~$m\ge4$ with~$4(2/3)^m\le\xi$ and write
+\begin{equation*}
+ J=2m+1\,,\qquad C(x)=\sum_{j=0}^m\frac{x^{2j}}{(2j)!}\,,\qquad
+ S(x)=\sum_{j=0}^m\frac{x^{2j+1}}{(2j+1)!}\,.
+\end{equation*}
+Then~$|1/C(x)-\sech x|\le\xi$ on the real line and~$|S(x)-\sinh x|\le\xi$ on~$[-2,2]$. Indeed on~$|x|\le m/2$ the two series tails are bounded by~$2(e/4)^{2m+2}$ using~$k!\ge(k/e)^k$. Outside that interval~$C(x)\ge C(m/2)\ge e^{m/2}/4$.
+
+Using~$O(\log(1/\xi))$ fractional bits, choose a dyadic~$b_0\in[0,\sqrt\lambda]$ within~$\xi$ of~$\sqrt\lambda$ at each terminal dart. The solution~$z$ of~$S(z)=b_0\prod_i C(q_i)^{-1}$ belongs to~$[0,2]$. Since~$S'\ge1$, we have~$|z-F(q)|\le(2d+2)\xi\le\tau/4$. Bisection to within~$\tau/2$ supplies the rounded response in~\eqref{eq:fit}.
+
+\paragraph{Linear checks.}
+Introduce partial products~$b_i$ intended to satisfy~$C(q_i)b_i=b_{i-1}$, and impose~$S(p)=b_d$. To evaluate these equations by Horner's rule take~$x=(q_1,\ldots,q_d,p)$. Set~$u_{i,0}=b_{i-1}$ and~$u_{i,J}=\ind_{\{i=d+1\}}$. For~$1\le i\le d+1$ and~$0\le j<J$ form
+\begin{equation}\label{eq:witness}
+ E_{i,j}=u_{i,j}-\frac{x_i}{j+1}u_{i,j+1}-
+ \begin{cases}
+ b_i\ind_{\{j\ {\rm even}\}}& i\le d\,,\\
+ \ind_{\{j\ {\rm odd}\}}& i=d+1\,.
+ \end{cases}
+\end{equation}
+The predictions are fixed. The unknowns~$b_1,\ldots,b_d$ and the intermediate~$u_{i,j}$ are linear combinations of the current order-$l$ cylinders. Each equation uses at most one pulled slot.
+
+For either measure~$\nu_t$ or~$\mu_t$, using its~$L^2$ norm throughout, we claim
+\begin{equation}\label{eq:test}
+ \norm{p-F(q)}_2\le\tau+4\Delta J^2\max_{i,j}\norm{E_{i,j}}_2\,.
+\end{equation}
+Multiply~\eqref{eq:witness} by~$x_i^j/j!$ and sum over~$j$. The intermediate terms cancel, leaving~$b_{i-1}-C(q_i)b_i$ in the first~$d$ rows and~$b_d-S(p)$ in the last. For~$j<J$ we have~$|x|^j/j!\le2 C(x)$, by comparing each odd term with its two even neighbors. Divide each row by~$C(x_i)\ge1$ and substitute successively. This gives
+\begin{equation*}
+ \left\|\frac{S(p)-S(z)}{C(p)}\right\|_2\le 2\Delta J\max_{i,j}\norm{E_{i,j}}_2\,.
+\end{equation*}
+For every odd~$k$, the difference~$p^k-z^k$ has the sign of~$p-z$ and magnitude at least~$|p-z|\,|p|^{k-1}/2$. For equal signs factor the difference, and for opposite signs use the larger absolute value. Summing gives~$|S(p)-S(z)|\ge |p-z|C(p)/(2J)$ on the whole real line, proving~\eqref{eq:test}.
+
+\subsection{Choosing the orders}\label{sec:stop}
+We can now try successive orders and stop as soon as the computed residuals imply the requested accuracy. The approximation result will bound the number of trials.
+
+\paragraph{Precision.}
+Round the rational tolerance~$\eps$ down to a power of two within a factor of four using the bit lengths of its numerator and denominator. Approximate each~$\lambda_v=a/b$ from below within~$\eps/(64n)$. For~$k=\lceil\log_2(1024n/\eps)\rceil$ and~$u=2^{\max(0,\operatorname{bitlength}(b)-k)}$, use~$\lfloor a/u\rfloor/\lceil b/u\rceil$. This takes a linear scan since~$a/b\le4$, with loss at most~$5u/b$ if~$u>1$. The log partition function changes by at most~$\eps/64$ since~$\partial_{\lambda_v}\log Z(G)=Z(G-N[v])/Z(G)\le1$, where~$N[v]$ is the closed neighborhood. From now on use these rounded inputs.
+
+\paragraph{The algorithm.}
+Try~$l=1,2,4,\ldots$, and at each~$l$ try~$h=1,\ldots,l$. Set
+\begin{equation*}
+ \theta=\frac{\eps}{16\Delta(n+2)^2}\,,\qquad
+ \tau=\frac{\theta^2}{h+1}\,,\qquad R=4(1+A_l)^2\,,\qquad \zeta=(\tau/R)^2\,.
+\end{equation*}
+For every directed query construct the samples and fit~\eqref{eq:fit} backwards. At each level, with~$c'$ the coefficients of all auxiliary functions in~\eqref{eq:witness}, compute
+\begin{equation}\label{eq:verifyfit}
+ \sigma^2=\min_{c'}\left\{\sum_{i,j}\norm{E_{i,j}}_{2,\nu_t}^2+2^{-2l}\norm{c'}_2^2\right\}\,.
+\end{equation}
+This is a second positive definite solve. Accept if at every level of every query
+\begin{equation}\label{eq:accept}
+ \tau+4\Delta J^2(\sigma+\tau)\le\theta\,.
+\end{equation}
+This comparison is rational after isolating~$\sigma$, checking the sign and squaring. On acceptance~$\sigma\le1$, so each auxiliary coefficient sum is at most~$A_l$. The same holds for the predictions and for~$b_0$, which depends only on the last dart. Thus each~$E_{i,j}$ has coefficient sum at most~$R$ in the tests of~\eqref{eq:normtransfer}. Its true norm is at most~$\sigma+\tau$, so~\eqref{eq:test} gives true residual at most~$\theta$.
+
+By~\eqref{eq:recurerror} each root error is at most~$H\theta$. Project the answers onto~$[0,2]$. Compute each top ratio to within~$\theta$ using~$1/C$ for~$\sech$ and rounding within~$\theta/2$, then project onto~$[1,1+\lambda]$. The substitution costs at most~$8\Delta\xi\le\theta/2$. Each partial derivative of the log ratio has modulus at most two. Thus multiplying the ratios costs log error at most~$n(2\Delta H+1)\theta\le\eps/2$. Including the input scan gives relative error at most~$\eps$, since~$e^{33\eps/64}\le1+\eps$.
+
+\paragraph{Why small orders suffice.}
+Let~$L_*=1+\log((n+2)/\eps)$. We use Proposition~\ref{prop:forecast} twice, first for the angles and then for the intermediate values in the polynomial checks. All functions used below are analytic and uniformly bounded on a fixed complex neighborhood of the real box, so we may rescale them to apply the proposition.
+
+Choose~$h$ polynomially large in~$L_*$ so that each~$Y_t$ has an order-$h$ approximation~$p_t^0$ of true error at most~$\tau$ and coefficient sum at most~$2^h\tau$. This is possible since~$\log(1/\tau)=O_\Delta(L_*+\log(h+1))$. Take~$p_H^0=0$. The pulls~$q_i^0$ of~$p_{t+1}^0$ have true errors at most~$\sqrt{2d}\,\tau$ by~\eqref{eq:push}.
+
+At the true angles use~$b_i^0=\sqrt\lambda\prod_{j\le i}\sech y_j$ and evaluate~\eqref{eq:witness} backwards from~$J$ to~$1$ with~$x=(y,F(y))$. Then~$b_d^0=\sinh F(y)$, so only the checks at~$j=0$ can have error, of size~$O_\Delta(\tau)$ by the series bounds and rounding of~$b_0$. These intermediate functions are uniformly bounded on a common complex neighborhood, since the factors in~$F$ are analytic there and the Horner tails have coefficients bounded by~$j!/(j+k)!\le1/k!$.
+
+Now choose~$l\ge h$, still polynomial in~$L_*$, so that each auxiliary function has an approximation of true error at most~$\tau/(1+A_h)$ and coefficient sum at most~$2^l\tau$. The required precision depends on the already fixed~$h$. For any inputs~$p,q_i$ of the form used in the check, with coefficient sums at most~$A_h$ and true errors at most~$b$ against~$F(y),y_i$, these auxiliary approximations give
+\begin{equation}\label{eq:smallchecks}
+ \max_{i,j}\max_{\kappa\in\{\mu_t,\nu_t\}}\norm{E_{i,j}}_{2,\kappa}=O_\Delta(\tau+b)\,.
+\end{equation}
+Indeed first replace the auxiliary approximations by their true values in the live norm. The precision covers multiplication by~$x_i$ since~$|x_i|\le A_h$. Then replace the inputs, using the bounded true intermediate values. Finally transfer the norm of the original expression by~\eqref{eq:normtransfer}. In particular, applying~\eqref{eq:test} to the reference predictions gives~$\norm{p_t^0-F(q^0)}_{2,\nu_t}=O_\Delta(J^2\tau)$.
+
+To compare the fit with this reference put~$a_t=\norm{\wh Y_t-p_t^0}_{2,\mu_t}$. By the projection interpretation of~\eqref{eq:fit}, the distance from~$(\wh Y_t,2^{-h}c)$ to the reference pair~$(p_t^0,2^{-h}c^0)$ is at most the distance from~$(r_t,0)$ to that pair. Here~$c^0$ are the reference coefficients and~$2^{-h}\norm{c^0}_2\le\tau$. Hence
+\begin{align*}
+ a_t&\le\norm{r_t-p_t^0}_{2,\nu_t}+2\tau\\
+ &\le\left(\frac1d\sum_i\norm{\sqrt\omega\,(q_i-q_i^0)}_{2,\nu_t}^2\right)^{1/2}
+       +O_\Delta(J^2\tau)
+ \le a_{t+1}+O_\Delta(J^2\tau)\,.
+\end{align*}
+Here we used~\eqref{eq:normtransfer} twice, then~\eqref{eq:push}, with~\eqref{eq:nonexpansion} for the middle inequality. Since~$a_H=0$, the actual predictions and their pulls qualify in~\eqref{eq:smallchecks} with~$b=O_\Delta((H+1)J^2\tau)$. Comparing~\eqref{eq:verifyfit} with the~$O_\Delta(J)$ auxiliary approximations, each of penalty at most~$\tau^2$, gives~$\sigma=O_\Delta((H+1)J^3\tau)$. As~$J=O_\Delta(L_*+\log(h+1))$ and~$\tau=\theta^2/(h+1)$, a sufficiently large polynomial choice of~$h$, followed by~$l$ rounded up to a power of two, ensures~\eqref{eq:accept}.
+
+\paragraph{Bit complexity.}
+Up to that trial the number of enumerated cylinders and coordinates, sample size, matrix dimensions, reciprocal tolerances and number of operations are all at most~$\exp(\poly_\Delta(L_*))$. The nominal transition probabilities have a common denominator~$B_*$ of polynomial bit length, for example~$d$ times the product of the denominators of the~$\omega_v$. At step~$s$ the exact dart masses have denominator dividing~$B_*^s$. Compressing to uniform lists thus gives unconditional weights with denominator dividing~$M B_*^s$. Markov products, mixture weights and Gram comparisons use polynomially many bits in the listed sizes. The same holds for the linear solves by clearing denominators, bounding minors and using reduced fractions in elimination. Rounding the response anew at every level prevents bit lengths from accumulating. All polynomial evaluations, bisections and the final product fit the same bound. This proves Theorem~\ref{thm:main} given Proposition~\ref{prop:forecast}.
+
+\section{Keeping few positions of a history}\label{sec:interval}
+We now prove Proposition~\ref{prop:forecast}. View the history as a sequence of intervals of equal length. At a fixed scale, conditional on the endpoints of the intervals, their interiors are independent under~$\pi_t$. Conditioning on survival could destroy this independence. We therefore extend the readout by zero to dead histories and work on the entire nominal space. We will show that a good approximation at one scale needs only a few intervals at a time. Applying this at successive scales leaves only a few individual darts.
+
+Throughout the proof let~$L=\lceil C_\Delta+\log((n+2)/s)\rceil$, with the constant sufficiently large. Write~$P$ for a positive polynomial bound in~$L$ which may increase between uses. Its exponents can depend on~$\Delta$, fixed analytic domains and the fixed polynomial hypotheses of a lemma. Write~$a\preceq b$ for~$a\le P b$. All path probabilities below keep their original mass on survival.
+
+\paragraph{The estimate on erasures.}
+An interval affects the final query through the vertices it erases. We measure how easily another walk can reach a list~$D$ of such vertices. For a list or a nonnegative vertex weight put
+\begin{equation}\label{eq:green}
+ G_j(x,y)=\sum_{\substack{\pi:x\to y\ \text{simple}\\|\pi|=j}} d^{-j}\,,\qquad
+ G=\sum_{j\ge0}G_j,\qquad b(D)=\max_x(GD)(x)\,.
+\end{equation}
+The sum includes the path of length zero. We call~$b(D)$ the accessibility of~$D$. From now on~$G$ denotes this path matrix, with a subscript for a specified graph or range of lengths. Keep the initial predecessor in that graph as a permanently vacant site. We call a path segment together with its erasures a \emph{word}. Each word starts on a prescribed incoming dart and follows the ordered deletion rule for a prescribed number of departures. Its erasures~$D_j$ comprise the departing vertices and their earlier neighbors. Its list~$A_j$ comprises the closed neighborhoods of its vertices, including the predecessor and last vertex. We count multiplicities in lists and take ordinary unions of erasures. A word is \emph{internally live} if it has no missing move and no forbidden arrival when tested against its own initial predecessor and its own earlier erasures. We impose the erasures of other words separately.
+
+Adding the erasures of one word changes the angle at a test vertex. The next lemma controls the part of this change that depends jointly on many words. Here and below~$\partial_Q$ denotes a finite difference in a set of words, and~$\E_Q$ integrates their independent randomness.
+
+\begin{lemma}[Mixed erasures]\label{lem:mixed}
+Let~$m\le2(n+2)$ independent words be internally live, each with density at most~$e^{2L^2}$ relative to its nominal walk. Suppose~$b(A_j)\le P$ surely and~$b(\sum_j\E A_j)\le P$. Fix a vacancy set~$D$ containing their initial predecessors with~$b(D)\le P$. Let~$f_D(T)$ be a bounded analytic function of a fixed number of directed angles after erasing~$D\cup\bigcup_{j\in T}D_j$. Each angle may have its own bounded number of additional fixed deletions, including its predecessor. Deleted sites have angle zero. For~$|f|\le1$ on a fixed neighborhood of the angle box and~$R=L$,
+\begin{equation}\label{eq:mixed}
+ \sum_{|Q|=R}\E|\partial_Q f_D(\varnothing)|^2\le P^R,\qquad
+ \partial_Q f_D(T)=\sum_{I\subseteq Q}(-1)^{|Q|-|I|}f_D(T\cup I)\,.
+\end{equation}
+\end{lemma}
+Section~\ref{sec:lift} reduces this lemma to the effect of adding one more word. We also use Lemma~\ref{lem:green} below. It says in particular that, except on mass~$e^{-L^4}$, a nominal walk stopped before a repeat or death has~$b(A)\le P_0$ for a fixed polynomial~$P_0$.
+
+\paragraph{The projections.}
+Work throughout with the zero extension in~$L^2(\pi_t)$. Restricting any resulting approximation to live paths can only decrease the squared error. Pad to a power of two by repeating the terminal state without further erasures. Depth zero is immediate. For a dyadic interval~$I$ of at least two steps, let~$E_I$ integrate out the strict interior given all other states under the nominal law. Nested projections commute by the tower property. For disjoint interiors the Markov property gives conditional independence given the exterior, so these projections commute as well.
+
+In the simultaneous orthogonal decomposition, call~$I$ active where~$E_I$ acts by zero. For a set~$A$ of active intervals the corresponding projection is
+\begin{equation*}
+ \Pi_A=\prod_{I\in A}(1-E_I)\prod_{I\notin A}E_I\,.
+\end{equation*}
+A nonzero component requires~$A$ to be closed under taking ancestors. The product of the inactive projections removes all maximal inactive interiors. What remains is determined by the two endpoints of the padded history and the midpoint of each active interval. For an active set~$A$ the projection has sup norm at most~$2^{|A|}$ as an operator, by expanding the factors~$1-E_I$. Hence it suffices to bound by~$e^{-5L}$ the squared mass with more than~$P$ active intervals at any one scale. Keeping the components that meet this bound at every scale loses at most~$O(L)e^{-5L}$ in squared norm and keeps~$O(LP)$ positions. Tabulating each projection on these positions and summing over at most~$(2n+4)^{O(1+LP)}$ possible active sets gives the coefficient bound. This is a complex-linear projection preserving real functions.
+
+\paragraph{One scale.}
+Condition on the darts at the endpoints of all intervals at the scale. An interval includes the departures from its left endpoint up to, but excluding, its right endpoint. Truncate the last word at the true final arrival and omit fully padded intervals. The word interiors are independent. On this product space the number of active intervals is the degree in the orthogonal expansion into functions centered in each of their participating coordinates. Indeed the projections for this scale integrate out precisely those coordinates. We need a bound on the squared tail of this expansion averaged over the endpoints.
+
+Call the whole path good if it is live and~$b(A)\le P_0$. Drop endpoint data if any transition between consecutive endpoints has probability below~$e^{-L^2}$ or if the conditional probability of a good path is below~$e^{-L^2}$. The first loss is at most~$O_\Delta((n+2)^2e^{-L^2})$ by summing over intervals and possible right endpoints. The second costs at most~$e^{-L^2}+e^{-L^4}$ in original squared norm by the path bound. We may now assume the terminal dart is real.
+
+A word passes if it is internally live and~$b(A_j)\le P_0$. Every word on a good path passes. Each conditional pass probability therefore exceeds or equals~$e^{-L^2}$. Conditioning the words separately on passing gives independent words with densities at most~$e^{2L^2}$ relative to their nominal walks. A good full path still has probability at least~$e^{-L^2}$ under this product. In particular the set of prescribed initial predecessors has accessibility at most~$P_0$.
+
+For each~$x$, under this product the variables~$T_j=G(x,A_j)/P_0$ lie in~$[0,1]$ and sum to at most an absolute constant on good paths, since the intervals overlap only at their ends and initial predecessors. Bounding each exponential by its chord gives
+\begin{equation*}
+ e^{-L^2-O(1)}\le\E e^{-\sum_j T_j}\le
+ e^{-(1-e^{-1})\sum_j\E T_j}\,,\qquad
+ \E e^{\sum_j T_j}\le e^{(e-1)\sum_j\E T_j}\,.
+\end{equation*}
+The first inequality gives~$b(\sum_j\E A_j)\le P$. The second and a union bound over~$x$ give~$b(\bigcup_j D_j)\le P$ except on mass~$e^{-L^4}$ for a larger polynomial.
+
+\paragraph{Two choices for each interval.}
+Draw two independent interiors for each interval under its original conditional law given the endpoints. Choose between them by fair independent signs. For the moment ignore conflicts between words. Replace each failed candidate by an independent sample from its passing law, keeping the original for the legality test below. Using the selected replacements, evaluate a function~$g$ of the signs by imposing the union of the erasures and the fixed initial predecessors. For each child of the terminal vertex also erase that vertex and its earlier neighbors. Evaluate the given analytic function on these child angles, with zero angles for missing slots. On a live selection of passing words this agrees with the desired value, since each later initial predecessor is already an earlier departing vertex.
+
+Let~$\Delta_Q$ apply a flip minus the identity successively in the signs in~$Q$. Write~$\wh g(A)$ for the Fourier coefficient on the product of signs indexed by~$A$. Each flip difference multiplies such a product by~$-2$ if its index is present and kills it otherwise. Parseval gives, averaging also over the sampled pairs,
+\begin{equation}\label{eq:swaps}
+ 4^R\E\sum_A\binom{|A|}{R}|\wh g(A)|^2
+ =\sum_{|Q|=R}\E|\Delta_Qg|^2
+ \le 4^R P^R+(16(m+1))^R e^{-L^4}\,.
+\end{equation}
+For the inequality, a replacement between sets~$a,b$ of erasures is the difference of two additions. With all other erasures~$U$ fixed, write
+\begin{equation*}
+ g(U\cup a)-g(U\cup b)
+ =[g(U\cup a\cup b)-g(U\cup b)]-[g(U\cup a\cup b)-g(U\cup a)]\,.
+\end{equation*}
+Expanding in~$R$ coordinates and applying Cauchy--Schwarz costs~$4^R$ in the squared bound. Each orientation gives the same distribution of one complete base of passing words and independent additions in~$Q$. Hence we can average over this base \emph{outside} the sum over~$Q$. Include its erasures in~$D$ and apply Lemma~\ref{lem:mixed} to an independent family. On the exceptional bases use~$|\partial_Q f|\le2^R$. Since~$\binom{k}{R}\ge(k/R)^R$ for~$k\ge R=L$, the Fourier truncation~$g_{\le k}$ has mean squared error at most~$e^{-10L}$ for polynomially large~$k$.
+
+\paragraph{Restoring legality.}
+Let~$\mathcal A$ require all the original selected words to pass and the whole history to be live. Each test involves at most two signs, since a conflict involves an erasure and a later arrival, including the terminal arrival. After fixing the candidate pairs, inspect the remaining signs of an undecided test. They violate it with conditional probability at least~$1/4$. Stop on failure or when all tests are decided. Truncating this decision tree after~$j$ tests gives a Boolean function~$H_j$ of degree at most~$2j$ with error probability at most~$(3/4)^j$. Since~$|g|,|H_j|\le1$,
+\begin{equation*}
+ \E|\mathcal A g-H_j g_{\le k}|^2\le2(3/4)^j+2e^{-10L}\,.
+\end{equation*}
+Here~$\mathcal A g$ is a function of the selected original interiors alone, with the dummy cases set to zero.
+
+To return to the product of interiors, take an orthonormal basis of centered functions on each coordinate. On two independent draws the average and half-difference of these functions have mean zero, covariance~$I/2$ each and zero cross covariance. Tensoring shows that squared mass of degree~$a$ spreads over sign degrees as~$\operatorname{Bin}(a,1/2)$, without cross terms after averaging the pairs. At least half the mass above~$2(k+2j)$ therefore reaches sign degrees above~$k+2j$. Taking~$j$ a sufficiently large multiple of~$L$ and including the discarded masses gives the required~$e^{-5L}$ bound at this scale. The additional loss on live paths failing a local test is at most~$e^{-L^4}$ since all good paths pass. Summing over the scales and restricting to live histories proves Proposition~\ref{prop:forecast} subject to the stated lemmas.
+
+\section{Geometry of simple paths}\label{sec:geometry}
+Bencs et al.~\cite[Theorem~1]{BGJ} bound the expected time to the first repeat of a nonbacktracking walk on connected graphs of bounded degree and minimum degree at least three. Here a missing slot kills the walk. We count visits to an arbitrary set before a repeat, which will control the largest entries of a Green row.
+
+We need two facts about the path matrix. A row has a small squared sum, and a typical simple path can be divided into few intervals that are hard to reach except near a short subinterval. All estimates hold on arbitrary induced subgraphs. We write~$G_I$ for a sum over lengths in~$I$, and~$G(x,A)$ for the sum over a list.
+
+\begin{lemma}\label{lem:green}
+Put~$\ell=\log(2n+2)$. For~$r\ge1$,
+\begin{equation}\label{eq:bubble}
+ \sum_y G(x,y)^2\lesssim\ell,\qquad G_{\ge r}(x,y)\lesssim\ell/r,\qquad
+ GG_{\le r}\lesssim(r+1)\ell G
+\end{equation}
+entrywise. For a raw nonreversing walk stopped before death or the first repeat, the list~$A$ of closed neighborhoods satisfies~$b(A)\le P_0$ except on mass~$e^{-L^4}$.
+\end{lemma}
+\begin{proof}
+Trace the walk on any~$m$ sites, ignoring repetitions elsewhere. At a visited site the port transition is~$C=(\mathbf1\mathbf1^\top-I)/d$ on its~$\Delta$ ports. Excursions to the next trace arrival have a symmetric substochastic matrix~$R$ by path reversal. Missing mass is death. Stop the trace at death or at its first repeated site. On reaching the~$i$th visit before this stop, let~$p_i$ be the conditional probability of failure in the next~$l=\lceil\sqrt m\rceil$ trace steps. Condition only on the prefix through that visit.
+
+For a realized trace display the~$k$ distinct visits before failure. This display serves to count possible continuations from the individual prefixes. At every internal displayed site start one unit of mass at each nonincoming departure port. Stop each trial when it returns to the display, repeats a trace site, dies or takes~$l$ trace steps. If~$b_0$ marks the launch ports and~$D$ projects off the display, the arrival masses ignoring repeats satisfy
+\begin{equation*}
+ a_1=b_0R,\qquad a_{j+1}=a_jDCR,\qquad
+ \sum_{j\le l}a_j=\left(b_0+\sum_{j<l}a_jDC\right)R\le\mathbf1^\top\,.
+\end{equation*}
+Indeed~$C$ preserves the ports off the display. Inductively~$\sum_{j<l}a_jDC\le\mathbf1^\top D$, whose support is disjoint from that of~$b_0$. Thus the surviving mass at the cutoff is at most~$\Delta m/l$ by monotonicity. Discard returns to endpoints or to originally incoming ports, of mass at most~$2\Delta+k$. For every remaining return, both endpoint ports are nonincoming ports at internal displayed sites. The intermediate trace sites are distinct and outside the display. Reversal therefore gives another allowed trial of the same mass. At least half the remaining return mass goes to an earlier or equal site and forces failure relative to the prefix at launch. Death and internal trial repeats also force failure. Without the extra stop on hitting the display, the~$d$ possible launch ports at site~$i$ together assign mass~$d p_i$ to failures in the next~$l$ steps. This bounds the mass of the failures just counted. Hence
+\begin{equation*}
+ 2d\sum_{i=1}^k p_i\ge d(k-2)-2\Delta-k-\Delta m/l\,.
+\end{equation*}
+Taking expectations gives~$\E\sum_{i=1}^k p_i\le l$ since the first failure belongs to at most~$l$ forward windows. Hence~$\E k\lesssim\sqrt m$. Allowing every initial edge with weight~$1/d$ costs a constant. This bounds the sum of the~$m$ largest entries of a Green row by~$C\sqrt m$, so entry~$m$ in decreasing order is~$O(m^{-1/2})$. Summing squares proves the first bound.
+
+Cut each path of length in~$[r,2r]$ at~$\Omega(r)$ interior positions with both arms of length in~$[r/4,2r]$, for~$r\ge4$. With~$B_r=G_{[r/4,2r]}$ we obtain
+\begin{equation}\label{eq:cut}
+ G_{[r,2r]}\lesssim r^{-1} B_r^2\,.
+\end{equation}
+Cauchy--Schwarz and dyadic summation give the second assertion. For the third, take two paths from~$x,y$ to a common endpoint and split at the first point of the~$x$ path on the~$y$ path. The resulting simple path from~$x$ to~$y$ has at most~$r+1$ split positions within~$r$ of~$y$. The discarded tails cost at most~$C\ell$ by the first assertion. If both lengths are capped at~$r$, the resulting path has length at most~$2r$.
+
+Charge each visit to~$z$ the value~$G(y,N[z])$. For fixed~$y$ its expected total from~$x$ is bounded by~$\sum_zG(x,z)G(y,N[z])\lesssim\ell$ by bounded degree and Cauchy--Schwarz. After each increase of twice this bound restart the estimate, dropping earlier restrictions. The overshoot is bounded. Each additional increase costs probability at most~$1/2$. Take a union over~$y$. We will use the same argument for any nonnegative charge~$q$ with~$\max_x(Gq)(x)\le P$. Its sum along a simple path is polynomially bounded except on mass~$e^{-c_0L^4}$ for any fixed~$c_0$, with the polynomial chosen accordingly.
+\end{proof}
+
+We next group the vertices along one path. For most paths only a short consecutive part of each group can be easy to reach from any given site. In Section~\ref{sec:single} this lets us use a common recursion for an entire group until the walk approaches it.
+
+\begin{lemma}\label{lem:pieces}
+For any inverse polynomial~$\epsilon_0$ in~$L$, except on raw mass~$e^{-L^4}$ at each length, a simple word~$(X_i)$ admits a partition into at most~$P$ intervals~$I$. For each~$y$ one can remove a subinterval~$J\subseteq I$ of~$O_\Delta(L)$ indices so that
+\begin{equation}\label{eq:partition}
+ G(y,N_{I\setminus J})\le\epsilon_0,\qquad N_i=N[X_i],\qquad N_K=(N_i)_{i\in K}\,.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Failure probabilities.}
+At a prefix through~$X_i$ let~$r_i(w)$ be the conditional probability of death or a repeated vertex in the next~$w$ raw steps. Write~$r_i^\pi(w)$ for the same probability including nominal stops. Continue the probe even beyond the recorded endpoint, testing repeats against~$X_0,\ldots,X_i$ and the probe itself. Keep the incoming edge at every positive time. At the initial site we may take a uniform first step among the~$\Delta$ slots, at a constant cost in path weights. Let~$w_i^2=\prod_{j<i}\omega_{X_j}$. Except on raw mass~$e^{-2L^4}$, in both directions along the path,
+\begin{align}
+ \sum_i r_i(w)&\preceq w\,,\label{eq:hazard}\\
+ \sum_i w_i^2 r_i^\pi(w)&\preceq w\,.\label{eq:hazardpi}
+\end{align}
+Indeed, on the raw walk put~$R_i=w_i^2$ up to failure and zero thereafter. In each residue class modulo~$w$ the decreases~$D_i=R_i-R_{i+w}$ sum to at most one and have conditional means~$R_i r_i^\pi(w)$. The chord~$e^{-x}\le1-(1-e^{-1})x$ on~$[0,1]$ gives
+\begin{equation*}
+ \E_i\exp\big((1-e^{-1})R_i r_i^\pi(w)-D_i\big)\le1\,.
+\end{equation*}
+Multiply over the disjoint windows and iterate conditional expectation. The sum of the conditional means in each class has an exponential tail. Set all survival factors to one for~\eqref{eq:hazard}. A union bound covers all starts, lengths and integer windows up to~$O_\Delta(n)$, and larger windows are immediate. Reversal preserves the raw weights~$d^{-|\pi|}$. For any fixed~$c_0$ we can make all exceptions here and in Lemma~\ref{lem:green} at most~$e^{-c_0L^4}$ by increasing the polynomials.
+
+\emph{Pairs far apart on the path.}
+Let~$b_0=\lceil C_\Delta L\rceil$ with~$nd^{-\lfloor b_0/2\rfloor}\le1$. For~$r=1,2,4,\ldots$ up to~$4n$ we have, summing over both lists with multiplicity, outside the stated exception,
+\begin{equation}\label{eq:distant}
+ \sum_{|i-j|>b_0}G_{\le4r}(N_i,N_j)\preceq r\,.
+\end{equation}
+First observe that
+\begin{equation*}
+ G_{\le t}(N[u],N[v])\lesssim G_{\le t+2}(u,v)\,.
+\end{equation*}
+For a start~$w\in N[u]$ prepend the edge from~$u$ if the path avoids~$u$. Otherwise discard the part through the first visit to~$u$, keeping~$u$ as the new start. The discarded weight sums to at most~$G(w,u)\le1+\Delta/d$, by viewing simple paths as disjoint first hits after the first step. Repeat from the other end.
+
+For~$j<i-b_0$ strip the initial retreat of a path from~$X_i$ towards~$X_j$ along the word. Retreat of length at least~$\lfloor b_0/2\rfloor$ costs~$d^{-\lfloor b_0/2\rfloor}b(N_{\rm all})$ per~$i$. Otherwise at the stopping index~$k$ the next edge is nonreversing relative to the original prefix. Stop at the first hit of any vertex through~$k$, possibly before reaching~$X_j$. Such first hits have total mass at most~$r_k(4r+2)$. From each hit the sum of tails to all eligible targets is at most~$b(N_{\rm all})$. Sum~$d^{-(i-k)}$ geometrically and use~\eqref{eq:hazard}.
+
+\emph{Choosing the groups.}
+For an interval~$I$ put
+\begin{equation*}
+  T(I)=\sum_{r\ {\rm dyadic},\,r\le4n}\frac1r
+  \sum_{\substack{i,j\in I\\|i-j|>b_0}}G_{\le4r}(N_i,N_j)\,.
+\end{equation*}
+By~\eqref{eq:distant},~$T$ on the full word is polynomially bounded. Split greedily just before~$T(I)$ would exceed a small inverse polynomial~$\theta$. Each completed piece together with its next index witnesses an excess. The overlap is at most two, so there are polynomially many pieces.
+
+Fix a piece~$I$ and a site~$y$. For dyadic~$r\ge4$ set~$h_i=B_r(\cdot,N_i)$ and~$h=\sum_{i\in I}h_i$, with~$B_r$ from~\eqref{eq:cut}. Each~$h_i\lesssim\ell/r$ by~\eqref{eq:bubble}. Thus the terms of~$h^2$ with indices within~$b_0$ of one another contribute at most~$A_rh$, where~$A_r=C(b_0+1)\ell/r$. Splitting two paths of lengths at most~$2r$ as in Lemma~\ref{lem:green} gives
+\begin{equation*}
+ \norm{(h-A_r)_+}_2^2
+ \le\sum_{|i-j|>b_0}\langle h_i,h_j\rangle
+ \lesssim r\ell\sum_{|i-j|>b_0} G_{\le4r}(N_i,N_j)
+ \le C r^2\ell T(I)\,.
+\end{equation*}
+The row~$B_r(y,\cdot)$ has sum~$O(r)$ and squared norm~$O(\ell)$. Apply~\eqref{eq:cut} with~$h\le A_r+(h-A_r)_+$ to obtain
+\begin{equation*}
+ G_{[r,2r]}(y,N_I)\lesssim A_r+\ell\sqrt{T(I)}\,.
+\end{equation*}
+Hence scales~$r\ge r_0$ cost at most~$C((b_0+1)\ell/r_0+L\ell\sqrt\theta)$ for any dyadic~$r_0\ge4$.
+
+For the remaining lengths put~$u_i=G_{<r_0}(y,N_i)$. Bound the product at~$y$ by the sum of products over all endpoints. The same two-path estimate with cap~$r_0$ gives~$\sum_{|i-j|>b_0}u_i u_j\lesssim\ell r_0^2\theta$, using the largest available dyad if needed. If the total~$\sum_i u_i$ exceeds~$\epsilon_0/2$, choose the center with probabilities proportional to~$u_i$. The expected mass outside radius~$b_0$ is at most~$C\ell r_0^2\theta/\epsilon_0$. Choose~$r_0$ polynomially large, then~$\theta$ a sufficiently small inverse polynomial. The long scales and the short lengths outside a suitable window each cost at most~$\epsilon_0/2$. This proves~\eqref{eq:partition}.
+\end{proof}
+
+\section{From one added word to mixed differences}\label{sec:lift}
+We prove Lemma~\ref{lem:mixed} by induction on the order of the difference. The new difference comes from adding one independent word. The difficulty is that taking differences of a nonlinear recursion produces products involving overlapping sets of words. We keep the recursion intact by changing the basis in which multiplication acts. One column of the resulting matrix records all the differences we need.
+
+\paragraph{Multiplication in difference coordinates.}
+Let~$\chi_j$ be the independent words of Lemma~\ref{lem:mixed}. For an integer~$0\le s\le R$ take~$\mathcal H_s=\bigoplus_{|T|\le s} L^2(\chi_T)$ with product probabilities on each summand. An assignment~$(T,\chi_T)$ imposes the additional vacancies~$U=\bigcup_{j\in T}D_j$. Write~$f$ also for diagonal multiplication by a function of this assignment. With a small inverse polynomial~$\alpha$, set~$c_k=\alpha^k/\sqrt{k!}$. Use the coordinates
+\begin{equation*}
+ v_A=c_{|A|}\partial_A g(\varnothing)\,,\qquad
+ g(T)=\sum_{A\subseteq T}v_A/c_{|A|}\,.
+\end{equation*}
+Substituting this inverse in the differences of~$fg$ shows that multiplication has blocks
+\begin{equation}\label{eq:blocks}
+ (\wt f^+)_{A,T}u_T=\frac{c_{|A|}}{c_{|T|}}(\partial_{A\setminus T} f)(T)\,u_T\quad(T\subseteq A)
+\end{equation}
+and zero elsewhere. In particular, applying~$\wt f^+$ to the unit vector at~$\varnothing$ gives the weighted differences of~$f$. Here~$u_T$ is regarded as constant in the new coordinates~$\chi_{A\setminus T}$. The adjoint block integrates over these coordinates. Use the adjoints for real symbols as~$\wt f^-$, extending complex linearly. Each sign separately is a common similarity of all diagonal multipliers, so products and analytic identities are preserved. An unspecified tilde permits either sign. Norms are Hilbert norms, or operator norms for operators. Directly from~\eqref{eq:blocks},~$\norm{\wt f}\le e^{O(L^2)}\norm f_\infty$, since there are at most~$(m+1)^{2R+2}$ blocks, each bounded by~$2^R\norm f_\infty$.
+
+The factorial cancels the number of ways of splitting a set into old and new words. To see this let~$p$ range over internally legal prefixes with raw weights~$P(p)=d^{-|p|}$. If for every fixed~$T,\chi_T$ and~$1\le k\le s-|T|$ we have
+\begin{equation}\label{eq:diag}
+ c_k^2\sum_p P(p)\sum_{\substack{|Q|=k\\Q\cap T=\varnothing}}\E_Q|\partial_Q f_p(T)|^2\le b_k^2\,,
+ \quad\text{then}\quad
+ \left(\sum_p P(p)\norm{(\wt f_p-f_p)u}^2\right)^{1/2}
+ \le\sum_{k=1}^s b_k\norm u\,.
+\end{equation}
+For~$a=|A|$ the ratio of weights is~$c_a/c_{a-k}=c_k/\sqrt{\binom ak}$. For the plus sign, Cauchy--Schwarz over inputs of size~$|A|-k$ cancels the factor~$\binom{|A|}k^{-1}$ in the squared ratio of weights. For the minus sign, at fixed~$T,\chi_T$ use Cauchy--Schwarz over~$Q,\chi_Q$. The factor~$\sum_Q\E_Q|u_{T\cup Q}|^2$ is independent of~$p$, so first sum the other factor using~\eqref{eq:diag}. Integration and summation over~$T$ count each input~$\binom{|T|+k}k$ times, again canceling the denominator. Sum the norms over~$k$.
+
+\paragraph{Vacancy indicators.}
+Write~$\bar s=\sum_j\E A_j$ and~$J_z=\ind_{z\in U}$. An addition difference of~$J_z$ vanishes unless every added word covers~$z$, and has modulus at most one. Independence gives~$b_k^2\le c_k^2\bar s(z)^k/k!$ for this single multiplier, hence
+\begin{equation}\label{eq:J}
+ \norm{\wt J_z-J_z}\lesssim\alpha\sqrt{\bar s(z)}\,.
+\end{equation}
+Here~$\alpha$ is small enough since~$\bar s(z)\le b(\bar s)\le P$. Along a prefix tree started at~$x$, evaluate this mask at the \emph{last} site~$z(p)$ of each prefix. Since the prefixes are simple,
+\begin{equation*}
+ \sum_p P(p)\norm{\wt J_{z(p)}-J_{z(p)}}^2
+ \lesssim\alpha^2\sum_z G(x,z)\bar s(z)\le\alpha^2 b(\bar s)\,.
+\end{equation*}
+
+\paragraph{The required one-word estimate.}
+Keep the word laws fixed. We shall allow any increase of the activities up to~$\lambda_c$ in the angle recursions. Indeed increasing activities only increases nominal path masses on words that avoid the dummy, so the density hypothesis of Lemma~\ref{lem:mixed} continues to hold. The reason for this freedom will be to evaluate the effect of a deletion at one site at critical activity. We use raw weights for all auxiliary prefix trees.
+
+Use the tree of internally legal prefixes from a directed start~$x$. Each step erases the departing pivot and earlier neighbors. Restrictions from this tree itself stop a branch. Additional fixed vacancies~$D$ and the varying set~$U$ enter the angle at every row, without pruning the tree. In particular we keep the hypothetical children of a pivot masked by either set. Write~$Y_p^D$ for the angle at the last vertex after these deletions and the emissions of the strict prefix. As in Lemma~\ref{lem:mixed},~$D$ includes the initial predecessor of each word as well as that of the directed start. Keep this convention for all larger priors.
+
+Choose a polynomial~$S$ dominating all input bounds for~$b$, the cost of bounded local deletions, and the single path allowance from Lemma~\ref{lem:green} with exception~$e^{-10L^4}$. Enlarge it to cover closed neighborhoods at a single overshoot. Write~$\int\dd\chi$ for the sum over~$j$ of the laws of a fresh independent word of type~$j$. Write~$D_\chi$ for its erasures. This is a sum of measures, of total mass~$m$. Each added word is independent of all the words in~$U$, including any word of the same type.
+
+\begin{proposition}[One added word]\label{prop:one}
+Let~$S\le V\le 2000(R+2)S$. On~$\mathcal H_s$ suppose for both signs, all allowed activity vectors, all directed starts and all~$b(D')\le V+100S$ that
+\begin{equation}\label{eq:trial}
+ \sum_p P(p)\norm{(\wt Y_p^{D'}-Y_p^{D'})u}^2\le\beta^2\norm u^2
+\end{equation}
+for every fixed input~$u$. For sufficiently small inverse polynomial~$\beta$, and~$\alpha$ sufficiently small after~$\beta$, for each such activity vector and~$b(D)\le V$,
+\begin{equation}\label{eq:one}
+ \sum_p P(p)\int \norm{\big(\wt Y_p^{D\cup D_\chi}-\wt Y_p^D\big)u}^2\,\dd\chi
+ \le L^{C_1}\norm u^2\,.
+\end{equation}
+The exponent is uniform in~$s,V,\alpha,\beta$ within these bounds. The input is fixed before both paths are drawn.
+\end{proposition}
+Thus a bound on differences through order~$s$ at slightly larger vacancy sets controls one more deletion at the current set. Sections~\ref{sec:transport}--\ref{sec:word} prove the proposition. We first show how it closes the induction.
+
+\begin{proof}[Proof of Lemma~\ref{lem:mixed} from Proposition~\ref{prop:one}]
+Reserve~$1000S$ of accessibility per induction step and put~$V_q=1000(R-q+2)S$. We prove simultaneously for the allowed activity vectors, by induction on~$1\le q\le R$ and~$b(D)\le V_q$,
+\begin{equation}\label{eq:induction}
+ c_q^2\sum_p P(p)\sum_{|Q|=q}\E_Q|\partial_Q Y_p^D(\varnothing)|^2
+ \le \alpha^2 L^{C_1}/q^2\,.
+\end{equation}
+Work on~$\mathcal H_{q-1}$. For~$q=1$ the perturbation in~\eqref{eq:trial} vanishes on~$\mathcal H_0$. For larger~$q$, to check~\eqref{eq:trial} freeze~$T,\chi_T$ in~\eqref{eq:diag}. Put~$U_T=\bigcup_{j\in T}D_j$. For~$Q\cap T=\varnothing$ we have
+\begin{equation*}
+ \partial_Q Y_p^{D'}(T)=\partial_Q Y_p^{D'\cup U_T}(\varnothing)\,.
+\end{equation*}
+The independent laws on~$Q$ are unchanged. In the squared estimate~\eqref{eq:diag}, the sum may now be enlarged to all~$k$-sets of types by drawing fresh words. The cost of the enlarged prior is at most~$V_q+100S+|T|S\le V_k$ since~$q-k\ge1+|T|$. The prefix tree stays the same. The induction hypothesis therefore gives~$b_k=\alpha L^{C_1/2}/k$. Take~$\alpha$ so small that~$\alpha L^{C_1/2}(1+\log R)\le\beta$.
+
+In~\eqref{eq:one} use the plus sign and the unit vector at~$\varnothing$. For a fresh word of type~$j$, the output on a set~$T$ of size~$q-1$ missing~$j$ is~$c_{q-1}\partial_{T\cup\{j\}}Y_p^D(\varnothing)$. Each~$q$-set occurs~$q$ times and~$c_q^2/c_{q-1}^2=\alpha^2/q$. This is~\eqref{eq:induction}.
+
+Now use~\eqref{eq:diag} at order~$R$ for the finitely many directed angles of the readout. The initial prior with the bounded extra deletions costs less than~$V_R$. For~$|T|+k\le R$ it still costs at most~$V_k$ after imposing~$T$, including at~$k=R$, where~$T$ is empty. Thus each perturbation at the root has norm at most~$\beta$. Integrate the joint resolvents on fixed contours inside the analytic domain. The diagonal resolvents are bounded, as are their perturbations by the Neumann series. Similarity gives a bounded operator~$\wt f_D$. Its column at~$\varnothing$ in~\eqref{eq:blocks} gives~\eqref{eq:mixed} since~$c_R^{-2}=R!\alpha^{-2R}\le P^R$.
+\end{proof}
+
+\section{A squared norm estimate on trees}\label{sec:transport}
+Proposition~\ref{prop:one} involves a fixed input~$u$. After one recursive step the input to the next operator depends on the path. We show that the change of input can be paid for by the loss in the squared norm. We will use the same estimate for differences of angles and for products of their derivatives.
+
+Consider a finite tree of depth at most~$H$ with~$d$ uniform slots at each step. Write~$\E_i$ or a bar for a slot average and~$\E$ for expectation along a random branch. Fix one orthonormal basis for the entire tree. At each row let~$K_i,B$ be bounded nonnegative diagonal operators in this basis, and let~$\Pi$ be a diagonal projection. We require
+\begin{equation}\label{eq:row}
+ \E_i K_i^2\le 1-cB^2+C\Pi\,,\qquad
+ |1-\bar K|+\max_i|1-K_i|^2\le C B^2\,.
+\end{equation}
+Usually~$\Pi=0$. A nonzero projection marks coordinates where we will bound the loss separately. Put~$b_u=\norm{Bu}$. For perturbations~$A_i$ assume that each row has a seminorm~$D$ with
+\begin{align}
+ \norm{A_i u}+\norm{A_i^*u}&\le C\big(D(u)+\gamma b_u\big)\,,\notag\\
+ |\langle w,\bar A u\rangle|
+ &\le C\big(D(w)D(u)+b_w D(u)+D(w)b_u+\gamma b_w b_u\big)\,,
+ \label{eq:pert}\\
+ \E\sum_j D_j(u)^2&\le\gamma^2\norm u^2
+ \quad\text{from every subtree root for each fixed }u\,.\label{eq:car}
+\end{align}
+Here~$D_j$ is the seminorm at depth~$j$. In particular~$D(u)\le\gamma\norm u$. The row bounds and~$C,c^{-1}$ can be polynomial in~$L$. Choose~$\gamma$ sufficiently small by an inverse polynomial in these bounds and~$\log(H+2)$.
+
+\begin{lemma}\label{lem:transport}
+Let~$\Psi=\E_i(K_i+A_i)\Psi_i$ with child values~$\Psi_i$ up to a stopping time~$\sigma$. At a row set~$e^2=\E_i\norm{\Psi_i-\Psi}^2+b_\Psi^2$ and~$\mathcal E=e^2+D(\Psi)^2$. Then
+\begin{equation}\label{eq:back}
+ \norm{\Psi_0}^2+\E\sum_{j<\sigma}\mathcal E_j
+ \le C'\left(\E\norm{\Psi_\sigma}^2+\E\sum_{j<\sigma}\norm{\Pi_j \Psi_j}^2\right)\,,
+\end{equation}
+where~$C'$ is polynomial in the row bounds and independent of the depth. When~$\Pi=0$, the forward product of the adjoints on a fixed input~$u$ has terminal mean square at most~$C'\norm u^2$.
+\end{lemma}
+
+\begin{proof}
+Freeze after stopping by setting~$K_i=1$ and~$A_i=B=D=\Pi=0$. In this proof the constants denoted by~$C$ may increase polynomially in the row bounds.
+
+\emph{One step.}
+With~$\Delta_\Psi=\E_i\norm{\Psi_i}^2-\norm \Psi^2$, completing the square gives
+\begin{equation}\label{eq:square}
+ \Delta_\Psi=\E_i\norm{\Psi_i-K_i \Psi}^2+
+ \langle \Psi,(1-\E_i K_i^2)\Psi\rangle-2\Re\langle \Psi,\E_i A_i \Psi_i\rangle\,.
+\end{equation}
+Write~$\Psi_i=\Psi+(\Psi_i-\Psi)$ in the last term and use~\eqref{eq:pert}. Its modulus is at most~$\eta e^2+C_\eta D(\Psi)^2$ for any prescribed inverse polynomial~$\eta$, on decreasing~$\gamma$. By~\eqref{eq:row} the first two terms control~$e^2$ up to the exceptional projection. Also~$|1-\E_i K_i^2|\le C B^2$ by expansion about one. Thus
+\begin{equation}\label{eq:local}
+ \Delta_\Psi\ge c'e^2-C D(\Psi)^2-C\norm{\Pi \Psi}^2\,,\qquad
+ |\Delta_\Psi|\le C\mathcal E\,.
+\end{equation}
+
+\emph{Changing inputs.}
+For an adapted sequence~$X$ let~$\mathcal V(X)$ be the supremum over deterministic partitions of the expected sum of squared increments. Put~$J(X)=\E\sum_jD_j(X_j)^2$. Then
+\begin{equation}\label{eq:dyadic}
+ J(X)\le \xi\big(\norm{X_0}^2+\mathcal V(X)\big)\,,\qquad
+ \xi=C_0\gamma^2\log^2(H+2)
+\end{equation}
+for an absolute~$C_0$. Pad to a power of two. Write~$X_j$ as~$X_0$ plus the increments over the left halves of dyadic intervals whose right halves contain~$j$. Each increment is known at the start of its right half, so~\eqref{eq:car} applies there. Use disjointness within each scale and Cauchy--Schwarz over scales.
+
+We next bound~$\mathcal V(\Psi)$ by the total energy~$U=\E\sum_j\mathcal E_j$ and a small multiple of~$\norm{\Psi_0}^2$. To compare a value with a distant descendant, attenuate it at each row by~$R=(1+B^2)^{-1}$. We have
+\begin{equation}\label{eq:weak}
+ |\langle w,\Psi-R\E_i \Psi_i\rangle|\le C(b_w+D(w))\sqrt{\mathcal E}\,.
+\end{equation}
+Indeed, pair~$(\bar K-R+\bar A)\Psi$ with~$w$, using~$|\bar K-R|\le C B^2$. For the rest pair~$(K_i-R+A_i)(\Psi_i-\Psi)$ with~$w$ and average.
+
+Fix a partition. On each interval~$[s,t]$ put~$W_j=\prod_{s\le k<j}R_k$ for~$s\le j\le t$, and~$X_j=W_j \Psi_s$ for~$s\le j<t$. Reset at each endpoint, including~$X_H=\Psi_H$. The cross terms telescope to give
+\begin{align*}
+ &\E\left[\norm{\Psi_t-W_t \Psi_s}^2+\norm{(1-W_t^2)^{1/2}\Psi_s}^2\right]\\
+ &\quad=\E(\norm{\Psi_t}^2-\norm{\Psi_s}^2)
+ +2\Re\sum_{j=s}^{t-1}\E\langle X_j,\Psi_j-R_j\E_j \Psi_{j+1}\rangle\,,
+\end{align*}
+where~$\E_j$ conditions on the prefix through~$j$. Sum the second terms on the left over intervals and call their sum~$T$. Since~$1-R_j^2$ is comparable to~$B_j^2$, telescoping gives~$\E\sum_j\norm{B_j X_j}^2\le C T$. Further,~$\mathcal V(X)\le C(\mathcal V(\Psi)+T)$. Indeed the step function of starting values has variation at most~$\mathcal V(\Psi)$. Its difference from~$X$ is coordinatewise monotone in magnitude between resets to zero. The squared increments of that difference cost at most four times the sum of its squared terminal deviations, bounded by~$4T$.
+
+The summed left side controls~$T$ and the expected squared increments~$V_{\rm part}(\Psi)$ of this partition because~$(1-W_t)^2\le1-W_t^2$. By~\eqref{eq:local}, \eqref{eq:weak} and~\eqref{eq:dyadic},
+\begin{align*}
+ V_{\rm part}(\Psi)+T
+ &\le C\big(U+\sqrt{(T+J(X))U}\big)\\
+ &\le C U+\tfrac12 T+C\xi\big(\norm{\Psi_0}^2+\mathcal V(\Psi)+T\big)\,.
+\end{align*}
+Absorb~$T$, take the supremum, and absorb~$C\xi\mathcal V(\Psi)$. Applying~\eqref{eq:dyadic} to~$\Psi$ now gives
+\begin{equation}\label{eq:variation}
+ J(\Psi)\le C\xi\big(U+\norm{\Psi_0}^2\big)\,.
+\end{equation}
+Summing~\eqref{eq:local} proves~\eqref{eq:back} after absorption. For~$\Pi=0$, take the adjoint of the map from the terminal~$L^2$ space to the root. It applies the successive adjoints along each branch.
+\end{proof}
+
+\paragraph{Checking the perturbation bounds.}
+Here is the local analytic observation used throughout. Let~$X$ be a fixed number of diagonal offsets,~$Y$ a fixed number of additional bounded diagonal parameters and~$l\ge0$ a numerical parameter. Suppose~$B^2$ is comparable to~$|X|^2+l^2$ pointwise. In analytic row formulas replace the inputs by commuting operators differing by at most~$\gamma$ in norm. Include each offset error on~$u$ and its adjoint in~$D(u)$ by root sum of squares. The new row minus the original satisfies~\eqref{eq:pert} if each entry is constant in~$Y$ at~$X=0$ and the derivative of its slot mean there is~$O(C l)$ in~$X$, uniformly also in the complex parameters~$Y$. We allow polynomial bounds on inverse polynomial tubes about the real boxes and their Taylor segments.
+
+Indeed such coefficients evaluated on the perturbed inputs have polynomial norm and change by~$O(P\gamma)$, by the product Cauchy formula and Neumann series on contours inside the tubes. Expand each nonconstant part as~$\sum_j C_j X_j$. Subtraction gives a coefficient times an offset error plus a coefficient error times an offset. For the adjoint reverse the factor order within each commuting tuple before subtraction. For the mean, expand to second order, writing its remainder as~$\sum X_j C_{jk}X_k$. Leave an offset or error at each end and use the adjoint on the left. The linear part has coefficients of size~$O(C l)$, with perturbations~$O(P\gamma l)$, giving precisely~\eqref{eq:pert}. This argument also works for centered offsets from a moving mean when the coefficients are Taylor integrals on segments between tuples in the box. If the domains and bounds are fixed, the constants in~\eqref{eq:pert} are fixed.
+
+\paragraph{Where the bounds apply.}
+In using~\eqref{eq:trial} include both signs and the finitely many child rows in~$D$. Reindexing a child sum costs at most a factor~$d$. Include~$J$ errors using~\eqref{eq:J}. The squared sum in every subtree is~$O(\beta^2+\alpha^2 b(\bar s))$ for a bounded number of fixed comparisons, since we may include the emissions before its root in the fixed prior. We shall explicitly bound the number of changing comparisons below.
+
+For clarity, stop each auxiliary raw descent when its own list of neighborhoods first exceeds~$2S$ in~$b$, retaining the crossing row. This has probability at most~$e^{-10L^4}$ from the start. When a comparison is needed from an intermediate row it can continue with a fresh allowance. The uses below involve at most an outer prefix, one added word, one continuation, a path made by joining two simple pieces, and two further comparison descents. Each part of a word costs at most the full list. In the ordered comparison the joined word costs at most~$S$, the two descents at most~$3S$ each including overshoot, and the extra local deletions at most~$S$. By subadditivity even allowing one overshoot and the bounded local deletions on each piece this adds less than~$100S$ to the initial prior. Thus each invocation of~\eqref{eq:trial} is within range. Set~$\delta=e^{-L^2}$. The crude bound after~\eqref{eq:blocks} suffices on discarded paths for symbols bounded by~$e^{O(L^2)}$, since~$e^{-cL^4}e^{O(L^2)}\le\delta^a$ for any fixed~$a$. Stopped comparisons use their true terminal values.
+
+\section{Summing the effects of single deletions}\label{sec:single}
+We first study a single deletion, then sum over its possible positions in a word. Bounding the contributions separately would lose a factor equal to the word length. To avoid this we use the same multiplier for many positions until the walk approaches one of them.
+
+\paragraph{Comparing two recursions.}
+Recall the chord derivatives~$b_i$ and~$B_0$ of~\eqref{eq:chords}. We have~$\E_i b_i^2\le1-cB_0^2$. At critical activity and constant tuples~$y_*$ each~$b_i=1$ and~$\bar b$ is maximal. Thus
+\begin{equation*}
+ 1-\bar b+\max_i |1-b_i|^2\lesssim B_0^2\,.
+\end{equation*}
+Indeed, whenever~$\rho$ enters a squared loss we include the unperturbed offset~$u_0=\sqrt{1-\sqrt{\lambda/\lambda_c}}$. Then~$u_0^2\le\rho\le2u_0^2$ and~$\sqrt\lambda=(1-u_0^2)\sqrt{\lambda_c}$. The formulas are even in~$u_0$ and analytic on a fixed tube about~$0\le u_0\le1$, including~$u_0=1$ at zero activity. Thus the same Taylor estimate applies in all offsets.
+
+Use a superscript~$c$ to evaluate the row at~$\lambda_c$, keeping its child values fixed. We will use
+\begin{equation}\label{eq:slopes}
+ 0\le b_i\le e^{-\rho/10} b_i^c\,,\qquad |F-F^c|\lesssim\rho\,.
+\end{equation}
+Indeed~$\tanh^2 F/\tanh^2 F^c=1-\rho D/(D+\lambda)\le 1-\rho/5$ in~\eqref{eq:derivative}. The second inequality follows directly from~\eqref{eq:map}.
+
+Until the two fixed deletion rules disagree, let~$J$ indicate that the varying vacancies~$U$ block the parent, and write~$f=1-J^2$ so the derivative in the mask vanishes at zero. The signed difference~$\Psi=(-1)^{\rm depth}(\wt Y'-\wt Y)u$ satisfies the backward recursion with lifted coefficients~$\wt{f b_i}$. Conditions~\eqref{eq:row}--\eqref{eq:car} hold with~$B^2=B_0^2+J$, by the analytic observation with offsets~$y_i-y_*,y_i'-y_*,u_0,J$. At a common fixed failure one may simply stop with zero. The constants in~\eqref{eq:back} are fixed.
+
+Write~$\pi v=v-\bar v\mathbf1$. For any fixed analytic row function~$T(y,y')$ for which~$T(c\mathbf1,c^\prime\mathbf1)$ has one value independent of both constants, we will use
+\begin{equation}\label{eq:transverse}
+ \E\sum_{j<\sigma}\norm{\big(\wt{T(y,y')}-\wt{T(y,y)}\big)u}^2
+ \lesssim_T\E\norm{\Psi_\sigma}^2\,.
+\end{equation}
+This applies in particular to~$\pi b^c$, which vanishes on all such pairs. To prove it, integrate the derivative of~$T$ in the second argument. The centered child difference is controlled by~$e$ in Lemma~\ref{lem:transport}. The derivative along~$\mathbf1$ vanishes at neutrality and hence factors through the row offsets. Commute the lifted offsets next to the mean child difference. The resulting cost is bounded by~$C(e+D(\Psi))$, since~$\norm{\bar \Psi_{\rm child}-\Psi}\le e$. Sum by~\eqref{eq:back}. The same proof compares~$T(y',y')$ with~$T(y,y)$.
+
+\paragraph{Ordered deletions.}
+The denominator in the next estimate is chosen for a later sum over paths. Expanding the residual path weight~$h_j$ will append a path to an existing prefix. Different deletion positions then become different splits of the same simple path. We need to bound their total cost independently of the path length, up to a polynomial in~$L$.
+
+\begin{lemma}[Ordered deletions]\label{lem:ordered}
+Take a simple word~$(X_j)$ with~$b(N_{\rm all})\le S$ satisfying Lemma~\ref{lem:pieces} for the inverse polynomial chosen below. At each index emit a set~$E_j$ with~$X_j\in E_j\subseteq N_j$. Fix a directed query at~$y$ and a common vacancy set~$D_0$ containing the required predecessors with~$b(D_0)\le V+90S$. At index~$j$ the fixed vacancies are
+\begin{equation*}
+ D_0\ \cup\ \bigcup_{i<j}E_i\ \cup\ F_j\,,\qquad F_j\subseteq N_j\,.
+\end{equation*}
+Write~$U_j$ for the lifted change in the angle at~$y$ on also deleting~$z_j\in N_j$. In this comparison alone we may first raise the activity of~$z_j$ to~$\lambda_c$ on both sides. Let~$h_j$ be the Green entry from~$y$ to~$z_j$ after the fixed deletions at this index, before adding~$z_j$ and ignoring~$U$. A blocked endpoint gives zero. Under~\eqref{eq:trial} within the prior range described above,
+\begin{equation}\label{eq:sharing}
+ \sum_j\frac{\norm{U_j u}^2}{h_j+\delta}\preceq\norm u^2\,.
+\end{equation}
+We may retain any subset of indices with their original earlier emissions.
+\end{lemma}
+
+\begin{proof}
+For a single index follow the raw tree from~$y$ until reaching~$z_j$, a fixed failure or the auxiliary cutoff. The chance of reaching~$z_j$ is at most~$h_j$. Terminal operators are bounded by~\eqref{eq:trial}. Hence~\eqref{eq:back} bounds each individual summand by~$C\norm u^2$ without the partition assumption. Also in the joint proof we may drop contributions at the auxiliary cutoff. With the true coefficients held fixed the recursion is linear in terminal vectors, so~\eqref{eq:back} bounds their squared contribution by~$C e^{-10L^4}\norm u^2$ per index.
+
+\emph{Two factors.}
+The first factor will be shared by many deletion positions. The second must supply a factor close to~$h_j$ in the squared estimate. We separate the first-order variation between slots from the common loss. For a centered vector~$v$ set
+\begin{equation*}
+ K_i(v)=v_i+\sqrt{1-(1+\eta)\E_i v_i^2}\,,\qquad v=\pi b^c\,,
+\end{equation*}
+where~$\eta>0$ is a sufficiently small fixed constant. We use the critical row in this factor so it stays sensitive to variation between slots even when the actual activity is small. With~$B_c^2=B_0^2-\rho$, we have~$\E_i v_i^2\lesssim B_c^2$, so the radicand exceeds~$(\overline{b^c})^2$ by at least~$c B_c^2$. Thus~$K_i(v)=b_i^c+\Theta(B_c^2)$, uniformly positive by compactness and the value one at neutrality. By~\eqref{eq:slopes} and~$|b_i-b_i^c|\lesssim\rho$,
+\begin{equation}\label{eq:split}
+ \E_i K_i(v)^2=1-\eta\E_i v_i^2,\qquad
+ 0\le b_i/K_i(v)\le1-c B_0^2,\qquad 1-b_i/K_i(v)\lesssim B_0^2\,.
+\end{equation}
+The formulas are analytic on fixed tubes, with ordinary squares.
+
+While a group of targets shares a reference tuple~$z$, use~$K_i^*=K_i(\pi a^c(z))$ as the first factor and~$f b_i/K_i^*$ as the second. After separating a target use~$f b_i$ and~$1$. In either case the product is exactly the required chord slope.
+
+\emph{Weighting a path by an event.}
+Set~$m_*=L^2$ and~$\sigma_*=(1-1/m_*)/2$. Thus~$x^{2\sigma_*}\le e(x+\delta)$ for~$x\ge0$ because~$\delta=e^{-L^2}$. For an event of raw probability~$p>0$ determined by the stopped path, we bound the expected squared norm of each product on this event by
+\begin{equation}\label{eq:event}
+ C p^{2\theta}\norm u^2\quad\text{within one shared stage},\qquad
+ P p^{2\sigma_*}\norm u^2\quad\text{for the second product},
+\end{equation}
+for some fixed~$\theta>0$. Either sign is allowed. The first estimate concerns the first product. After separation the unconditional forward bound for the ordinary chord suffices. The second estimate applies once along the entire path. The second estimate requires that the centered difference
+\begin{equation}\label{eq:offset}
+ \wt{\pi a^c(z)}-\wt{\pi b^c}
+\end{equation}
+and its adjoint have sufficiently small inverse polynomial squared sum as in~\eqref{eq:car}. We verify this requirement below.
+
+To prove~\eqref{eq:event}, multiply each factor by~$h_i^\theta$ or~$h_i^{\sigma_*}$ respectively, where~$h_i$ is the ratio of the event's conditional probability at child and parent, one if the denominator is zero. Then~$\E_i h_i=1$,~$0\le h_i\le d$, and the ratios telescope to~$1/p$ on the event. Apply the forward conclusion of Lemma~\ref{lem:transport} to these modified products.
+
+We record the scalar estimate also for later use. If~$h_i\ge0$ and~$\bar h\le1$, put~$l_h^2=1-\bar h+\E_i(h_i-1)^2$. For~$0<q<1$,
+\begin{equation}\label{eq:tilt}
+ \E_i h_i^q\le1-c_d q(1-q)l_h^2\,,\qquad
+ |1-\E_i h_i^q|+\max_i |1-h_i^q|^2\le C_d l_h^2\,.
+\end{equation}
+Indeed~$h_i\le d$. The second derivative of~$-h^q$ on~$(0,d]$ is at least~$q(1-q)/d^2$. The other bounds follow by Taylor expansion near one and boundedness elsewhere.
+
+For a shared first factor take~$B^2=\Var_i z_i+l_h^2$. We have~$\Var_i a_i^c(z)\asymp\Var_i z_i$ by~\eqref{eq:derivative}, since~$F^c$ is bounded away from zero. To check the squared bound for small fixed~$\theta$, use the pointwise tangent bound
+\begin{equation*}
+ h^{2\theta}\le 1+2\theta(h-1)-c_d\theta(h-1)^2\,.
+\end{equation*}
+The first factor is uniformly positive. Its squared variation across slots is~$O(\Var z)$, so the cross term from the linear part costs~$C\theta\sqrt{\Var z}\,l_h$. Absorb it using~\eqref{eq:split} and the negative quadratic term.
+
+For the shared second factor start with the diagonal row~$f b_i h_i^{\sigma_*}/K_i(v)$. By~\eqref{eq:split} and~\eqref{eq:tilt} its averaged square is at most~$1-(c/m_*)(B_0^2+J+l_h^2)$. After separation only~$h_i^{\sigma_*}$ remains and we take~$B^2=l_h^2$. The mean and maximum estimates in~\eqref{eq:row} follow in every case by expansion at the constant row and~$h=\mathbf1$, or boundedness away from it.
+
+For the shared first factor use centered offsets~$z_i-\bar z$ at a moving mean. For the shared second factor, write the denominator as~$K_i(v+w)$ with~$w$ centered, initially zero and replaced by~\eqref{eq:offset} in the lifted formula. The operators of one sign commute. At~$h=\mathbf1$ the slot means have zero first derivatives in the offsets at neutrality, including~$w$ since it is centered. This holds uniformly in the moving mean of the first factor. For general~$h$ the derivatives are~$O(l_h)$ by~\eqref{eq:tilt}. The analytic observation in Section~\ref{sec:transport} therefore gives~\eqref{eq:pert}. After separation the tilted second factor is scalar and has zero perturbation. This proves~\eqref{eq:event} under the stated condition on~\eqref{eq:offset}.
+
+\emph{Choosing the common reference.}
+At a history let~$s(I)$ be the conditional probability of ever reaching~$N_I$ in the raw prefix tree, ignoring the target-specific fixed deletions, the varying masks and the auxiliary cutoff. Retain the value one after a hit. This is a martingale.
+
+Start with each interval of Lemma~\ref{lem:pieces}. During a stage on~$I$ take as reference the common base with just the emissions before~$I$, the same varying vacancies and the original activities of this comparison before raising any one target. At the first~$s(I)\ge a$, for a small inverse polynomial~$a$, use~\eqref{eq:partition} at the current site. Intersect the removable window with the current interval and start individual stages for those~$O(L)$ indices. Its complement in the current interval still has Green mass at most~$\epsilon_0$ by inclusion. On each of the at most two remaining intervals restart with the corresponding new reference. Recompute the hitting probability from the restart. It is at most~$\epsilon_0$, so another crossing has conditional probability at most~$\Theta_0=\epsilon_0/a$ by stopping the martingale. Every hit separates the corresponding target by that row, since a neighborhood containing the current site has Green mass at least one. Once separated, a target follows its own recursion until the same stop as in the single-index bound. A common fixed failure gives zero and may be dropped at any stage.
+
+From any pre-crossing row compare the two actual tuples and the reference until first reaching~$N_I$, or until failure or a fresh auxiliary cutoff. Their fixed rules and local activities agree before that hit, of probability below~$a$, since any changed activity is at the target itself. Apply~\eqref{eq:transverse} to~$\pi b^c$ via the intermediate diagonal tuple, continuing the comparison beyond a stage change if necessary but counting only that stage's costs. For~\eqref{eq:offset} this gives squared sum at most~$C(a+e^{-10L^4})\norm u^2$ per stage for each sign. A fixed target follows one interval at a time. From any subtree its expected number of stages is at most~$2+(1-\Theta_0)^{-1}$. Summing conditionally at stage starts proves~\eqref{eq:car} for these differences and likewise for the original input errors by~\eqref{eq:trial}. Choose~$a$ small enough for the second estimate, using the row bounds and~$m_*$. Then choose~$\epsilon_0$ so that~$2C\Theta_0^{2\theta}<1/2$, and take~$\beta$, then~$\alpha$, sufficiently small. The first product constant is fixed. In particular the polynomial bound on the number of pieces is independent of~$\alpha,\beta$.
+
+\emph{Summation.}
+Let~$\mathcal A_j$ be the event of reaching~$z_j$ before fixed failure or the auxiliary cutoff. Write~$P_{1,j},P_{2,j}$ for the two products of lifted factors along that path. We first bound
+\begin{equation*}
+ \sum_j \E\big[\ind_{\mathcal A_j}\norm{P_{1,j}u}^2\big]\preceq\norm u^2\,.
+\end{equation*}
+At a crossing of a group, condition on the prefix and call the common first-product vector~$u'$. By~\eqref{eq:event} the next crossings of the at most two restarted groups contribute together at most~$2C\Theta_0^{2\theta}\norm{u'}^2$. Each of the~$O(L)$ individual stages launched at this crossing contributes at most~$C\norm{u'}^2$ and has no further descendants. Thus the crossing costs sum geometrically. The common first product is defined on the full raw tree of each group. Earlier target-specific failures only remove nonnegative terms. There are polynomially many initial pieces.
+
+For each target unroll the chord recursion to its stop. Omit the auxiliary cutoff contribution as justified above, writing~$U_j^\circ$ for the remaining operator. All factors of a given sign commute. Move the first product onto~$u$ and the adjoint of the second onto a unit test vector~$w$. The terminal difference between them is bounded. Cauchy--Schwarz gives
+\begin{equation*}
+ |\langle w,U_j^\circ u\rangle|^2
+ \lesssim\E\big[\ind_{\mathcal A_j}\norm{P_{1,j}u}^2\big]\,
+          \E\big[\ind_{\mathcal A_j}\norm{P_{2,j}^*w}^2\big]\,.
+\end{equation*}
+Apply the second bound of~\eqref{eq:event} once along the whole target path. Since~$\PP(\mathcal A_j)\le h_j$, the second expectation is at most~$P h_j^{2\sigma_*}\preceq h_j+\delta$. Take the supremum over~$w$, divide by~$h_j+\delta$ and sum. Restoring the cutoff contribution proves~\eqref{eq:sharing}.
+\end{proof}
+
+\paragraph{Joining two paths.}
+For a prefix~$p:x\to v$ let~$U_p$ be the lifted change at a fixed directed site~$y$ from deleting~$v$, retaining the earlier emissions of~$p$ and common fixed restrictions as in Lemma~\ref{lem:ordered}. We allow the same increase at~$v$ as in Lemma~\ref{lem:ordered}. We obtain
+\begin{equation}\label{eq:join}
+ \sum_v\sum_{p:x\to v} P(p)\norm{U_p u}^2
+ \preceq (G(x,y)+n\delta)\norm u^2\,.
+\end{equation}
+Indeed put~$A_p=\norm{U_p u}^2/(h_p+\delta)$ with~$h_p$ the residual Green entry as in Lemma~\ref{lem:ordered}. For good prefixes the individual bound controls the~$\delta$ terms since each length has mass at most one. Expand~$h_p$ into paths from~$v$ to~$y$. Joining one to~$p$ gives a vertex-simple word, since every earlier pivot has been erased. Legality of the added portion is unnecessary in Lemma~\ref{lem:ordered}. For a fixed word the sum of~$A_p$ over its admitted splits is bounded by~\eqref{eq:sharing}. Its earlier emissions are those of the word through the departure just before the split. Each joined word has weight~$d^{-\text{length}}$. On exceptional words use the individual bound and at most~$n$ splits. This needs only the accessibility of the retained prefix and the common prior. On exceptional prefixes use the crude bound. This proves~\eqref{eq:join}. In the expanded sum one may multiply the split sum by any common nonnegative function of the joined word, with the same exceptional estimates for factors of size~$e^{O(L^2)}$.
+
+\paragraph{Exchanging two sites.}
+Write~$q_v$ for the vacancy probability and~$\ell(Y)=-2\log\cosh Y$ for its logarithm. We have~$q_y q_{v\mid y}=q_v q_{y\mid v}$, also for coincident or deleted sites. Thus the log vacancy change at~$v$ upon erasing~$y$ equals the one at~$y$ upon erasing~$v$.
+
+To recover an angle change from a log change at~$v$, we must avoid dividing by~$\ell'(0)$. Raise just~$\lambda_v$ to~$\lambda_c$ and denote the resulting angle there by~$Y_v^+$. For any deletions,
+\begin{equation}\label{eq:raise}
+ Y_v=g(Y_v^+),\qquad g(t)=\asinh\!\left(\sqrt{\lambda_v/\lambda_c}\sinh t\right).
+\end{equation}
+Indeed the odds are linear in the activity at the queried site. Now a live~$Y_v^+$ lies in~$[a_0,A_0]$ for a fixed~$a_0>0$ by~\eqref{eq:map}. For the two raised angles multiply the log change by the ratio of the divided differences of~$g$ and~$\ell$. Use derivatives on the live diagonal and zero at the pair~$(0,0)$. The denominator is bounded away from zero on every box with a live argument. The ratio is uniformly bounded and analytic on disjoint neighborhoods of these boxes and the zero pair. Hence~\eqref{eq:trial} and the product Cauchy formula bound its lift, which commutes with the lifted difference. We can therefore exchange sites in the raised model and convert back once, even when the original activity is arbitrarily small.
+
+\section{The effect of a whole word}\label{sec:word}
+We finish Proposition~\ref{prop:one}. Exchanging the two sites in a vacancy ratio turns the effect of a word into a sum along that word. The individual estimates control the sum of squares. For the square of the sum we exploit the reversal of sign between a parent and its children.
+
+\subsection{Cancellation along the word}\label{sec:cancel}
+Fix one of the allowed activity vectors. Use its nominal walk throughout, even when we change a single activity in a comparison. Fix a unit input~$u$ and an outer prefix~$p:x\to v$. Let~$D_p$ be~$D$ together with the erasures of the strict prefix. If~$v\in D_p$ there is no change to estimate. Raise the activity at~$v$ to~$\lambda_c$ in the two recursions as in~\eqref{eq:raise}, leaving the walk laws unchanged. We can ignore exceptional outer prefixes as explained in Section~\ref{sec:transport}.
+
+Write~$a_t$ for the successive departing vertices of the added word~$\chi$, and~$j_t$ for its chosen slots. Just before departure~$t$ impose~$D_p$, the earlier word erasures and the varying vacancies~$U$. Compare the angles~$Y^0,Y^1$ at~$a_t$ before and after additionally erasing~$v$. Make the same comparison for each candidate child, imposing also the current vertex and the neighbors in earlier slots as vacancies. These child values are defined even at a blocked parent. Denote the changes of log vacancy by~$d_t,d_{ti}$. By exchanging sites for each erasure in order, the total log vacancy change at~$v$ in the raised model is
+\begin{equation}\label{eq:tel}
+ \sum_t\left(d_t+\sum_{i<j_t}d_{ti}\right)\,.
+\end{equation}
+Repeated erasures and missing slots contribute zero. Once~$v$ itself has been erased, all further changes are zero.
+
+\paragraph{Two summable quantities.}
+For each departure let~$M_t$ be the maximum of~$\norm{(\wt Y^1-\wt Y^0)u}$ over the parent and all its candidate children. Let~$V_t$ be the graph after the fixed deletions just before this departure, ignoring~$U$ and retaining~$v$ if still present. Write~$H_t=G_{V_t}(a_t,v)$, interpreted as zero at a deleted endpoint. For a quantity~$q_t$ put
+\begin{equation*}
+ \mathcal S q_t=\sum_p P(p)\int\sum_t q_t\,\dd\chi\,.
+\end{equation*}
+We claim
+\begin{equation}\label{eq:M}
+ \mathcal S(M_t^2+H_t^2)\preceq1\,.
+\end{equation}
+For~$M_t$ fix~$\chi,t$ and a candidate site~$y$. Its additional deletions are fixed independently of~$p$. Equation~\eqref{eq:join} bounds the sum over~$p$ by~$P(G(x,y)+n\delta)$. Now use~$b(\bar s)\le P$, since the list~$A_\chi$ includes all candidates. For~$H_t$, write~$G^{[2]}$ for the entrywise square. On each dyadic range~$I=[j,2j)$, Lemma~\ref{lem:green} gives entrywise
+\begin{equation*}
+ G G_I^{[2]}\le(C\ell/j)GG_{\le2j}\lesssim\ell^2 G\,.
+\end{equation*}
+Cauchy--Schwarz over the ranges, including length zero, gives~$G G^{[2]}\preceq G$. Dropping deletions and using symmetry yields~$\mathcal S H_t^2\le(G G^{[2]}\bar s)(x)\preceq1$.
+
+\paragraph{The conditional mean.}
+First draw the word under its nominal law. At each live arrival choose a uniform slot, independently of the survival coin, and include even the choice that ends the walk. We apply the density bound for the actual word only after proving estimates under this law.
+
+For consecutive departures~$d_{t j_t}=d_{t+1}$. We can therefore subtract~$\kappa(d_t-d_{t j_t})$ in~\eqref{eq:tel} at the cost of two endpoints. Choose~$\kappa=(3-d)/4$. Before choosing the uniform slot~$j$ we have
+\begin{equation}\label{eq:center}
+ \E_j\left[d_t+\sum_{i<j}d_{ti}-\kappa(d_t-d_{tj})\right]
+ =\sum_{i=1}^d\frac{d-i+\kappa}{d}(d_{ti}+d_t)\,,
+\end{equation}
+since~$1-\kappa=(d-1)/2+\kappa$. Thus the mean vanishes when each child response is the negative of the parent response. By analyticity of log vacancy, every lifted summand on~$u$ has norm~$O(M_t)$ before centering.
+
+We measure the departure from this sign reversal using Lemma~\ref{lem:transport}. Write~$X=(Y^0-y_*,Y^1-y_*)$ and~$X_i$ for the corresponding child pairs. For a positive parameter~$b$ polynomial in~$L$, to be chosen below, put
+\begin{equation}\label{eq:calibration}
+ g(X)=1+b|X|^2\,,\qquad W=g(X)(Y^1-Y^0)\,,\qquad \Psi_t=(-1)^t\wt W_t u\,.
+\end{equation}
+The factor~$g$ will give an extra loss when the child pairs disagree. Its square arguments use ordinary squares under analytic continuation. Both~$g$ and~$1/g$ have polynomial bounds on a tube of radius~$c/b$.
+
+At a common row with both fixed rules live, put~$B^2=\rho+\E_i|X_i|^2+J$, with~$J$ the indicator of a varying vacancy at the parent. Define~$\mathcal E_t$ as in Lemma~\ref{lem:transport} for~$\Psi_t$ with this~$B$, the signed child values and the seminorms for the two comparisons in Section~\ref{sec:transport}. Then
+\begin{equation}\label{eq:cancel}
+ \norm{(\wt d_t+\wt d_{ti})u}\preceq\sqrt{\mathcal E_t}\preceq M_t\,.
+\end{equation}
+Indeed the conversion from~$W$ to the log change is multiplication by
+\begin{equation*}
+ g(X)^{-1}\int_0^1\ell'((1-s)Y^0+sY^1)\,\dd s\,,\qquad
+ \ell(Y)=-2\log\cosh Y\,.
+\end{equation*}
+The constant term~$\ell'(y_*)$ costs only the difference of the signed vectors. The remainders factor through the child offsets, the activity offset~$u_0$ and the parent mask. Applied to~$\Psi_t$ they cost at most~$P(\norm{B\Psi_t}+D_t(\Psi_t))$ by the analytic estimate of Section~\ref{sec:transport}. For a child first subtract~$\Psi_t$ from its signed vector at cost~$P e_t$. This proves the first bound. The second follows from boundedness of the lifted factors up to polynomials.
+
+\paragraph{From means to sums.}
+Treat a departure as exceptional when its vertex is in~$D_p$ or~$H_t\ge\tau_0$, for an inverse polynomial~$\tau_0$ chosen below. End the comparison once~$v$ is erased. There are at most~$P$ exceptional departures except on mass~$e^{-cL^4}$. Indeed~$\sum_t G(a_t,v)\le b(A_\chi)\le S$ on the actual law, with allowance~$2S$ up to the cutoff under the nominal law, and visits to~$D_p$ satisfy the restart bound of Lemma~\ref{lem:green} since~$b(D_p)\le P$. The remaining departures form runs of common rows. End a run also at internal failure, the prescribed horizon or the path cutoff at~$2S$. On the word laws of Proposition~\ref{prop:one}, this cutoff is never reached.
+
+For an ordinary~$t$ put~$\Lambda_t=H_t+\delta$ and let~$Q_t$ be the conditional expectation, given the prefix at~$t$, of
+\begin{equation*}
+ \sum_{\substack{j\ge t\ \text{in the same run}\\ \Lambda_t/2\le \Lambda_j\le2\Lambda_t}}\mathcal E_j
+\end{equation*}
+under the nominal continuation. We claim that except on mass~$e^{-cL^4}$, the squared norm of the lift of~\eqref{eq:tel} applied to~$u$ is at most
+\begin{equation}\label{eq:predict}
+ P\left(\sum_t M_t^2+\sum_{t\ {\rm ordinary}} Q_t+\delta\right).
+\end{equation}
+
+For the means, fix one run and one dyadic interval~$I$ of values of~$\Lambda_t$. Let~$f_t=\ind_{\{\Lambda_t\in I\}}\mathcal E_t$ in this run and zero after it ends. Write~$\E_t$ for expectation conditional on arrival. Set
+\begin{equation*}
+ R_t=\delta^2+\E_t\sum_{j\ge t}f_j\,.
+\end{equation*}
+Since~$\E_t R_{t+1}=R_t-f_t$, the process~$R_t\exp(\sum_{j<t}f_j/R_j)$ is a supermartingale. We have~$\delta^2\le R_t\le\delta^2+PH$ up to the cutoff. Thus~$\sum f_t/R_t\le L^4$ except on mass at most~$(1+PH/\delta^2)e^{-L^4}$. On a visit to~$I$,~$R_t\le\delta^2+Q_t$. Consequently
+\begin{equation*}
+ \left(\sum_t\sqrt{f_t}\right)^2\le
+ \sum_t\frac{f_t}{R_t}\sum_{t:\,\Lambda_t\in I} R_t
+ \le L^4\left(H\delta^2+\sum_{t:\,\Lambda_t\in I} Q_t\right)
+\end{equation*}
+within the run. Equations~\eqref{eq:center} and~\eqref{eq:cancel} now bound the squared sum of the means by~$P(\sum Q_t+\delta)$, using Cauchy--Schwarz over polynomially many intervals and runs.
+
+The centered terms in~\eqref{eq:center} on ordinary rows are martingale differences of norm~$O(M_t)$. Stop before the predictable sum of~$M_t^2$ would exceed~$K$. From every prefix, orthogonality bounds the expected squared displacement to any later stop by~$C K$. Thus a displacement of~$C'\sqrt K$ has probability at most~$1/2$ for large~$C'$, with overshoot~$O(\sqrt K)$. Restart and take a union over dyadic~$\delta^2\le K\le C H$. The squared centered sum is at most~$P(\sum M_t^2+\delta)$ outside the same exceptional mass. The endpoints and exceptional departures cost~$O(M_t)$ each. This proves~\eqref{eq:predict}. The bounds used only information available before each slot. Union bounds over possible run starts and the density factor~$e^{2L^2}$ preserve an exception of size~$e^{-cL^4}$ with a smaller~$c$.
+
+\subsection{Weighting by the remaining paths}\label{sec:moment}
+We now bound~$Q_t$. The square summability of~$H_t$ in~\eqref{eq:M} suggests aiming for~$Q_t\preceq \Lambda_t^2$. Ordinary squared norm transport gives only one factor of~$H_t$, the chance of reaching the target. A change of scale by the remaining path weight supplies the other factor. We keep an explicit error for rows far from the critical fixed point.
+
+Fix a launch prefix through~$a_t$ from the support of the actual word law. Start a raw continuation~$\gamma$ there, with the actual incoming dart. Remove the time limit of the word. Write~$y_s$ for the successive vertices,~$y_0=a_t$. Use~$H_s'$ for the remaining Green entry to~$v$ with all fixed deletions through arrival at~$y_s$ imposed. In particular~$H_0'=H_t$. Stop at~$\sigma$ upon fixed failure, erasure of~$v$,~$H_s'\ge\tau_0$ or the cutoff at~$2S$ for the fresh prefix and continuation together. Stop before expanding a row with a missing or erased vertex. At a fixed failure or an already erased target the difference vanishes. A visit to the still present target has~$H_s'\ge1$.
+
+Before stopping, the child graphs delete the current vertex and possibly other vertices. Splitting simple paths at the first edge therefore gives~$\E_i H_{si}'\le H_s'$, using zero for missing or blocked children. Consequently the probability of reaching~$H_s'\ge\tau_0$ is at most~$H_t/\tau_0$. The cutoff costs at most~$e^{-10L^4}$ since the fresh prefix costs at most~$S$.
+
+Put~$a=\Lambda_t$,~$w_s^2=\prod_{k<s}\omega_{y_k}$ and~$T_s=w_s(a+H_s')^{-\sigma_*}\Psi_s$, restarting the alternating sign at the launch. Up to the stop the diagonal coefficients of its recursion are
+\begin{equation}\label{eq:tiltrow}
+ K_i= h_i^{\sigma_*} k_i\,,\qquad
+ h_i=\frac{a+H_{si}'}{a+H_s'}\,,\qquad
+ k_i=\frac{(1-J^2)b_i}{\sqrt\omega}\frac{g(X)}{g(X_i)}\,.
+\end{equation}
+The lifted coefficients are~$\wt K_i$. Indeed~$h_i$ is independent of the varying vacancies, and~$w_{s+1}=\sqrt\omega\,w_s$. We have~$\bar h\le1$, so~\eqref{eq:tilt} applies.
+
+\paragraph{Checking the squared bound.}
+Use~$B^2+l_h^2$ as the squared offset for~$T$, with~$B$ as in~\eqref{eq:cancel}. Take~$b=C_0 m_*$ for a sufficiently large fixed~$C_0$. Mark by~$\Pi$ the diagonal entries where~$J=0$ and~$B>\epsilon_0'/b$, with~$\epsilon_0'>0$ a sufficiently small fixed constant. Blocked entries have~$K_i=0$. On marked entries the coefficients have polynomial bounds. It remains to prove on unmarked live entries that
+\begin{equation}\label{eq:goodrow}
+ \E_i K_i^2\le1-(c/m_*)(B^2+l_h^2)\,.
+\end{equation}
+
+Let~$V_X=\E_i |X_i-\bar X_{\rm child}|^2$. For a critical row on constant children,~\eqref{eq:nonexpansion} bounds the output offset by the input offset. At the two child means the first-order terms in the centered displacements cancel by symmetry. Taylor expansion and~\eqref{eq:slopes} thus give
+\begin{equation*}
+ |X|\le |\bar X_{\rm child}|+C(V_X+\rho)\,,\qquad
+ |X|^2\le\E_i|X_i|^2-V_X+O(B^3)\,.
+\end{equation*}
+We have~$\E_i b_i^2/\omega\le1-c B^2$ by the critical chord estimate and~$e^{-\rho/5}/\omega\le e^{-\rho/10}$. Also~$b_i^2/\omega=1+O(B)$. Expand the ratio of the two quadratic factors in~\eqref{eq:tiltrow}. This gives
+\begin{align*}
+ \E_i k_i^2
+ &\le 1-cB^2+2b\big(|X|^2-\E_i|X_i|^2\big)+O(bB^3+b^2B^4)\\
+ &\le 1-c' B^2-b V_X\,,
+\end{align*}
+using~$bB\le\epsilon_0'$. Moreover~$\Var_i(k_i^2)\lesssim V_X$. Indeed the chord formula gives~$|b_i-b_j|\lesssim |X_i-X_j|$, and~$g$ is uniformly Lipschitz on these child tuples. By~\eqref{eq:tilt},~$\E_i h_i^{2\sigma_*}\le1-c l_h^2/m_*$ and~$\Var_i(h_i^{2\sigma_*})\lesssim l_h^2$. The covariance costs~$C\sqrt{V_X}\,l_h$. Absorb it by~$b V_X$ and the loss in~$l_h^2/m_*$, choosing~$C_0$ large. Here~$\E_i k_i^2$ is bounded below by a positive constant on the small box. This proves~\eqref{eq:goodrow}.
+
+The remaining bound in~\eqref{eq:row} follows by Taylor expansion at the critical tuple and~$h=\mathbf1$, with polynomial constants outside the small box. For the analytic extension compute~$X$ by the live recursion before multiplying by~$1-J^2$. The mean derivative in the offsets vanishes at neutrality for~$h=\mathbf1$, since the chord mean has a maximum there and~$g$ has no linear term. For arbitrary~$h$ this derivative is~$O(P l_h)$ by~\eqref{eq:tilt}. Section~\ref{sec:transport} now gives~\eqref{eq:pert}--\eqref{eq:car}.
+
+\paragraph{The resulting bound.}
+Write~$\mathcal E_s(T)$ for the energy in Lemma~\ref{lem:transport} with the enlarged squared offset. Then
+\begin{equation*}
+ w_s^2(a+H_s')^{-2\sigma_*}\mathcal E_s(\Psi)\lesssim\mathcal E_s(T)\,.
+\end{equation*}
+Indeed the scaled child difference equals
+\begin{equation*}
+ \frac{h_i^{\sigma_*}}{\sqrt\omega}(T_{si}-T_s)
+ +\left(\frac{h_i^{\sigma_*}}{\sqrt\omega}-1\right)T_s\,,
+\end{equation*}
+and the second coefficient is~$O(l_h+\rho)$ by~\eqref{eq:tilt}. On the rows counted by~$Q_t$ we have~$a+H_s'\le3a$. The nominal mass through such a row is its raw mass times~$w_s^2$. At termination the squared norm of~$T_\sigma$ has expectation~$\preceq H_t+\delta$, by the two stopping probabilities and~$a\ge\delta$. Thus~\eqref{eq:back}, multiplied by~$(3a)^{2\sigma_*}$, gives
+\begin{equation}\label{eq:qcost}
+ Q_t\preceq \Lambda_t^2+\E_\gamma\sum_{s<\sigma}w_s^2\norm{\Pi_s \Psi_s}^2\,,
+\end{equation}
+using~$a^{2\sigma_*}\le e a$ for~$a\ge\delta$. In this estimate we may replace~$\norm{\Pi_s \Psi_s}^2$ by any nonnegative~$I_s$ satisfying
+\begin{equation}\label{eq:exc}
+ \norm{\Pi_s \Psi_s}^2\preceq D_s(\Psi_s)^2+I_s\,,
+\end{equation}
+provided the additional seminorms obey~\eqref{eq:car}. Indeed the weighted seminorm in the transport estimate is~$D_s(T_s)$, and~\eqref{eq:variation} absorbs its total cost before multiplication by~$(3a)^{2\sigma_*}$, on choosing~$\gamma$ in~\eqref{eq:car} small enough.
+
+\subsection{Rows away from the fixed point}\label{sec:away}
+It remains to bound the error in~\eqref{eq:qcost}. A row far from the fixed point has an appreciable chance of failure within a short walk. We first turn this observation into a bound on~$\Pi$. We then sum the failure probabilities along a single simple path.
+
+\paragraph{A short walk.}
+Probe a real angle~$Y$ by following its nominal recursion, counting a missing or erased site or a random stop as failure. For every~$k\ge0$,
+\begin{equation}\label{eq:neutral}
+ |Y-y_*|^2\lesssim (k+1)^{-1}+\PP_\pi(\text{failure by depth }k)\,.
+\end{equation}
+Indeed integrate~\eqref{eq:deficit} from the constant critical tuple and use Cauchy--Schwarz. For~$r=\E_i|Y_i-y_*|^2$ the critical squared offset is at most~$\phi(r)=r-cr^2$. Choose~$c>0$ small so that~$\phi$ is increasing and 1-Lipschitz on the full range. By~\eqref{eq:slopes} the actual squared offset is at most~$\omega\phi(r)+C(1-\omega)$, also when we raise the activity and retain the original survival probability. Iterating gives~\eqref{eq:neutral}. Indeed~$\phi^{\circ k}(C_*)\lesssim1/(k+1)$ for an upper bound~$C_*$ on squared offsets, and the Lipschitz bound propagates each failure cost with its nominal probability.
+
+On a marked coordinate either~$\rho\gtrsim b^{-2}$ or some child offset has magnitude~$\gtrsim b^{-1}$. In the first case a random stop already has probability~$\gtrsim b^{-2}$. In the second, the specified child gets mass at least~$31/(32d)$. Thus the two failure probabilities by depth~$R_0=\lceil C b^2\rceil+3$ sum to at least~$4\lambda_0$ for~$\lambda_0=c'/b^2$, by taking~$C$ large and~$c'$ small. Set~$\tau_0=\lambda_0/4$. Before the stop in Section~\ref{sec:moment} the mass of probes reaching~$v$ at or before first failure is at most~$H_s'<\tau_0$ per recursion. Each has followed a simple path in the remaining graph up to that visit.
+
+\paragraph{Charging failures.}
+At~$s=0$ take~$I_s=\norm{\Psi_s}^2\preceq M_t^2$. Suppose~$s>0$, put~$y=y_s$ and~$K=G_{\le R_0+1}$. Abbreviate the probabilities of~\eqref{eq:hazard} and~\eqref{eq:hazardpi} with window~$R_0+1$ by~$r_i,r_i^\pi$. In~$r_s^\pi(\gamma)$ test repeats against~$y_0,\ldots,y_s$ and the subsequent walk. Let~$q_p(y)$ be the total weight~$d^{-|\pi|}$ of simple paths~$\pi$ of length at most~$R_0+1$ from~$y$ avoiding~$v$, stopped at their first visit to a pivot of~$p$ strictly before~$v$. In either recursion the remaining first failures have mass at most a constant times
+\begin{equation}\label{eq:markers}
+ K(y,D)+K(y,A_\chi)+\sum_z K(y,z)J_z+r_s^\pi(\gamma)+q_p(y)\,.
+\end{equation}
+The first three terms cover the permanent prior, the fresh word before launch, and varying vacancies. A random stop, a missing slot or a repeat on the continued walk costs~$r_s^\pi(\gamma)$. A hit of an earlier outer pivot costs~$q_p(y)$. For failure at a neighbor erased by an earlier departure, append the edge to the responsible pivot, stopping sooner if a repeat or an earlier pivot has already occurred. A pivot on~$p$ or~$\gamma$ is already absent and cannot be the preceding live vertex. A pivot on the probe did not erase its own chosen slot. Thus the edge is nonreversing and has nominal probability at least~$31/(32d)$, so the extension costs only a constant factor. First-failure prefixes are disjoint for each assignment and recursion.
+
+Multiply the bound for each marked coordinate by the squared modulus of that coordinate of~$\Psi_s$ and sum. In the term with~$J_z$ write~$J_z \Psi_s=\wt J_z \Psi_s+(J_z-\wt J_z)\Psi_s$. Include in~$D_s(w)^2$ for both signs
+\begin{equation}\label{eq:Jextra}
+ \sum_z K(y,z)\norm{(\wt J_z-J_z)w}^2\,.
+\end{equation}
+For unit~$w$ its expected sum from any subtree root~$x'$ is at most~$C\alpha^2(GK\bar s)(x')\preceq\alpha^2$, by~\eqref{eq:J} and~\eqref{eq:bubble}. This is allowed in~\eqref{eq:car}. Commute~$\wt J_z$ through~$\wt W_s$ to act on~$u$. Thus~\eqref{eq:exc} holds with
+\begin{align*}
+ I_s={}&\big(K(y,D)+K(y,A_\chi)+r_s^\pi(\gamma)+q_p(y)\big)\norm{\Psi_s}^2\\
+ &+\sum_z K(y,z)\norm{\wt W_s\wt J_z u}^2\,.
+\end{align*}
+The inputs~$u,\wt J_z u$ are fixed independently of~$p$. The weight~$\mu(z)=\norm{\wt J_z u}^2$ has~$b(\mu)\le P$. Indeed each diagonal assignment uses at most~$R$ lists of accessibility at most~$S$. Average against the squared coordinates of~$u$ and use~\eqref{eq:J} for the perturbation to obtain~$b(\mu)\le 2RS+C\alpha^2 b(\bar s)$.
+
+\paragraph{Two cuts of one path.}
+We show that
+\begin{equation}\label{eq:totalcost}
+ \mathcal S\left(\E_\gamma\sum_{s<\sigma}w_s^2 I_s\right)\preceq1\,.
+\end{equation}
+The initial term follows from~\eqref{eq:M}. Fix~$\chi,t$ and a continuation of positive length~$s$ to~$y$. In each term of~$I_s$, the extra multiplier~$\wt{g(X)}$ costs at most~$P$ in norm. We can therefore use the split sum in the proof of~\eqref{eq:join} for the change on deleting~$v$ at~$y$. All earlier fresh and continuation erasures are now fixed. Retain just the splits for which~$s<\sigma$.
+
+Expand the residual Green entry from~$v$ to~$y$ and concatenate the resulting path to~$p$ to get a simple path~$\eta:x\to v\to y$. The continuation has avoided~$v$ and the earlier pivots of~$p$, and the residual path avoids the earlier pivots of the continuation. Hence~$\xi=\eta\overleftarrow\gamma$ is a simple path from~$x$ to~$a_t$. It has two cuts, at~$v$ and at~$y=\xi_j$ with~$j=|\eta|$. The second cut determines the continuation, including its incoming dart at~$y$, independently of the first cut. In particular
+\begin{equation}\label{eq:twohazards}
+ r_s^\pi(\gamma)=r_s^\pi(\overleftarrow\xi),\qquad
+ q_p(y)\le C_d\sum_{h=0}^{\min(j,R_0+1)}d^{-h}r_{j-h}(\xi)\,.
+\end{equation}
+For the inequality strip the longest initial retreat of the probe along~$\eta$. The retreat alone cannot hit an earlier pivot of~$p$ since the probe avoids~$v$. Its next edge is nonreversing relative to the shortened prefix. The rest of the probe hits an earlier pivot and so forces a repeat. For each retreat length these paths are prefix-free since they stop at the first such pivot.
+
+All the resulting weights are independent of the first cut. Apply~\eqref{eq:sharing} to sum over that cut, for each fixed input. Keep the survival product~$w_s^2$ on the reversed suffix for the first probability in~\eqref{eq:twohazards} and bound it by one elsewhere. Each~$\xi,j$ has combined path weight~$d^{-|\xi|}$. Thus, up to polynomial factors and the exceptions below, we are left with
+\begin{equation*}
+ \sum_{\xi:x\to a_t}d^{-|\xi|}\sum_{0\le j<|\xi|}
+ \left[(K(D+A_\chi+\mu))(\xi_j)
+       +w_s^2 r_s^\pi(\overleftarrow\xi)
+       +\sum_{h=0}^{\min(j,R_0+1)}d^{-h} r_{j-h}(\xi)\right],
+ \qquad s=|\xi|-j\,.
+\end{equation*}
+The inner sum is polynomially bounded on typical paths. For the first term apply the restart bound in Lemma~\ref{lem:green}, since~$b(K(D+A_\chi+\mu))\preceq1$ by~\eqref{eq:bubble}. For the second apply~\eqref{eq:hazardpi} in reverse. For the third use~\eqref{eq:hazard} going forward and sum~$d^{-h}$ geometrically. This leaves~$P G(x,a_t)$. Summing over launches and integrating over~$\chi$ costs at most~$P(G\bar s)(x)\preceq1$.
+
+For exceptional prefixes~$\eta$ use the individual bound on each retained split and at most~$n$ splits. The exceptional paths in either direction, including paths with any exceptional prefix, have mass~$e^{-cL^4}$ after union over starts and lengths, since the mass of extensions at each length is bounded. The terms with~$\delta$ in~\eqref{eq:join} and discarded paths are negligible even after sums over lengths and word types. This proves~\eqref{eq:totalcost}.
+
+Combining~\eqref{eq:M}, \eqref{eq:qcost} and~\eqref{eq:totalcost} gives~$\mathcal S Q_t\preceq1$, taking~$Q_t=0$ off ordinary rows. Integrate~\eqref{eq:predict} and convert back to angles by~\eqref{eq:raise}. This proves~\eqref{eq:one}. All row bounds, stopping thresholds and path estimates were fixed independently of~$\alpha,\beta$. Choose the error allowance in~\eqref{eq:car} small enough for the finitely many absorptions, then~$\beta$ and finally~$\alpha$. All three may be inverse polynomials. This completes Proposition~\ref{prop:one} and the proof of Theorem~\ref{thm:main}.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{.52em}
+\bibitem{BGJ}
+Ferenc Bencs, Leslie Ann Goldberg, Matthew Jenssen, Mark Jerrum, G\'abor Pete, Guus Regts and Yitong Yin.
+\emph{On the self-intersection time of non-backtracking random walks}.
+\href{https://arxiv.org/abs/2608.09729v1}{arXiv:2608.09729v1}, 2026.
+
+\bibitem{CCYZ}
+Xiaoyu Chen, Zongchen Chen, Yitong Yin and Xinyuan Zhang.
+\emph{Rapid mixing at the uniqueness threshold}.
+\href{https://arxiv.org/abs/2411.03413v3}{arXiv:2411.03413v3}, 2026.
+
+\bibitem{CJMYZ}
+Xiaoyu Chen, Zhe Ju, Tianshun Miao, Yitong Yin and Xinyuan Zhang.
+\emph{Edge-tilting field dynamics: Rapid mixing at the uniqueness threshold and optimal mixing for Swendsen--Wang dynamics}.
+\href{https://arxiv.org/abs/2604.10525v3}{arXiv:2604.10525v3}, 2026.
+
+\bibitem{CJ}
+Zongchen Chen and Tianhui Jiang.
+\emph{Improved mixing of critical hardcore model}.
+\href{https://arxiv.org/abs/2505.07515v2}{arXiv:2505.07515v2}, 2026.
+
+\bibitem{GSV}
+Andreas Galanis, Daniel \v{S}tefankovi\v{c} and Eric Vigoda.
+\href{https://doi.org/10.1017/S0963548315000401}{Inapproximability of the partition function for the antiferromagnetic Ising and hard-core models}.
+\emph{Combinatorics, Probability and Computing} 25, 500--559, 2016.
+
+\bibitem{JLY}
+Zhe Ju, Jingcheng Liu and Yitong Yin.
+\emph{Fine-grained complexity across the computational phase transition}.
+\href{https://arxiv.org/abs/2611.02702v1}{arXiv:2611.02702v1}, 2026.
+
+\bibitem{LLY}
+Liang Li, Pinyan Lu and Yitong Yin.
+\href{https://doi.org/10.1137/1.9781611973105.5}{Correlation decay up to uniqueness in spin systems}.
+In \emph{SODA}, pp.~67--84, 2013.
+We cite \href{https://arxiv.org/abs/1111.7064v3}{arXiv:1111.7064v3}.
+
+\bibitem{PR}
+Han Peters and Guus Regts.
+\href{https://doi.org/10.1307/mmj/1541667626}{On a conjecture of Sokal concerning roots of the independence polynomial}.
+\emph{Michigan Mathematical Journal} 68, 33--55, 2019.
+We cite \href{https://arxiv.org/abs/1701.08049v3}{arXiv:1701.08049v3}.
+
+\bibitem{fixed}
+\href{https://github.com/KeShih/critical-counting/blob/a206ac22206248505561189c10c9eba3f3730944/paper/Critical_Ising_and_Hard_Core_Compact_Proof.pdf}{\emph{Critical Ising and Hard-Core Counting}}.
+Earlier manuscript, \texttt{KeShih/critical-counting}, revision \texttt{a206ac2}, 2026.
+
+\bibitem{SSSY}
+Alistair Sinclair, Piyush Srivastava, Daniel \v{S}tefankovi\v{c} and Yitong Yin.
+\href{https://doi.org/10.1007/s00440-016-0708-2}{Spatial mixing and the connective constant: Optimal bounds}.
+\emph{Probability Theory and Related Fields} 168, 153--197, 2017.
+We cite \href{https://arxiv.org/abs/1410.2595v1}{arXiv:1410.2595v1}.
+
+\bibitem{Sly}
+Allan Sly.
+\href{https://doi.org/10.1109/FOCS.2010.34}{Computational transition at the uniqueness threshold}.
+In \emph{FOCS}, pp.~287--296, 2010.
+
+\bibitem{SlySun}
+Allan Sly and Nike Sun.
+\href{https://doi.org/10.1109/FOCS.2012.56}{The computational hardness of counting in two-spin models on~$d$-regular graphs}.
+In \emph{FOCS}, pp.~361--369, 2012.
+
+\bibitem{W}
+Dror Weitz.
+\href{https://doi.org/10.1145/1132516.1132538}{Counting independent sets up to the tree threshold}.
+In \emph{STOC}, pp.~140--149, 2006.
+Numbering follows the \href{https://web.stanford.edu/~montanar/TEACHING/Stat375/papers/weitz2.pdf}{full version}.
+
+\bibitem{YZ}
+Yitong Yin and Xinyuan Zhang.
+\emph{Deterministic approximate counting beyond bounded degree}.
+\href{https://arxiv.org/abs/2611.41741v1}{arXiv:2611.41741v1}, 2026.
+\end{thebibliography}
+
+\end{document}
