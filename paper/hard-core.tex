@@ -73,9 +73,9 @@ We give a deterministic quasipolynomial-time approximation scheme for the hard-c
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
-Let~$G=(V,E)$ be a simple graph on~$n\ge1$ vertices with maximum degree at most a fixed~$\Delta\ge3$. Give vertex~$v$ a nonnegative rational activity~$\lambda_v$. Write~$Z(G)$ for the hard-core partition function and~$\lambda_c$ for the critical activity on the infinite~$\Delta$-regular tree,
+Let~$G=(V,E)$ be a simple graph on~$n\ge1$ vertices with maximum degree at most a fixed~$\Delta\ge3$. Let~$\lambda=(\lambda_v)_{v\in V}$ be a vector of nonnegative rational activities. The hard-core partition function and the critical activity on the infinite~$\Delta$-regular tree are
 \begin{equation*}
- Z(G)=\sum_{I\text{ independent}}\prod_{v\in I}\lambda_v\,,
+ Z_G(\lambda)=\sum_{I\text{ independent}}\prod_{v\in I}\lambda_v\,,
  \qquad
  \lambda_c=\frac{(\Delta-1)^{\Delta-1}}{(\Delta-2)^\Delta}\,.
 \end{equation*}
@@ -83,7 +83,7 @@ Let~$G=(V,E)$ be a simple graph on~$n\ge1$ vertices with maximum degree at most 
 \begin{theorem}\label{thm:main}
 Suppose~$0\le\lambda_v\le\lambda_c$ for every vertex~$v$. Given a rational~$0<\eps<1$, a deterministic algorithm returns~$\wh Z$ with
 \begin{equation*}
- |\wh Z-Z(G)|\le\eps Z(G)
+ |\wh Z-Z_G(\lambda)|\le\eps Z_G(\lambda)
 \end{equation*}
 in time~$(n/\eps)^{\log^C(n/\eps)}$ after a linear scan of the input, where~$C=C(\Delta)$.
 \end{theorem}
@@ -115,7 +115,7 @@ A long interval can delete many sites. The estimates on simple paths in Section~
 A vertex deletion gives one factor of the partition function. We express this factor in terms of the neighbors' vacancy probabilities. The same calculation at each neighbor gives a recursion in which a branch records both the vertices visited and the neighbors already tested. Our aim is to compute with many branches at once.
 
 \paragraph{Vacancies and angles.}
-Give each independent set probability proportional to its weight. At a vertex~$v$ write~$\lambda=\lambda_v$. For occupancy probability~$p$ and odds~$R=p/(1-p)$ use the angle
+Give each independent set probability proportional to its weight. In the recursion at a single vertex~$v$, we abbreviate~$\lambda_v$ to~$\lambda$. For occupancy probability~$p$ and odds~$R=p/(1-p)$ use the angle
 \begin{equation*}
  Y=\atanh\sqrt p=\asinh\sqrt R\,,\qquad 1-p=\sech^2Y\,.
 \end{equation*}
@@ -128,11 +128,11 @@ After the first descent the predecessor is absent, leaving~$d=\Delta-1$ ordered 
  F(y)=\asinh\left(\sqrt\lambda\prod_{i=1}^d\sech y_i\right),\qquad
  0\le F(y)\le A_0=\asinh\sqrt{\lambda_c}<2\,.
 \end{equation}
-Only the top vertex can have~$\Delta$ children. Its inverse vacancy probability is
+Only the top vertex~$v$ can have~$\Delta$ children. Its inverse vacancy probability is
 \begin{equation*}
- \frac{Z(G)}{Z(G-v)}=1+\lambda\prod_i\sech^2 y_i\,.
+ \frac{Z_G(\lambda)}{Z_{G-v}(\lambda)}=1+\lambda_v\prod_i\sech^2 y_i\,.
 \end{equation*}
-Delete the vertices in a fixed order. Multiplying these ratios gives~$Z(G)$ and requires at most~$n\Delta$ directed root queries.
+In partition functions on subgraphs, $\lambda$ denotes the activities restricted to the remaining vertices. Delete the vertices in a fixed order. Multiplying these ratios gives~$Z_G(\lambda)$ and requires at most~$n\Delta$ directed root queries.
 
 \paragraph{The critical estimate.}
 We write~$a\lesssim b$ for~$a\le C_\Delta b$. We measure errors in the child angles by their root mean square. This gives a bound even for predictions outside the interval of possible angles. Writing~$p_i=\tanh^2 y_i$ and~$D=\prod_i(1-p_i)^{-1}$ gives
@@ -294,7 +294,7 @@ For every odd~$k$, the difference~$p^k-z^k$ has the sign of~$p-z$ and magnitude 
 We can now try successive orders and stop as soon as the computed residuals imply the requested accuracy. The approximation result will bound the number of trials.
 
 \paragraph{Precision.}
-Round the rational tolerance~$\eps$ down to a power of two within a factor of four using the bit lengths of its numerator and denominator. Approximate each~$\lambda_v=a/b$ from below within~$\eps/(64n)$. For~$k=\lceil\log_2(1024n/\eps)\rceil$ and~$u=2^{\max(0,\operatorname{bitlength}(b)-k)}$, use~$\lfloor a/u\rfloor/\lceil b/u\rceil$. This takes a linear scan since~$a/b\le4$, with loss at most~$5u/b$ if~$u>1$. The log partition function changes by at most~$\eps/64$ since~$\partial_{\lambda_v}\log Z(G)=Z(G-N[v])/Z(G)\le1$, where~$N[v]$ is the closed neighborhood. From now on use these rounded inputs.
+Round the rational tolerance~$\eps$ down to a power of two within a factor of four using the bit lengths of its numerator and denominator. Approximate each~$\lambda_v=a/b$ from below within~$\eps/(64n)$. For~$k=\lceil\log_2(1024n/\eps)\rceil$ and~$u=2^{\max(0,\operatorname{bitlength}(b)-k)}$, use~$\lfloor a/u\rfloor/\lceil b/u\rceil$. This takes a linear scan since~$a/b\le4$, with loss at most~$5u/b$ if~$u>1$. The log partition function changes by at most~$\eps/64$ since~$\partial_{\lambda_v}\log Z_G(\lambda)=Z_{G-N[v]}(\lambda)/Z_G(\lambda)\le1$, where~$N[v]$ is the closed neighborhood. From now on use these rounded inputs.
 
 \paragraph{The algorithm.}
 Try~$l=1,2,4,\ldots$, and at each~$l$ try~$h=1,\ldots,l$. Set
