@@ -14,7 +14,7 @@ $$
 
 After a linear scan of the input, the algorithm gives relative error at most $\varepsilon$ in $O((n/\varepsilon)^{64})$ bit operations.
 
-## A QPTAS for the Hard-Core Model at the Tree Uniqueness Threshold
+## A QPTAS for the critical Hard-Core Model
 
 [Hard-core paper (PDF)](paper/hard-core.pdf) · [LaTeX](paper/hard-core.tex)
 
