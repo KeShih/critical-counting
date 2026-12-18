@@ -1,0 +1,41 @@
+@Prop31.hardcore_qptas : ∀ {Δ : ℕ},
+  3 ≤ Δ →
+    ∃ C' K',
+      ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],
+        (∀ (v : Fin n), G.degree v ≤ Δ) →
+          ∀ (ε : ℚ),
+            0 < ε →
+              ε < 1 →
+                |↑(HardCore.Alg.hcAlg G Δ ε) / CriticalCounting.hcZ G (CriticalCounting.lamC (Δ - 1)) Finset.univ - 1| ≤
+                    ↑ε ∧
+                  (Cost.hcAlgM G Δ ε).val = HardCore.Alg.hcAlg G Δ ε ∧
+                    ↑(Cost.hcAlgM G Δ ε).time ≤
+                      Real.exp (C' * (1 + Real.log ((↑n + 2) / ↑ε)) ^ K') +
+                        ↑(Cost.tAccQ (CriticalCounting.Ising.Cost.sizeQ ε))
+@Prop31.Final.prop31 : ∀ {d : ℕ}, 2 ≤ d → HardCore.Prop31 d
+@Prop31.Final.prop61 : ∀ {d : ℕ}, 2 ≤ d → Prop31.Lift.Prop61 d
+@Prop31.Final.hcAlgM_quasipoly_unconditional : ∀ {Δ : ℕ},
+  3 ≤ Δ →
+    ∃ C' K',
+      ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],
+        (∀ (v : Fin n), G.degree v ≤ Δ) →
+          ∀ (ε : ℚ),
+            0 < ε →
+              ε < 1 →
+                (Cost.hcAlgM G Δ ε).val = HardCore.Alg.hcAlg G Δ ε ∧
+                  ↑(Cost.hcAlgM G Δ ε).time ≤
+                    Real.exp (C' * (1 + Real.log ((↑n + 2) / ↑ε)) ^ K') +
+                      ↑(Cost.tAccQ (CriticalCounting.Ising.Cost.sizeQ ε))
+'CriticalCounting.Walks.Prop31.hardcore_qptas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Walks.Prop31.Final.prop31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Walks.Prop31.Final.prop61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Walks.Prop31.Final.hcAlgM_quasipoly_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalCounting.Walks.HardCore.Alg.hcAlg_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Walks.Prop31.Top.prop31_of_scaleTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Walks.Prop31.Scale.oneScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Walks.Prop31.Lift.lemma41_of_prop61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Walks.Prop31.Transport.lemma71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Walks.Prop31.Geom.pathBound_words_I51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Walks.Prop31.Concrete8.lemma81_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
