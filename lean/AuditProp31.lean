@@ -4,11 +4,9 @@ import CriticalCounting.Walks.Prop31.Everything
 
 open CriticalCounting.Walks
 
-#check @Prop31.hardcore_qptas
 #check @Prop31.Final.prop31
 #check @Prop31.Final.prop61
 #check @Prop31.Final.hcAlgM_quasipoly_unconditional
-#print axioms Prop31.hardcore_qptas
 #print axioms Prop31.Final.prop31
 #print axioms Prop31.Final.prop61
 #print axioms Prop31.Final.hcAlgM_quasipoly_unconditional

@@ -37,8 +37,8 @@ Everything after the rounding depends on `ε` only through `gridExp ε ≤ log�
 
 * **Conditional here; discharged elsewhere.** The time bound below assumes `Prop31 (Δ − 1)` (Proposition 3.1),
   passed as a hypothesis. Since 2026-12-17 the proposition is proved (`Walks.Prop31.Final.prop31`) and the
-  unconditional bound is `Walks.Prop31.Final.hcAlgM_quasipoly_unconditional` (with accuracy:
-  `Walks.Prop31.hardcore_qptas`). The remarks that follow describe this conditional statement.  Being a hypothesis, not an axiom, it does not appear in
+  unconditional bound is `Walks.Prop31.Final.hcAlgM_quasipoly_unconditional`.
+  The remarks that follow describe this conditional statement.  Being a hypothesis, not an axiom, it does not appear in
   `#print axioms`.  Without it no time bound is proved: the driver may run every trial up to the cap
   `ordCap` before the brute-force fallback (the trials alone may cost `2^{O((n + log(1/ε))²)}`).
 * **Cost model.** `time` is the charged cost of the monadic mirror `hcAlgM` in the `TimeM` writer

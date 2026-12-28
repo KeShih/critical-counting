@@ -1,0 +1,49 @@
+@hardcore_fptas : ∀ {Δ : ℕ},
+  3 ≤ Δ →
+    ∃ K P,
+      ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],
+        (∀ (v : Fin n), G.degree v ≤ Δ) →
+          ∀ (ε : ℚ),
+            0 < ε →
+              ε ≤ 1 →
+                have x := FPTASInput.ofGraph n G ⌈1 / ε⌉₊;
+                |↑(MilestoneAAsm.pureFixed Δ K x) / Z G (lamc (Δ - 1)) Finset.univ - 1| ≤ ↑ε ∧
+                  (MilestoneAAsm.mirrorFixed Δ K x).val = MilestoneAAsm.pureFixed Δ K x ∧
+                    (MilestoneAAsm.mirrorFixed Δ K x).time ≤ Polynomial.eval (n + ⌈1 / ε⌉₊) P
+'CritFPTAS.hardcore_fptas' depends on axioms: [propext, Classical.choice, Quot.sound]
+CA1V2J.Asm.headline : MilestoneAHeadline MSA.κA MilestoneAAsm.pureFixed MilestoneAAsm.mirrorFixed
+'CritFPTAS.CA1V2J.Asm.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CritFPTAS.MilestoneAHeadline : (κ : ℕ → Type) →
+  [∀ (Δ : ℕ), Countable (κ Δ)] →
+    ((Δ : ℕ) → κ Δ → FPTASInput → ℚ) → ((Δ : ℕ) → κ Δ → FPTASInput → CriticalCounting.Ising.Cost.TimeM ℚ) → Prop :=
+fun κ [∀ (Δ : ℕ), Countable (κ Δ)] core coreM => ∀ (Δ : ℕ), 3 ≤ Δ → MilestoneAConsts Δ (κ Δ) (core Δ) (coreM Δ)
+def CritFPTAS.MilestoneAConsts : ℕ →
+  (κ : Type) → [Countable κ] → (κ → FPTASInput → ℚ) → (κ → FPTASInput → CriticalCounting.Ising.Cost.TimeM ℚ) → Prop :=
+fun Δ κ [Countable κ] core coreM => ∃ K P, MilestoneA Δ (core K) (coreM K) P
+structure CritFPTAS.MilestoneA (Δ : ℕ) (alg : FPTASInput → ℚ) (algM : FPTASInput → CriticalCounting.Ising.Cost.TimeM ℚ)
+  (P : Polynomial ℕ) : Prop
+number of parameters: 4
+fields:
+  CritFPTAS.MilestoneA.val_eq : ∀ (x : FPTASInput), (algM x).val = alg x
+  CritFPTAS.MilestoneA.accuracy : ∀ (x : FPTASInput),
+      FPTASInput.Admissible Δ x → 1 ≤ x.m → |↑(alg x) / Z x.graph (lamc (Δ - 1)) Finset.univ - 1| ≤ 1 / ↑x.m
+  CritFPTAS.MilestoneA.time_le : ∀ (x : FPTASInput), (algM x).time ≤ Polynomial.eval (inputEnc x).length P
+constructor:
+  CritFPTAS.MilestoneA.mk {Δ : ℕ} {alg : FPTASInput → ℚ} {algM : FPTASInput → CriticalCounting.Ising.Cost.TimeM ℚ}
+    {P : Polynomial ℕ} (val_eq : ∀ (x : FPTASInput), (algM x).val = alg x)
+    (accuracy :
+      ∀ (x : FPTASInput),
+        FPTASInput.Admissible Δ x → 1 ≤ x.m → |↑(alg x) / Z x.graph (lamc (Δ - 1)) Finset.univ - 1| ≤ 1 / ↑x.m)
+    (time_le : ∀ (x : FPTASInput), (algM x).time ≤ Polynomial.eval (inputEnc x).length P) : MilestoneA Δ alg algM P
+def CritFPTAS.FPTASInput.ofGraph : (n : ℕ) → (G : SimpleGraph (Fin n)) → [DecidableRel G.Adj] → ℕ → FPTASInput :=
+fun n G [DecidableRel G.Adj] m =>
+  { n := n, edges := List.map (fun p => (↑p.1, ↑p.2)) {p | p.1 < p.2 ∧ G.Adj p.1 p.2}.toList, m := m }
+def CritFPTAS.lamc : ℕ → ℝ :=
+fun d => ↑d ^ d / (↑d - 1) ^ (d + 1)
+def CritFPTAS.Z.{u_1} : {V : Type u_1} → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℝ → Finset V → ℝ :=
+fun {V} G [DecidableRel G.Adj] lam S => ∑ I ∈ indepSets G S, lam ^ I.card
+def CritFPTAS.indepSets.{u_1} : {V : Type u_1} →
+  (G : SimpleGraph V) → [DecidableRel G.Adj] → Finset V → Finset (Finset V) :=
+fun {V} G [DecidableRel G.Adj] S => Finset.filter (IsIndep G) S.powerset
+def CritFPTAS.IsIndep.{u_1} : {V : Type u_1} → SimpleGraph V → Finset V → Prop :=
+fun {V} G I => ∀ x ∈ I, ∀ y ∈ I, ¬G.Adj x y

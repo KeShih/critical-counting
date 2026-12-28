@@ -144,7 +144,6 @@ import CriticalCounting.Walks.Prop31.Glue.Subtree
 import CriticalCounting.Walks.Prop31.Glue.TrialJ
 import CriticalCounting.Walks.Prop31.Glue.TrialSub
 import CriticalCounting.Walks.Prop31.Glue.Unitary
-import CriticalCounting.Walks.Prop31.Headline
 import CriticalCounting.Walks.Prop31.Join.All
 import CriticalCounting.Walks.Prop31.Join.Convert
 import CriticalCounting.Walks.Prop31.Join.ConvLift

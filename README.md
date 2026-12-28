@@ -14,17 +14,19 @@ $$
 
 After a linear scan of the input, the algorithm gives relative error at most $\varepsilon$ in $O((n/\varepsilon)^{64})$ bit operations.
 
-## A QPTAS for the critical Hard-Core Model
+## An FPTAS for the critical Hard-Core Model
 
-[Hard-core paper (PDF)](paper/hard-core.pdf) · [LaTeX](paper/hard-core.tex) · [Lean (common activity $\lambda_c$)](#lean-verification-of-the-hard-core-result)
+[Lean](lean/CritFPTAS.lean) · [Proof](lean/CritFPTAS) · [Axiom audit](lean/audit/axioms_fptas.txt) · [Verification](#lean-verification-of-the-hard-core-result)
 
-For each fixed maximum degree bound $\Delta \ge 3$, we give a deterministic quasipolynomial-time approximation scheme for the hard-core partition function. The rational activities may vary independently across vertices, including zero and the critical activity.
+For each fixed maximum degree bound $\Delta \ge 3$, we give a deterministic FPTAS for the hard-core partition function at the tree uniqueness threshold. Every vertex has activity
 
 $$
-0 \le \lambda_v \le \lambda_c(\Delta) = \frac{(\Delta-1)^{\Delta-1}}{(\Delta-2)^\Delta}.
+\lambda_c(\Delta) = \frac{(\Delta-1)^{\Delta-1}}{(\Delta-2)^\Delta}.
 $$
 
-After a linear scan of the input, the algorithm achieves relative error at most $\varepsilon$ in time $(n/\varepsilon)^{\log^C(n/\varepsilon)}$, where $C$ depends only on $\Delta$.
+On a graph with $n$ vertices, the algorithm achieves relative error at most $\varepsilon$ with cost polynomial in $n$ and $1/\varepsilon$ in the [`TimeM` model](lean/CriticalCounting/Ising/Cost/TimeM.lean). The polynomial depends only on $\Delta$.
+
+The earlier hard-core paper ([PDF](paper/hard-core.pdf) · [LaTeX](paper/hard-core.tex)) gives a QPTAS for activities that may vary independently in $[0,\lambda_c(\Delta)]$.
 
 ## Lean verification of the Ising results
 
@@ -56,19 +58,17 @@ python3 checks/critical_ising.py --large
 
 ## Lean verification of the hard-core result
 
-The formalization covers Theorem 1 of the hard-core paper when every activity equals $\lambda_c$. The only hypothesis of [hardcore_qptas](lean/CriticalCounting/Walks/Prop31/Headline.lean#L37-L46) is $\Delta \ge 3$. For every simple graph on $n$ vertices with maximum degree at most $\Delta$ and every rational $0<\varepsilon<1$, the deterministic algorithm `hcAlg` returns $\widehat Z$ with
+The only hypothesis of [hardcore_fptas](lean/CritFPTAS.lean#L12-L19) is $\Delta \ge 3$. For every simple graph $G$ on $n$ vertices with maximum degree at most $\Delta$ and every rational $0<\varepsilon\le 1$, the deterministic algorithm [pureFixed](lean/CritFPTAS/MilestoneAAssembly.lean#L93) returns a rational number $\widehat Z$ with
 
 $$
 \left|\widehat Z / Z_G(\lambda_c) - 1\right| \le \varepsilon .
 $$
 
-Its cost in the [`TimeM` model](lean/CriticalCounting/Ising/Cost/TimeM.lean) is at most $\exp\bigl(C'(1+\log((n+2)/\varepsilon))^{K'}\bigr)$ plus the cost of reading $\varepsilon$, where $C'$ and $K'$ depend only on $\Delta$.
+Its [`TimeM` implementation](lean/CritFPTAS/MilestoneAAssembly.lean#L101-L102) returns the same value and has cost at most $P_\Delta(n+\lceil 1/\varepsilon\rceil)$. Both the algorithm's constants and the polynomial $P_\Delta$ are fixed before the graph and the accuracy are given.
 
-- The cost bound rests on Proposition 2.1, proved in Lean from the arguments of Sections 3–8. [Walks/Prop31](lean/CriticalCounting/Walks/Prop31) maps the sections to files and lists the places where the written argument had to be repaired or spelled out.
-- The Lean files follow an earlier draft and cite its numbering: Section $k$ there is Section $k-1$ of the hard-core paper, and its Proposition 3.1 is Proposition 2.1 here.
-- `TimeM` charges declared costs to a monadic mirror of the algorithm. It is not machine time. Known polynomial undercharges are listed in [NOTES.md](lean/CriticalCounting/Walks/NOTES.md).
-- If no trial passes the residual test, the algorithm sums over all $2^n$ subsets. Lean shows this can happen only when $n$ is polylogarithmic in $1/\varepsilon$, within the stated bound.
-- Activities that vary by vertex are not formalized.
+- [PartitionFunction.lean](lean/CritFPTAS/PartitionFunction.lean) defines $Z_G$ as the sum of $\lambda^{|I|}$ over independent sets $I$ of $G$.
+- [Spec.lean](lean/CritFPTAS/Spec.lean) encodes the graph by its vertex count and edge list, with accuracy parameter $m=\lceil 1/\varepsilon\rceil$ in unary.
+- [The proof on encoded inputs](lean/CritFPTAS/CA1V2_Asm_Done.lean) gives relative error at most $1/m$ and a polynomial cost bound in the input length. [MilestoneA.lean](lean/CritFPTAS/MilestoneA.lean#L357-L403) derives the bounds for graphs and rational $\varepsilon$.
 
 ## Reproduce the hard-core checks
 
@@ -77,8 +77,8 @@ From the repository root, run the following.
 ```sh
 cd lean
 lake exe cache get
-lake build CriticalCounting.Walks.Prop31.Headline
+lake build CritFPTAS
 lake env lean CheckHardCore.lean
 ```
 
-[CheckHardCore.lean](lean/CheckHardCore.lean) prints the statements, the definitions of $\lambda_c$, $Z_G$ and Proposition 2.1, and the axioms used by the proofs.
+[CheckHardCore.lean](lean/CheckHardCore.lean) prints the statements, the definitions of $\lambda_c$ and $Z_G$, the input encoding and the axioms used by the proofs. Both theorems use only `propext`, `Classical.choice` and `Quot.sound`.

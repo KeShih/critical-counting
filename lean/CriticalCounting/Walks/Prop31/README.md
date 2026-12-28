@@ -24,7 +24,6 @@ which are not part of the repository.
 | `Prop31.Final.prop61` | Proposition 6.1 ("one added word"), `Lift.Prop61 d` |
 | `Prop31.Final.prop31` | Proposition 3.1, `HardCore.Prop31 d` (the statement of `Walks/HardCore/Prop31.lean`, unchanged since 2026-12-14) |
 | `Prop31.Final.hcAlgM_quasipoly_unconditional` | `Cost.hcAlgM_quasipoly` without its `Prop31` hypothesis |
-| `Prop31.hardcore_qptas` (`Headline.lean`) | accuracy `\|Ẑ/Z − 1\| ≤ ε` (`hcAlg_correct`) and `TimeM` time `≤ exp(C′(1+log((n+2)/ε))^{K′}) + tAccQ(size ε)` for every graph of max degree ≤ Δ |
 
 `Everything.lean` imports all modules of this directory (≈ 366 files, ≈ 78k lines); it builds with no errors.
 No `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`; the only instances declared are on new types.

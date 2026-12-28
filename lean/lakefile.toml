@@ -1,6 +1,6 @@
 name = "CriticalCounting"
 version = "0.1.0"
-defaultTargets = ["CriticalCounting"]
+defaultTargets = ["CriticalCounting", "CritFPTAS"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -14,3 +14,7 @@ rev = "v4.33.1"
 [[lean_lib]]
 name = "CriticalCounting"
 globs = ["CriticalCounting", "CriticalCounting.+"]
+
+[[lean_lib]]
+name = "CritFPTAS"
+leanOptions = { autoImplicit = true, pp.unicode.fun = false }

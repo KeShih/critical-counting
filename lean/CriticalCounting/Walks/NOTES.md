@@ -7,7 +7,7 @@ paper for k = 3, …, 9 (Proposition 3.1 = Proposition 2.1, Proposition 6.1 = Pr
 Lemma 8.1 = Lemma 7.1). The draft treats the common activity λ_c only; the hard-core paper also allows activities that
 vary by vertex, which is not formalized.
 Scope (2026-12-14): §§1–3 (both algorithms, their accuracy and cost). **Update 2026-12-17:**
-Proposition 3.1 (§§4–9) is now **proved** in `Walks/Prop31/`, so the hard-core time bound is unconditional: `Walks.Prop31.hardcore_qptas`. See `Walks/Prop31/README.md`
+Proposition 3.1 (§§4–9) is now **proved** in `Walks/Prop31/`, so the hard-core time bound is unconditional: `Walks.Prop31.Final.hcAlgM_quasipoly_unconditional`. See `Walks/Prop31/README.md`
 (proof map, repairs) and `lean/AuditProp31.lean` → `lean/audit/axioms_prop31.txt`.
 Umbrella module: `CriticalCounting/Walks.lean` (121 modules). Axiom audit: `lean/AuditWalks.lean` →
 `lean/audit/axioms_walks.txt` (7501 constants, 5848 theorems, all standard axioms; headline statements printed
@@ -24,7 +24,6 @@ at the top). The Ising part is also published separately (`paper/ising.tex`, REA
 | Prop 3.1 | statement `HardCore.Prop31` (unchanged); proof `Walks.Prop31.Final.prop31` | **proved** (2026-12-17, §§4–9; ≈78k lines in `Walks/Prop31/`) |
 | Prop 3.1 ⇒ the computed driver only runs trials of order ≤ C(1+log((n+2)/ε))^K | `HardCore.Alg.hcAlg_accept_polylog` | proved, conditional |
 | Thm 1(2) hard-core time exp(C′(1+log((n+2)/ε))^K′) + O(size(ε)²) | `Walks.Prop31.Final.hcAlgM_quasipoly_unconditional` (conditional form `Cost.hcAlgM_quasipoly`), `Cost.hcAlgM_val` | **proved, unconditional** (TimeM model) |
-| Thm 1(2) together: accuracy + time, every graph of max degree ≤ Δ, Δ ≥ 3 | `Walks.Prop31.hardcore_qptas` | **proved** (TimeM model; only hypothesis Δ ≥ 3) |
 
 Key lemmas: Lemma 1.1 `norm_herd_sub_le`; Lemma 2.1 `Ising.portNet_ratio_eq`; Lemma 2.2 `Ising.TurnNet.Valid.lemma_2_2`
 (algebraic proof via the invariant `T ≤ κ − (κ−1)‖F^z‖₁`, no stochastic process); (2.6) `Ising.Table.table_hyps`;
