@@ -1,6 +1,6 @@
 # Polynomial-time Turing machines for Ising and hard-core
 
-For each fixed degree bound $\Delta \ge 3$, [`FPTASBoth.tagged_machine`](FPTASBoth.lean) gives one machine and one time polynomial for both models. A tag selects the model. With unary precision $m=\lceil 1/\varepsilon\rceil$, the rational output has relative error at most $1/m \le \varepsilon$.
+For each fixed degree bound $\Delta \ge 3$, [`FPTASBoth.tagged_machine`](FPTASBoth.lean) gives one machine and one time polynomial for both models. A tag selects the model. With unary precision $m=\left\lceil\frac{1}{\varepsilon}\right\rceil$, the rational output has relative error at most $\frac{1}{m} \le \varepsilon$.
 
 | Model | Input | Error and step bounds |
 | --- | --- | --- |
