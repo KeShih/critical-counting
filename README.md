@@ -1,41 +1,35 @@
-# Counting at the tree uniqueness threshold
+# Counting at the Tree Uniqueness Threshold
 
-For each fixed integer $\Delta \ge 3$, [a single deterministic multitape Turing machine](lean-tm2/FPTASBoth.lean#L14-L25) implements an FPTAS for each model. Its time polynomial depends only on $\Delta$.
+## Zero-Field Ising
 
-Let $G=(V,E)$ be a simple graph on $n$ vertices with maximum degree at most $\Delta$. For any $\varepsilon>0$, the machine takes $m=\left\lceil\frac{1}{\varepsilon}\right\rceil$ in unary and returns a rational estimate $\widehat Z$ satisfying
+[Paper](paper/ising.pdf) · [LaTeX](paper/ising.tex) · [Lean theorem](lean-tm2/FPTASBoth/Ising/RelativeError.lean#L10-L26) · [Exact arithmetic checks](checks/critical_ising.py)
 
-$$
-\left|\frac{\widehat Z}{Z}-1\right| \le \frac{1}{m} \le \varepsilon.
-$$
+An edge $e$ has weight $\beta_e$ for equal spins and weight one otherwise. Ferromagnetic and antiferromagnetic edges can occur together, even at opposite thresholds.
 
-## Theorem 1. Zero-field Ising
-
-Each edge $e$ may have any rational weight $\beta_e$ in the closed interval $\left[\frac{\Delta-2}{\Delta},\frac{\Delta}{\Delta-2}\right]$. The machine approximates
+**Theorem 1.** For every fixed degree bound $\Delta \ge 3$, there is a deterministic FPTAS for the zero-field Ising partition function. Each rational weight may be chosen independently in the interval
 
 $$
-Z_{\mathrm{Ising}}(G,\beta)
-= \sum_{\sigma\in\{-1,+1\}^V}
-  \prod_{\substack{uv\in E\\ \sigma_u=\sigma_v}} \beta_{uv}
+\frac{\Delta-2}{\Delta} \le \beta_e \le \frac{\Delta}{\Delta-2}.
 $$
 
-in time polynomial in $n+m+L$, where $L$ is the total bit length of the edge weights. [Lean proof](lean-tm2/FPTASBoth/Ising/RelativeError.lean#L10-L26)
+The paper allows the maximum degree to grow with the graph. The [Lean formalization](lean/CriticalCounting/Threshold) of this extension is partial.
 
-## Theorem 2. Critical hard-core model
+## Hard-Core Model
 
-At the tree uniqueness threshold, the machine approximates
+[Lean theorem](lean-tm2/FPTASBoth/HardMachine.lean#L20-L34) · [Earlier paper](paper/hard-core.pdf) · [LaTeX](paper/hard-core.tex)
+
+An independent set $I$ has weight $\lambda^{|I|}$. The partition function is the sum of these weights over all independent sets.
+
+**Theorem 2.** For every fixed degree bound $\Delta \ge 3$, there is a deterministic FPTAS for the hard-core partition function at the critical activity
 
 $$
-Z_{\mathrm{HC}}(G,\lambda_c)
-= \sum_{\substack{I\subseteq V\\ I\text{ independent}}} \lambda_c^{|I|},
-\qquad
-\lambda_c(\Delta)=\frac{(\Delta-1)^{\Delta-1}}{(\Delta-2)^\Delta}
+\lambda_c(\Delta) = \frac{(\Delta-1)^{\Delta-1}}{(\Delta-2)^\Delta}.
 $$
 
-in time polynomial in $n+m$. [Lean proof](lean-tm2/FPTASBoth/HardMachine.lean#L20-L34)
+The earlier paper gives a QPTAS for activities that may vary independently across vertices in $[0,\lambda_c(\Delta)]$.
 
-[Lean 4.37.0](lean-tm2) · [Verification](lean-tm2/README.md#verification) · [Axiom audit](lean-tm2/audit/axioms.txt) · [Lean 4.33.1](lean)
+## Lean verification
 
-## Papers
+[Lean 4.37.0](lean-tm2) · [Reproduce the checks](lean-tm2/README.md#verification) · [Axiom audit](lean-tm2/audit/axioms.txt) · [Lean 4.33.1](lean)
 
-- [Ising](paper/ising.pdf) gives an FPTAS even when the degree grows with the graph. The [Lean formalization](lean/CriticalCounting/Threshold) of this extension is partial.
-- [Hard-core](paper/hard-core.pdf) gives a QPTAS for vertex activities chosen independently in $[0,\lambda_c(\Delta)]$.
+For each $\Delta$, [one multitape Turing machine](lean-tm2/FPTASBoth.lean#L14-L25) handles both models. It achieves relative error at most $\varepsilon$ in time polynomial in the input length and $\frac{1}{\varepsilon}$.
