@@ -7,7 +7,20 @@ For each fixed degree bound $\Delta \ge 3$, [`FPTASBoth.tagged_machine`](FPTASBo
 | Ising | [Graph with rational edge weights](FPTASBoth/Ising/Spec.lean) | [`Ising.relative_error`](FPTASBoth/Ising/RelativeError.lean) |
 | Hard-core | [Graph at the critical activity](CritFPTAS/Spec.lean) | [`HardInput.relative_error`](FPTASBoth/HardMachine.lean) |
 
-Both proofs use Mathlib's `TM2ComputableInPolyTime` with finite stack alphabets. The Ising step bound includes the bit lengths of the weights.
+Both proofs use Mathlib's `TM2ComputableInPolyTime` with finite stack alphabets.
+
+## Running time
+
+Let $n$ and $q$ be the numbers of vertices and edges. Let $L$ be the total bit length of the numerators and denominators of the reduced Ising weights. For each fixed $\Delta\ge 3$, the two graph theorems give polynomials $P_\Delta$ and $Q_\Delta$ such that
+
+$$
+\begin{aligned}
+T_{\mathrm{Ising}} &\le P_\Delta\bigl(2n+m+2+(16n+22)q+8L\bigr),\\
+T_{\mathrm{HC}} &\le Q_\Delta\bigl(n+m+2+n^2(2n+3)\bigr).
+\end{aligned}
+$$
+
+These bounds count machine steps on the canonical graph encodings. Lean proves the existence of the polynomials without specifying their degrees. The exponent $64$ in the [Ising paper](../paper/ising.pdf) applies to its separate bit-operation analysis after input scanning.
 
 ## Verification
 
