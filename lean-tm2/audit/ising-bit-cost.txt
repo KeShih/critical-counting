@@ -1,0 +1,65 @@
+FPTASBoth.Ising.Explicit.exponent_64 :
+  ∃ C,
+    0 < C ∧
+      ∀ {n Δ : ℕ} (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (β : Sym2 (Fin n) → ℚ) (ε : ℚ),
+        1 ≤ n →
+          3 ≤ Δ →
+            G.maxDegree ≤ Δ →
+              (∀ e ∈ G.edgeSet, (↑Δ - 2) / ↑Δ ≤ β e ∧ β e ≤ ↑Δ / (↑Δ - 2)) →
+                0 < ε →
+                  ε ≤ 1 →
+                    have l := tape n (List.map (row β) (simpleEdges G)) ε;
+                    have z := binaryEvaluator l;
+                    0 < Paper.partition G β ∧
+                      z.val = valueField (outputValue z.val) ∧
+                        |↑(outputValue z.val) / Paper.partition G β - 1| ≤ ↑ε ∧
+                          ↑z.time ≤ 36 * ↑l.length + C * (↑n / ↑ε) ^ 64
+'FPTASBoth.Ising.Explicit.exponent_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+FPTASBoth.Ising.Explicit.binary_bit_operations :
+  ∃ C,
+    0 < C ∧
+      ∀ {n Δ : ℕ} (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (β : Sym2 (Fin n) → ℚ) (ε : ℚ),
+        1 ≤ n →
+          3 ≤ Δ →
+            G.maxDegree ≤ Δ →
+              (∀ e ∈ G.edgeSet, (↑Δ - 2) / ↑Δ ≤ β e ∧ β e ≤ ↑Δ / (↑Δ - 2)) →
+                0 < ε →
+                  ε ≤ 1 →
+                    have l := tape n (List.map (row β) (simpleEdges G)) ε;
+                    have z := readAndRun l;
+                    0 < Paper.partition G β ∧
+                      |↑z.val / Paper.partition G β - 1| ≤ ↑ε ∧ ↑z.time ≤ 36 * ↑l.length + C * (↑n / ↑ε) ^ 64
+FPTASBoth.Ising.Explicit.bit_operations :
+  ∃ C,
+    0 < C ∧
+      ∀ {n Δ : ℕ} (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (β : Sym2 (Fin n) → ℚ) (ε : ℚ),
+        1 ≤ n →
+          3 ≤ Δ →
+            G.maxDegree ≤ Δ →
+              (∀ e ∈ G.edgeSet, (↑Δ - 2) / ↑Δ ≤ β e ∧ β e ≤ ↑Δ / (↑Δ - 2)) →
+                0 < ε →
+                  ε ≤ 1 →
+                    have rows := List.map (row β) (simpleEdges G);
+                    have z := charged n rows ε;
+                    0 < Paper.partition G β ∧
+                      |↑z.val / Paper.partition G β - 1| ≤ ↑ε ∧ ↑z.time ≤ 8 * ↑(inputBits n rows ε) + C * (↑n / ↑ε) ^ 64
+'FPTASBoth.Ising.Explicit.scanM_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.Explicit.rounded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.Explicit.accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.Explicit.innerM_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.Explicit.innerM_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.Explicit.charged_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.Explicit.graph_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.Explicit.work_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.Explicit.bit_operations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Threshold.Spin.Fast.Meter.batchM_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Threshold.Spin.Fast.Meter.kernel_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Threshold.Spin.Fast.Meter.stageM_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalCounting.Threshold.Spin.Fast.Meter.normalizedM_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FPTASBoth.Ising.Explicit.binary_bit_operations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.Explicit.parseM_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.Explicit.parseM_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+ISING64 declarations=8446 ising64=1646 theorems=1100 full=888
+AUDIT targets=17 unexpected=0

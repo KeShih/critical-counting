@@ -1,0 +1,33 @@
+FPTASBoth.Ising.Uniform.degree_free :
+  ∃ f,
+    (∃ M, ∀ (k : M.tm.K), Finite (M.tm.Γ k)) ∧
+      ∀ (Δ : ℕ),
+        3 ≤ Δ →
+          ∀ {n : ℕ} (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (β : Sym2 (Fin n) → ℚ) (q : ℕ),
+            G.maxDegree ≤ Δ →
+              (∀ e ∈ G.edgeSet, (↑Δ - 2) / ↑Δ ≤ β e ∧ β e ≤ ↑Δ / (↑Δ - 2)) →
+                1 ≤ q → 0 < Paper.partition G β ∧ |↑(f (ofGraph G β q)) / Paper.partition G β - 1| ≤ 1 / ↑q
+FPTASBoth.Ising.Uniform.relative_error :
+  ∃ f M,
+    (∀ (k : M.tm.K), Finite (M.tm.Γ k)) ∧
+      ∀ (Δ : ℕ),
+        3 ≤ Δ →
+          ∀ {n : ℕ} (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (β : Sym2 (Fin n) → ℚ),
+            G.maxDegree ≤ Δ →
+              (∀ e ∈ G.edgeSet, (↑Δ - 2) / ↑Δ ≤ β e ∧ β e ≤ ↑Δ / (↑Δ - 2)) →
+                ∀ (ε : ℝ),
+                  0 < ε →
+                    0 < Paper.partition G β ∧
+                      |↑(f (ofGraph G β ⌈1 / ε⌉₊)) / Paper.partition G β - 1| ≤ ε ∧
+                        (M.outputsFun (ofGraph G β ⌈1 / ε⌉₊)).steps ≤
+                          Polynomial.eval
+                            (2 * n + 2 + ⌈1 / ε⌉₊ + (16 * n + 22) * G.edgeFinset.card + 8 * Uniform.weightBits G β)
+                            M.time
+'FPTASBoth.Ising.Uniform.run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.Uniform.run_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.Uniform.finite_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.Uniform.degree_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.Uniform.graph_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.Uniform.relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+ISING declarations=8422 degreeFree=1870 theorems=1234 full=932
+AUDIT targets=6 unexpected=0

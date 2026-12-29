@@ -1,6 +1,6 @@
 name = "critical_fptas"
 version = "0.1.0"
-defaultTargets = ["CritFPTAS", "FPTASBoth"]
+defaultTargets = ["CritFPTAS", "FPTASBoth", "DegreeFree", "Ising64"]
 
 [[require]]
 name = "cslib-frontier"
@@ -49,3 +49,15 @@ name = "InventoryAudit"
 
 [[lean_lib]]
 name = "SorryScan"
+
+[[lean_lib]]
+name = "DegreeFree"
+
+[[lean_lib]]
+name = "AuditDegreeFree"
+
+[[lean_lib]]
+name = "Ising64"
+
+[[lean_lib]]
+name = "AuditIsing64"

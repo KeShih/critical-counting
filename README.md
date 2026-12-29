@@ -4,7 +4,7 @@ Let $G$ be a simple graph on $n \ge 1$ vertices with maximum degree at most $\De
 
 ## Zero-Field Ising
 
-[Paper](paper/ising.pdf) · [LaTeX](paper/ising.tex) · [Lean theorem (fixed degree)](lean-tm2/FPTASBoth/Ising/RelativeError.lean#L10-L26) · [Exact arithmetic checks](checks/critical_ising.py)
+[Paper](paper/ising.pdf) · [LaTeX](paper/ising.tex) · [Lean theorem](lean-tm2/DegreeFree/Ising/Uniform.lean#L39-L51) · [Exact arithmetic checks](checks/critical_ising.py)
 
 An edge $e$ has weight $\beta_e$ for equal spins and weight one otherwise. Ferromagnetic and antiferromagnetic edges can occur together, even at opposite thresholds.
 
@@ -14,7 +14,7 @@ $$
 \frac{\Delta-2}{\Delta} \le \beta_e \le \frac{\Delta}{\Delta-2}.
 $$
 
-After a linear scan of the input, the algorithm uses $O\!\left(\left(\frac{n}{\varepsilon}\right)^{64}\right)$ bit operations. The exponent is independent of $\Delta$.
+After a linear scan of the input, the algorithm uses $O\!\left(\left(\frac{n}{\varepsilon}\right)^{64}\right)$ [bit operations](lean-tm2/Ising64/Serialize.lean#L56-L66). The exponent is independent of $\Delta$.
 
 ## Hard-Core Model
 
@@ -34,4 +34,4 @@ The running time is $\left(\frac{n}{\varepsilon}\right)^{O_\Delta(1)}$. The earl
 
 [Lean 4.37.0](lean-tm2) · [Machine step bounds](lean-tm2/README.md#running-time) · [Reproduce the checks](lean-tm2/README.md#verification) · [Axiom audit](lean-tm2/audit/axioms.txt)
 
-For each fixed $\Delta$, [one multitape Turing machine](lean-tm2/FPTASBoth.lean#L14-L25) handles both models. Its running time is polynomial in $n$, $\frac{1}{\varepsilon}$ and the bit length of the edge weights. The [formalization of Theorem 1 for growing degree](lean/CriticalCounting/Threshold) is partial.
+The [Ising machine](lean-tm2/DegreeFree/Ising/Uniform.lean#L39-L51) and its time polynomial work for all $\Delta$. For each fixed $\Delta$, [one machine](lean-tm2/FPTASBoth.lean#L14-L25) handles both models.
