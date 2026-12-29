@@ -1,0 +1,30 @@
+CritFPTAS 3225 {'current': 3225}
+CriticalCounting 175 {'current': 175}
+Cslib 355 {'current': 355}
+FPTASBoth 203 {'current': 203}
+Ready []
+other 11 {'current': 11}
+Stale []
+Total 3969 {'current': 3969}
+checked 3614 flags 0
+local=3614 source_built_dependencies=355 cached_dependencies=3540
+Audit prints=18557 full=17771 subsets=786 unexpected=0
+AuditCore prints=25 full=25 subsets=0 unexpected=0
+AUDIT new=488 full=434 legacy=4588 unexpected=0
+AuditAlgorithms prints=17 full=17 subsets=0 unexpected=0
+AUDIT new=597 full=541 legacy=4810 unexpected=0
+AuditBoth prints=9 full=9 subsets=0 unexpected=0
+AUDIT new=3098 full=2659 legacy=135086 unexpected=0
+AuditHardProgram prints=12 full=12 subsets=0 unexpected=0
+HARD_PROGRAM declarations=37365 theorems=28346 full=22880 unexpected=0
+ROOTS CritFPTAS=21815 CriticalCounting=3893 FPTASBoth=2638 targets=12
+AuditIsing prints=4 full=4 subsets=0 unexpected=0
+AUDIT new=803 full=695 legacy=4638 unexpected=0
+AuditIsingSource prints=4 full=4 subsets=0 unexpected=0
+ISING declarations=6685 theorems=5004 new_theorems=457 unexpected=0
+AuditJointSource prints=13 full=13 subsets=0 unexpected=0
+JOINT declarations=189518 theorems=138974 full=111231 unexpected=0
+ROOTS CritFPTAS=127289 CriticalCounting=8587 FPTASBoth=3098 targets=13
+CheckIsing prints=2 full=2 subsets=0 unexpected=0
+InventoryAudit prints=656 full=653 subsets=3 unexpected=0
+SUMMARY total=173774 direct=0 inherited=0

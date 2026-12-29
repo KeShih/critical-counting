@@ -1,5 +1,18 @@
 # Counting at the tree uniqueness threshold
 
+## Verified polynomial-time machines for both models
+
+For every **fixed** degree bound $\Delta \ge 3$, Lean verifies deterministic FPTASs for the zero-field Ising and hard-core partition functions. The [joint theorem](lean-tm2/FPTASBoth.lean) also gives one multitape Turing machine for both models. An input tag selects the model. The machine and its time polynomial are fixed before the graph, weights and precision are given.
+
+| Model | Inputs covered by the error bound | Lean 4.37.0 proof |
+| --- | --- | --- |
+| Ising | Rational edge weights chosen independently in $[(\Delta-2)/\Delta,\Delta/(\Delta-2)]$ | [Error and step bound](lean-tm2/FPTASBoth/Ising/RelativeError.lean) |
+| Hard-core | Common critical activity $\lambda_c(\Delta)$ | [Error and step bound](lean-tm2/FPTASBoth/HardMachine.lean) |
+
+[Machine specifications and verification](lean-tm2/README.md) · [Axiom audit](lean-tm2/audit/axioms.txt)
+
+The [Lean 4.33.1 project](lean) remains available with the earlier cost proofs and the partial formalization of the arbitrary-degree Ising result below.
+
 ## Critical Ising Counting in Arbitrary Degree
 
 [Ising paper (PDF)](paper/ising.pdf) · [LaTeX](paper/ising.tex) · [Lean](lean/CriticalCounting/Threshold) · [Exact arithmetic checks](checks/critical_ising.py)
@@ -30,7 +43,7 @@ The earlier hard-core paper ([PDF](paper/hard-core.pdf) · [LaTeX](paper/hard-co
 
 ## Lean verification of the Ising results
 
-The formalization of Theorem 1 in the Ising paper is **partial**. [CheckThreshold.lean](lean/CheckThreshold.lean) prints the statements, hypotheses and axioms of the following results.
+The formalization of Theorem 1 in the Ising paper, where the maximum degree may grow with the graph, is **partial**. [CheckThreshold.lean](lean/CheckThreshold.lean) prints the statements, hypotheses and axioms of the following results.
 
 - [Edge insertion and comparison](lean/CriticalCounting/Threshold/Correlation.lean) start from sums over spin configurations on a finite vertex set.
 - [Averaging over rotations](lean/CriticalCounting/Threshold/Rotations.lean), [the scan inequality](lean/CriticalCounting/Threshold/Scan.lean) and [the block estimate](lean/CriticalCounting/Threshold/Block.lean) give a [uniform moment bound](lean/CriticalCounting/Threshold/Moment.lean) for walks satisfying the local mass and pair estimates.
@@ -41,7 +54,7 @@ The remaining steps include constructing the walk from the graph, proving the re
 
 ## Reproduce the Ising checks
 
-The project pins Lean and Mathlib to v4.33.1. With [elan](https://github.com/leanprover/elan) installed, run from the repository root.
+The project in `lean/` pins Lean and Mathlib to v4.33.1. With [elan](https://github.com/leanprover/elan) installed, run from the repository root.
 
 ```sh
 cd lean
@@ -57,6 +70,8 @@ python3 checks/critical_ising.py --large
 ```
 
 ## Lean verification of the hard-core result
+
+The [TM2 proof](lean-tm2/FPTASBoth/HardMachine.lean) verifies a polynomial bound on machine steps for the same algorithm. The [choice of constants](lean-tm2/FPTASBoth/HardTarget.lean) simultaneously supplies its resource bounds and accuracy guarantee.
 
 The only hypothesis of [hardcore_fptas](lean/CritFPTAS.lean#L12-L19) is $\Delta \ge 3$. For every simple graph $G$ on $n$ vertices with maximum degree at most $\Delta$ and every rational $0<\varepsilon\le 1$, the deterministic algorithm [pureFixed](lean/CritFPTAS/MilestoneAAssembly.lean#L93) returns a rational number $\widehat Z$ with
 

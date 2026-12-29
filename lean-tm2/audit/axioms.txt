@@ -1,0 +1,15 @@
+'CritFPTAS.CA1V2J.P16.P16K3.kbd_done' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CritFPTAS.CA1V2J.P22.K.registers_done' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CritFPTAS.CA1V2J.Asm.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.finite_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.HardInput.program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.HardInput.finite_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.HardInput.machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.HardInput.relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.tagged_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+JOINT declarations=189518 theorems=138974 full=111231 unexpected=0
+ROOTS CritFPTAS=127289 CriticalCounting=8587 FPTASBoth=3098 targets=13

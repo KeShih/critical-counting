@@ -1,0 +1,51 @@
+name = "critical_fptas"
+version = "0.1.0"
+defaultTargets = ["CritFPTAS", "FPTASBoth"]
+
+[[require]]
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/cslib-frontier"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "CriticalCounting"
+leanOptions = { autoImplicit = false, "pp.unicode.fun" = true }
+
+[[lean_lib]]
+name = "CritFPTAS"
+
+[[lean_lib]]
+name = "FPTASBoth"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "AuditCore"
+
+[[lean_lib]]
+name = "AuditAlgorithms"
+
+[[lean_lib]]
+name = "AuditBoth"
+
+[[lean_lib]]
+name = "AuditHardProgram"
+
+[[lean_lib]]
+name = "AuditIsing"
+
+[[lean_lib]]
+name = "AuditIsingSource"
+
+[[lean_lib]]
+name = "AuditJointSource"
+
+[[lean_lib]]
+name = "CheckIsing"
+
+[[lean_lib]]
+name = "InventoryAudit"
+
+[[lean_lib]]
+name = "SorryScan"

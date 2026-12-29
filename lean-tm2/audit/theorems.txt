@@ -1,0 +1,84 @@
+FPTASBoth.Ising.FPTAS (Δ : ℕ) : Prop
+def FPTASBoth.Ising.FPTAS : ℕ → Prop :=
+fun Δ =>
+  ∃ f,
+    (∃ h, ∀ (k : h.tm.K), Finite (h.tm.Γ k)) ∧
+      ∀ {n : ℕ} (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (β : Sym2 (Fin n) → ℚ) (m : ℕ),
+        G.maxDegree ≤ Δ →
+          (∀ e ∈ G.edgeSet, (↑Δ - 2) / ↑Δ ≤ β e ∧ β e ≤ ↑Δ / (↑Δ - 2)) →
+            1 ≤ m →
+              0 < CriticalCounting.Walks.Ising.Paper.partition G β ∧
+                |↑(f (FPTASBoth.Ising.ofGraph G β m)) / CriticalCounting.Walks.Ising.Paper.partition G β - 1| ≤ 1 / ↑m
+def CritFPTAS.FPTAS : ℕ → Prop :=
+fun Δ =>
+  ∃ f,
+    Nonempty (Turing.TM2ComputableInPolyTime CritFPTAS.inputEnc CritFPTAS.outputEnc f) ∧
+      ∀ (x : CritFPTAS.FPTASInput),
+        CritFPTAS.FPTASInput.Admissible Δ x →
+          1 ≤ x.m → |↑(f x) / CritFPTAS.Z x.graph (CritFPTAS.lamc (Δ - 1)) Finset.univ - 1| ≤ 1 / ↑x.m
+FPTASBoth.Ising.program (Δ : ℕ) (hΔ : 3 ≤ Δ) :
+  Turing.MultiTapeTM.ComputableInPolyTime (FPTASBoth.Ising.algorithm Δ) FPTASBoth.Ising.encInput
+    Turing.MultiTapeTM.encRat
+FPTASBoth.Ising.finite_machine (Δ : ℕ) (hΔ : 3 ≤ Δ) : ∃ M, ∀ (k : M.tm.K), Finite (M.tm.Γ k)
+FPTASBoth.Ising.relative_error (Δ : ℕ) (hΔ : 3 ≤ Δ) :
+  ∃ f M,
+    (∀ (k : M.tm.K), Finite (M.tm.Γ k)) ∧
+      ∀ {n : ℕ} (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (β : Sym2 (Fin n) → ℚ),
+        G.maxDegree ≤ Δ →
+          (∀ e ∈ G.edgeSet, (↑Δ - 2) / ↑Δ ≤ β e ∧ β e ≤ ↑Δ / (↑Δ - 2)) →
+            ∀ (ε : ℝ),
+              0 < ε →
+                0 < CriticalCounting.Walks.Ising.Paper.partition G β ∧
+                  |↑(f (FPTASBoth.Ising.ofGraph G β ⌈1 / ε⌉₊)) / CriticalCounting.Walks.Ising.Paper.partition G β - 1| ≤
+                      ε ∧
+                    (M.outputsFun (FPTASBoth.Ising.ofGraph G β ⌈1 / ε⌉₊)).steps ≤
+                      Polynomial.eval
+                        (2 * n + 2 + ⌈1 / ε⌉₊ + 2 * G.edgeFinset.card +
+                          4 * ∑ e ∈ G.edgeFinset, (4 * n + 2 * CriticalCounting.Ising.Cost.sizeQ (β e) + 5))
+                        M.time
+FPTASBoth.HardInput.relative_error (Δ : ℕ) (hΔ : 3 ≤ Δ) :
+  ∃ K M,
+    (∀ (k : M.tm.K), Finite (M.tm.Γ k)) ∧
+      ∀ {n : ℕ} (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],
+        (∀ (v : Fin n), (Finset.filter (G.Adj v) Finset.univ).card ≤ Δ) →
+          ∀ (ε : ℝ),
+            0 < ε →
+              0 < CritFPTAS.Z G (CritFPTAS.lamc (Δ - 1)) Finset.univ ∧
+                |↑(CritFPTAS.MilestoneAAsm.pureFixed Δ K (CritFPTAS.FPTASInput.ofGraph n G ⌈1 / ε⌉₊)) /
+                          CritFPTAS.Z G (CritFPTAS.lamc (Δ - 1)) Finset.univ -
+                        1| ≤
+                    ε ∧
+                  (M.outputsFun (CritFPTAS.FPTASInput.ofGraph n G ⌈1 / ε⌉₊)).steps ≤
+                    Polynomial.eval (n + ⌈1 / ε⌉₊ + 2 + n ^ 2 * (2 * n + 3)) M.time
+FPTASBoth.HardInput.finite_machine (Δ : ℕ) (hΔ : 3 ≤ Δ) :
+  ∃ K,
+    CritFPTAS.MSA.BoundsK CritFPTAS.MSATab.tabQ K ∧
+      (∃ M, ∀ (k : M.tm.K), Finite (M.tm.Γ k)) ∧
+        ∀ (x : CritFPTAS.FPTASInput),
+          CritFPTAS.FPTASInput.Admissible Δ x →
+            1 ≤ x.m →
+              |↑(CritFPTAS.MilestoneAAsm.pureFixed Δ K x) / CritFPTAS.Z x.graph (CritFPTAS.lamc (Δ - 1)) Finset.univ -
+                    1| ≤
+                1 / ↑x.m
+CritFPTAS.FPTAS.relative_error {Δ : ℕ} (hF : CritFPTAS.FPTAS Δ) :
+  ∃ f h,
+    ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],
+      (∀ (v : Fin n), (Finset.filter (G.Adj v) Finset.univ).card ≤ Δ) →
+        ∀ (ε : ℚ),
+          0 < ε →
+            ε ≤ 1 →
+              |↑(f (CritFPTAS.FPTASInput.ofGraph n G ⌈1 / ε⌉₊)) / CritFPTAS.Z G (CritFPTAS.lamc (Δ - 1)) Finset.univ -
+                      1| ≤
+                  ↑ε ∧
+                (h.outputsFun (CritFPTAS.FPTASInput.ofGraph n G ⌈1 / ε⌉₊)).steps ≤
+                  Polynomial.eval (n + ⌈1 / ε⌉₊ + 2 + n ^ 2 * (2 * n + 3)) h.time
+'FPTASBoth.Ising.program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.finite_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.Ising.relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.HardInput.finite_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.HardInput.relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.HardInput.machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPTASBoth.tagged_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT new=3098 full=2659 legacy=135086 unexpected=0
